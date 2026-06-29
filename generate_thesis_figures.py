@@ -154,6 +154,7 @@ def ami_by_window(
             score = adjusted_mutual_info_score(valid[label_column].astype(str), valid["community_id"].astype(str))
         rows.append(
             {
+                "layer": layer,
                 "window_size": int(window_size),
                 "window_id": int(window_id),
                 "quarter": quarter,
@@ -195,6 +196,7 @@ def partition_stability_ami(
             )
             rows.append(
                 {
+                    "layer": layer,
                     "window_size": int(window_size),
                     "window_id": int(current_id),
                     "quarter": quarter_by_window.get(current_id),
@@ -206,38 +208,45 @@ def partition_stability_ami(
     return pd.DataFrame(rows).sort_values("end_date")
 
 
-def plot_ami_stability(results: dict[str, pd.DataFrame], output_dir: Path, data_dir: Path) -> None:
-    community_ami = ami_by_window(results["node_communities"], results["node_metrics"])
-    stability = partition_stability_ami(results["node_communities"])
-    merged = community_ami.merge(stability, on=["window_size", "window_id", "quarter", "end_date"], how="left")
-    merged.to_csv(data_dir / "fig01_ami_stability_through_time.csv", index=False)
+def plot_ami_horizon(results: dict[str, pd.DataFrame], output_dir: Path, data_dir: Path) -> None:
+    layers = [layer for layer in ("return", "partial") if layer in set(results["node_communities"]["layer"])]
+    scores = pd.concat(
+        [
+            ami_by_window(results["node_communities"], results["node_metrics"], layer=layer, method="leiden")
+            for layer in layers
+        ],
+        ignore_index=True,
+    )
+    scores.to_csv(data_dir / "fig01_ami_horizon_through_time.csv", index=False)
+    if scores.empty:
+        return
 
-    fig, ax = plt.subplots(figsize=(7.0, 4.1))
-    shade_crises(ax)
-    ax.plot(
-        merged["end_date"],
-        merged["community_gics_ami"],
-        color="#243B53",
-        linewidth=2.1,
-        label="Community vs GICS sector AMI",
-    )
-    ax.plot(
-        merged["end_date"],
-        merged["partition_stability_ami"],
-        color="#D07C40",
-        linewidth=1.8,
-        linestyle="--",
-        label="Consecutive-quarter community AMI",
-    )
-    ax.set_title("Industry alignment and community stability through time")
-    ax.set_ylabel("Adjusted mutual information")
-    ax.set_xlabel("Quarter end")
-    ax.set_ylim(bottom=0)
-    ax.legend(loc="best")
-    ax.grid(True, alpha=0.35)
-    plt.xticks(rotation=35, ha="right")
-    fig.tight_layout()
-    save_figure(fig, output_dir, "fig01_ami_stability_through_time")
+    window_sizes = sorted(scores["window_size"].dropna().astype(int).unique())
+    fig, axes = plt.subplots(len(window_sizes), 1, figsize=(7.4, 2.45 * len(window_sizes)), sharex=True, sharey=True)
+    axes = np.atleast_1d(axes)
+    for ax, window_size in zip(axes, window_sizes, strict=False):
+        subset = scores[scores["window_size"] == window_size].copy()
+        shade_crises(ax)
+        for layer, layer_group in subset.groupby("layer"):
+            layer_group = layer_group.sort_values("end_date")
+            ax.plot(
+                layer_group["end_date"],
+                layer_group["community_gics_ami"],
+                color=LAYER_COLORS.get(layer, "#4B5563"),
+                linewidth=1.8,
+                label=layer.title(),
+            )
+        ax.set_title(f"{window_size}-day window")
+        ax.set_ylabel("AMI")
+        ax.set_ylim(bottom=0)
+        ax.grid(True, alpha=0.32)
+    axes[-1].set_xlabel("Quarter end")
+    axes[-1].tick_params(axis="x", rotation=35)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=max(1, len(labels)), frameon=False, bbox_to_anchor=(0.5, -0.01))
+    fig.suptitle("Community-GICS AMI by relation and rolling horizon", y=1.01, fontsize=11)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save_figure(fig, output_dir, "fig01_ami_horizon_through_time")
     plt.close(fig)
 
 
@@ -665,7 +674,7 @@ def plot_leverage_metric_bands(results: dict[str, pd.DataFrame], output_dir: Pat
                 )
 
     plot_data = pd.DataFrame(rows)
-    plot_data.to_csv(data_dir / "fig04_leverage_metric_bands_representative.csv", index=False)
+    plot_data.to_csv(data_dir / "fig03_leverage_metric_bands_representative.csv", index=False)
     if plot_data.empty:
         return
 
@@ -692,7 +701,7 @@ def plot_leverage_metric_bands(results: dict[str, pd.DataFrame], output_dir: Pat
             ax.grid(axis="y", alpha=0.25)
     fig.suptitle(f"Structural metrics by leverage band ({quarter}, canonical window)", y=1.02, fontsize=11)
     fig.tight_layout()
-    save_figure(fig, output_dir, "fig04_leverage_metric_bands_representative")
+    save_figure(fig, output_dir, "fig03_leverage_metric_bands_representative")
     plt.close(fig)
 
 
@@ -749,6 +758,11 @@ def graph_layout(graph: nx.Graph, seed: int = 42) -> dict[str, tuple[float, floa
 
 
 def draw_snapshot(ax, graph: nx.Graph, title: str) -> None:
+    if graph.number_of_nodes() == 0:
+        ax.text(0.5, 0.5, "No network", ha="center", va="center", color="#6B7280")
+        ax.set_title(title)
+        ax.axis("off")
+        return
     pos = graph_layout(graph)
     sectors = [clean_label(graph.nodes[node].get("gics_sector", "")) or "Unknown" for node in graph.nodes()]
     node_colors = [SECTOR_PALETTE.get(sector, SECTOR_PALETTE["Unknown"]) for sector in sectors]
@@ -772,28 +786,63 @@ def draw_snapshot(ax, graph: nx.Graph, title: str) -> None:
 
 
 def plot_network_snapshots(results: dict[str, pd.DataFrame], output_dir: Path, data_dir: Path) -> None:
-    calm_window = choose_window(results["network_manifest"], "2017Q4")
-    crisis_window = choose_window(results["network_manifest"], "2020Q1")
-    snapshots = pd.DataFrame(
-        [
-            {"label": "Calm quarter", "quarter": "2017Q4", "window_id": calm_window},
-            {"label": "Crisis quarter", "quarter": "2020Q1", "window_id": crisis_window},
-        ]
-    )
+    targets = [
+        ("Pre-2008 calm", "2006Q4"),
+        ("Global financial crisis", "2008Q4"),
+        ("2017Q4 calm", "2017Q4"),
+        ("COVID crisis", "2020Q1"),
+    ]
+    layers = [layer for layer in ("return", "partial") if layer in set(results["network_manifest"]["layer"])]
+    window_sizes = sorted(results["network_manifest"]["window_size"].dropna().astype(int).unique())
+    window_size = int(window_sizes[0]) if window_sizes else None
+    records: list[dict[str, Any]] = []
+    fig, axes = plt.subplots(len(targets), len(layers), figsize=(10.8, 13.2), squeeze=False)
+    for row_idx, (label, target_quarter) in enumerate(targets):
+        for col_idx, layer in enumerate(layers):
+            window_id = choose_window(results["network_manifest"], target_quarter, layer=layer, window_size=window_size)
+            manifest_row = results["network_manifest"][
+                (results["network_manifest"]["layer"] == layer)
+                & (results["network_manifest"]["window_id"] == window_id)
+                & (results["network_manifest"]["window_size"] == window_size)
+            ].iloc[0]
+            records.append(
+                {
+                    "label": label,
+                    "target_quarter": target_quarter,
+                    "actual_quarter": manifest_row.quarter,
+                    "layer": layer,
+                    "window_size": int(window_size) if window_size is not None else np.nan,
+                    "window_id": int(window_id),
+                    "end_date": pd.Timestamp(manifest_row.end_date),
+                }
+            )
+            graph = build_snapshot_graph(
+                results["edge_list"],
+                results["node_metrics"],
+                layer,
+                window_id,
+                window_size=window_size,
+            )
+            draw_snapshot(axes[row_idx, col_idx], graph, f"{label}\n{layer.title()} ({manifest_row.quarter})")
+            if row_idx == 0:
+                axes[row_idx, col_idx].set_title(f"{layer.title()} network\n{label} ({manifest_row.quarter})")
+    snapshots = pd.DataFrame(records)
     snapshots.to_csv(data_dir / "fig04_network_snapshots_windows.csv", index=False)
-    calm = build_snapshot_graph(results["edge_list"], results["node_metrics"], "return", calm_window)
-    crisis = build_snapshot_graph(results["edge_list"], results["node_metrics"], "return", crisis_window)
-
-    fig, axes = plt.subplots(1, 2, figsize=(10.5, 5.4))
-    draw_snapshot(axes[0], calm, f"Calm return TMFG ({snapshots.loc[0, 'quarter']})")
-    draw_snapshot(axes[1], crisis, f"Crisis return TMFG ({snapshots.loc[1, 'quarter']})")
 
     handles = [
         plt.Line2D([0], [0], marker="o", color="none", markerfacecolor=color, markeredgecolor="white", markersize=6, label=sector)
         for sector, color in SECTOR_PALETTE.items()
         if sector != "Unknown"
     ]
-    fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.02))
+    fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.035))
+    fig.text(
+        0.5,
+        0.005,
+        "Read down each column for calm-to-crisis dissolution; compare columns for whether partial networks preserve sector structure.",
+        ha="center",
+        fontsize=8,
+        color="#4B5563",
+    )
     fig.suptitle("Sector-coloured TMFG snapshots", y=1.01, fontsize=11)
     fig.tight_layout(rect=(0, 0.08, 1, 1))
     save_figure(fig, output_dir, "fig04_network_snapshots_sector_colored")
@@ -803,14 +852,12 @@ def plot_network_snapshots(results: dict[str, pd.DataFrame], output_dir: Path, d
 def sector_migration_scores(
     node_communities: pd.DataFrame,
     node_metrics: pd.DataFrame,
-    layer: str = "return",
     method: str = "leiden",
 ) -> pd.DataFrame:
-    membership = node_communities[
-        (node_communities["layer"] == layer) & (node_communities["community_method"] == method)
-    ].copy()
+    membership = node_communities[node_communities["community_method"] == method].copy()
     rows: list[dict[str, Any]] = []
-    for window_size, size_group in membership.groupby("window_size", dropna=False):
+    for keys, size_group in membership.groupby(["layer", "window_size"], dropna=False):
+        layer, window_size = keys
         windows = sorted(size_group["window_id"].unique())
         labels = {
             window_id: size_group[size_group["window_id"] == window_id].set_index("ticker")["community_id"].astype(str)
@@ -846,6 +893,7 @@ def sector_migration_scores(
             for sector, group in joined.groupby("gics_sector"):
                 rows.append(
                     {
+                        "layer": layer,
                         "window_size": int(window_size),
                         "window_id": int(current_id),
                         "quarter": quarter_by_window.get(current_id),
@@ -855,7 +903,9 @@ def sector_migration_scores(
                         "n_nodes": int(len(group)),
                     }
                 )
-    return pd.DataFrame(rows)
+    if not rows:
+        return pd.DataFrame()
+    return pd.DataFrame(rows).sort_values(["layer", "gics_sector", "end_date"])
 
 
 def plot_sector_migration_heatmap(results: dict[str, pd.DataFrame], output_dir: Path, data_dir: Path) -> None:
@@ -864,28 +914,35 @@ def plot_sector_migration_heatmap(results: dict[str, pd.DataFrame], output_dir: 
     if migration.empty:
         return
     order = sector_order(results["industry_distribution"])
-    pivot = migration.pivot_table(
-        index="gics_sector",
-        columns="quarter",
-        values="community_preservation_rate",
-        aggfunc="mean",
-    ).reindex(order)
-    fig, ax = plt.subplots(figsize=(11.5, 4.6))
-    sns.heatmap(
-        pivot,
-        cmap="mako",
-        vmin=0,
-        vmax=1,
-        linewidths=0.0,
-        cbar_kws={"label": "Community preservation rate"},
-        ax=ax,
-    )
-    ax.set_title("Sector-level community preservation across consecutive quarters")
-    ax.set_xlabel("Current quarter")
-    ax.set_ylabel("")
-    step = max(1, len(pivot.columns) // 12)
-    ax.set_xticks(np.arange(0.5, len(pivot.columns), step))
-    ax.set_xticklabels(pivot.columns[::step], rotation=45, ha="right")
+    layers = [layer for layer in ("return", "partial") if layer in set(migration["layer"])]
+    fig, axes = plt.subplots(1, len(layers), figsize=(6.2 * len(layers), 4.8), sharey=True, squeeze=False)
+    for ax, layer in zip(axes.ravel(), layers, strict=False):
+        layer_data = migration[migration["layer"] == layer]
+        pivot = layer_data.pivot_table(
+            index="gics_sector",
+            columns="quarter",
+            values="community_preservation_rate",
+            aggfunc="mean",
+        )
+        sector_rows = [sector for sector in order if sector in pivot.index]
+        sector_rows.extend([sector for sector in pivot.index if sector not in sector_rows])
+        pivot = pivot.reindex(sector_rows)
+        sns.heatmap(
+            pivot,
+            cmap="mako",
+            vmin=0,
+            vmax=1,
+            linewidths=0.0,
+            cbar_kws={"label": "Community preservation rate"},
+            ax=ax,
+        )
+        ax.set_title(layer.title())
+        ax.set_xlabel("Current quarter")
+        ax.set_ylabel("")
+        step = max(1, len(pivot.columns) // 12)
+        ax.set_xticks(np.arange(0.5, len(pivot.columns), step))
+        ax.set_xticklabels(pivot.columns[::step], rotation=45, ha="right")
+    fig.suptitle("Sector-level community preservation across consecutive quarters", y=1.01, fontsize=11)
     fig.tight_layout()
     save_figure(fig, output_dir, "fig05_sector_migration_heatmap")
     plt.close(fig)
@@ -979,7 +1036,7 @@ def run(root: Path, output_dir: Path) -> None:
     LOGGER.info("Generating filter comparison figure")
     plot_filter_comparison(root, canonical_results, output_dir, data_dir)
     LOGGER.info("Generating Figure 1")
-    plot_ami_stability(results, output_dir, data_dir)
+    plot_ami_horizon(results, output_dir, data_dir)
     LOGGER.info("Generating Figure 2")
     plot_sector_metric_distributions(canonical_results, output_dir, data_dir)
     LOGGER.info("Generating Figure 3")
