@@ -1,0 +1,882 @@
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+from pathlib import Path
+from typing import Any
+
+import matplotlib.pyplot as plt
+import networkx as nx
+import numpy as np
+import pandas as pd
+import seaborn as sns
+from scipy.sparse.csgraph import minimum_spanning_tree
+from sklearn.metrics import adjusted_mutual_info_score
+
+from src.figure_style import (
+    LAYER_COLORS,
+    METHOD_COLORS,
+    SECTOR_PALETTE,
+    apply_thesis_style,
+    save_figure,
+    shade_crises,
+)
+from temporal_sp500_tmfg import (
+    correlation_to_similarity,
+    detect_communities,
+    prepare_measure_matrix,
+)
+
+
+LOGGER = logging.getLogger("generate_thesis_figures")
+
+
+def configure_logging(verbose: bool = False) -> None:
+    level = logging.DEBUG if verbose else logging.INFO
+    logging.basicConfig(
+        level=level,
+        format="%(asctime)s | %(levelname)s | %(message)s",
+        datefmt="%H:%M:%S",
+    )
+    logging.getLogger("matplotlib").setLevel(logging.WARNING)
+    logging.getLogger("fontTools").setLevel(logging.WARNING)
+
+
+def read_csv_safe(path: Path, parse_dates: list[str] | None = None) -> pd.DataFrame:
+    if not path.exists() or path.stat().st_size == 0:
+        return pd.DataFrame()
+    try:
+        return pd.read_csv(path, parse_dates=parse_dates)
+    except pd.errors.EmptyDataError:
+        return pd.DataFrame()
+
+
+def load_results(root: Path) -> dict[str, pd.DataFrame]:
+    processed = root / "data" / "processed"
+    return {
+        "edge_list": read_csv_safe(processed / "networks" / "edge_list_temporal.csv"),
+        "network_manifest": read_csv_safe(
+            processed / "networks" / "network_manifest.csv",
+            parse_dates=["start_date", "end_date"],
+        ),
+        "node_metrics": read_csv_safe(
+            processed / "network_metrics" / "node_metrics_temporal.csv",
+            parse_dates=["start_date", "end_date"],
+        ),
+        "graph_metrics": read_csv_safe(
+            processed / "network_metrics" / "graph_metrics_temporal.csv",
+            parse_dates=["start_date", "end_date"],
+        ),
+        "industry_distribution": read_csv_safe(
+            processed / "network_metrics" / "industry_metric_distribution.csv",
+            parse_dates=["end_date"],
+        ),
+        "attribute_links": read_csv_safe(
+            processed / "network_metrics" / "attribute_topology_links.csv",
+            parse_dates=["end_date"],
+        ),
+        "network_stability": read_csv_safe(
+            processed / "network_metrics" / "network_temporal_stability.csv",
+            parse_dates=["previous_end_date", "current_end_date"],
+        ),
+        "node_communities": read_csv_safe(
+            processed / "community_metrics" / "node_communities_temporal.csv",
+            parse_dates=["start_date", "end_date"],
+        ),
+        "graph_community": read_csv_safe(
+            processed / "community_metrics" / "graph_community_metrics.csv",
+            parse_dates=["start_date", "end_date"],
+        ),
+        "community_stability": read_csv_safe(
+            processed / "community_metrics" / "community_temporal_stability.csv",
+            parse_dates=["previous_end_date", "current_end_date"],
+        ),
+        "community_gics_alignment": read_csv_safe(
+            processed / "alignment_metrics" / "community_gics_alignment.csv",
+            parse_dates=["start_date", "end_date"],
+        ),
+        "community_industry_composition": read_csv_safe(
+            processed / "alignment_metrics" / "community_industry_composition.csv",
+            parse_dates=["start_date", "end_date"],
+        ),
+        "edge_lag": read_csv_safe(
+            processed / "lead_lag_metrics" / "cross_layer_edge_lag_metrics.csv",
+            parse_dates=["left_end_date", "right_end_date"],
+        ),
+        "community_lag": read_csv_safe(processed / "lead_lag_metrics" / "cross_layer_community_lag_metrics.csv"),
+        "graph_lag": read_csv_safe(processed / "lead_lag_metrics" / "graph_metric_lag_correlations.csv"),
+    }
+
+
+def clean_label(value: Any) -> str:
+    if pd.isna(value):
+        return ""
+    return str(value).strip()
+
+
+def ami_by_window(
+    node_communities: pd.DataFrame,
+    node_metrics: pd.DataFrame,
+    layer: str = "return",
+    method: str = "leiden",
+    label_column: str = "gics_sector",
+) -> pd.DataFrame:
+    membership = node_communities[
+        (node_communities["layer"] == layer) & (node_communities["community_method"] == method)
+    ].copy()
+    attrs = node_metrics[["layer", "window_id", "ticker", label_column]].copy()
+    merged = membership.merge(attrs, on=["layer", "window_id", "ticker"], how="left")
+    rows: list[dict[str, Any]] = []
+    for keys, group in merged.groupby(["window_id", "quarter", "end_date"], dropna=False):
+        window_id, quarter, end_date = keys
+        valid = group[group[label_column].map(clean_label) != ""].copy()
+        if valid.empty:
+            score = np.nan
+        else:
+            score = adjusted_mutual_info_score(valid[label_column].astype(str), valid["community_id"].astype(str))
+        rows.append(
+            {
+                "window_id": int(window_id),
+                "quarter": quarter,
+                "end_date": pd.Timestamp(end_date),
+                "community_gics_ami": score,
+                "n_labelled": len(valid),
+            }
+        )
+    return pd.DataFrame(rows).sort_values("end_date")
+
+
+def partition_stability_ami(
+    node_communities: pd.DataFrame,
+    layer: str = "return",
+    method: str = "leiden",
+) -> pd.DataFrame:
+    membership = node_communities[
+        (node_communities["layer"] == layer) & (node_communities["community_method"] == method)
+    ].copy()
+    rows: list[dict[str, Any]] = []
+    windows = sorted(membership["window_id"].unique())
+    date_by_window = membership.drop_duplicates("window_id").set_index("window_id")["end_date"].to_dict()
+    quarter_by_window = membership.drop_duplicates("window_id").set_index("window_id")["quarter"].to_dict()
+    labels = {
+        window_id: membership[membership["window_id"] == window_id].set_index("ticker")["community_id"].astype(str)
+        for window_id in windows
+    }
+    for previous_id, current_id in zip(windows[:-1], windows[1:], strict=False):
+        joined = pd.concat(
+            [labels[previous_id].rename("previous"), labels[current_id].rename("current")],
+            axis=1,
+            join="inner",
+        ).dropna()
+        score = (
+            adjusted_mutual_info_score(joined["previous"], joined["current"])
+            if len(joined) >= 2
+            else np.nan
+        )
+        rows.append(
+            {
+                "window_id": int(current_id),
+                "quarter": quarter_by_window.get(current_id),
+                "end_date": pd.Timestamp(date_by_window.get(current_id)),
+                "partition_stability_ami": score,
+                "n_common_nodes": len(joined),
+            }
+        )
+    return pd.DataFrame(rows).sort_values("end_date")
+
+
+def plot_ami_stability(results: dict[str, pd.DataFrame], output_dir: Path, data_dir: Path) -> None:
+    community_ami = ami_by_window(results["node_communities"], results["node_metrics"])
+    stability = partition_stability_ami(results["node_communities"])
+    merged = community_ami.merge(stability, on=["window_id", "quarter", "end_date"], how="left")
+    merged.to_csv(data_dir / "fig01_ami_stability_through_time.csv", index=False)
+
+    fig, ax = plt.subplots(figsize=(7.0, 4.1))
+    shade_crises(ax)
+    ax.plot(
+        merged["end_date"],
+        merged["community_gics_ami"],
+        color="#243B53",
+        linewidth=2.1,
+        label="Community vs GICS sector AMI",
+    )
+    ax.plot(
+        merged["end_date"],
+        merged["partition_stability_ami"],
+        color="#D07C40",
+        linewidth=1.8,
+        linestyle="--",
+        label="Consecutive-quarter community AMI",
+    )
+    ax.set_title("Industry alignment and community stability through time")
+    ax.set_ylabel("Adjusted mutual information")
+    ax.set_xlabel("Quarter end")
+    ax.set_ylim(bottom=0)
+    ax.legend(loc="best")
+    ax.grid(True, alpha=0.35)
+    plt.xticks(rotation=35, ha="right")
+    fig.tight_layout()
+    save_figure(fig, output_dir, "fig01_ami_stability_through_time")
+    plt.close(fig)
+
+
+def load_pipeline_config(root: Path) -> dict[str, Any]:
+    config_path = root / "configs" / "tmfg_pipeline.json"
+    if not config_path.exists():
+        raise FileNotFoundError(f"Missing pipeline config: {config_path}")
+    with config_path.open("r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def prepare_return_matrix_for_baseline(root: Path, config: dict[str, Any]) -> pd.DataFrame:
+    raw = config.get("raw", {})
+    network = config.get("network", {})
+    input_file = root / raw.get("return_input_file", "data/raw/all_price_chunks_and_rescue.csv")
+    matrix, _report = prepare_measure_matrix(
+        measure="return",
+        input_file=input_file,
+        input_dir=None,
+        pattern="*.parquet",
+        value_column=None,
+        transform=network.get("return_transform", "none"),
+        max_ticker_missing_fraction=float(network.get("max_ticker_missing_fraction", 0.2)),
+        max_date_missing_fraction=float(network.get("max_date_missing_fraction", 0.2)),
+        imputation_method=network.get("imputation_method", "ffill_then_ticker_median"),
+        ffill_limit=int(network.get("ffill_limit", 5)),
+        min_variance=float(network.get("min_variance", 1e-12)),
+    )
+    return matrix
+
+
+def build_mst_from_window(
+    window_values: pd.DataFrame,
+    min_window_observations: int,
+    min_variance: float,
+) -> nx.Graph:
+    observations = window_values.notna().sum(axis=0)
+    variance = window_values.var(axis=0, skipna=True)
+    keep = observations[observations >= min_window_observations].index.intersection(
+        variance[variance > min_variance].index
+    )
+    window = window_values.loc[:, keep]
+    if window.shape[1] < 4:
+        raise ValueError("Fewer than four tickers have enough variation in this window.")
+
+    corr = window.corr(method="pearson").replace([np.inf, -np.inf], np.nan).fillna(0.0).clip(-1.0, 1.0)
+    np.fill_diagonal(corr.values, 1.0)
+    similarity = correlation_to_similarity(corr)
+
+    nodes = list(map(str, corr.columns))
+    similarity_np = similarity.to_numpy(dtype=float)
+    corr_np = corr.to_numpy(dtype=float)
+    cost = 2.0 - similarity_np
+    np.fill_diagonal(cost, 0.0)
+    tree = minimum_spanning_tree(cost).tocoo()
+
+    graph = nx.Graph()
+    graph.add_nodes_from(nodes)
+    for source_idx, target_idx in zip(tree.row, tree.col, strict=False):
+        if source_idx == target_idx:
+            continue
+        source = nodes[int(source_idx)]
+        target = nodes[int(target_idx)]
+        sim = float(similarity_np[int(source_idx), int(target_idx)])
+        graph.add_edge(
+            source,
+            target,
+            similarity=sim,
+            weight=sim,
+            correlation=float(corr_np[int(source_idx), int(target_idx)]),
+        )
+    return graph
+
+
+def community_gics_ami_for_graph(
+    graph: nx.Graph,
+    sector_by_ticker: pd.Series,
+    method: str = "leiden",
+    seed: int = 42,
+) -> tuple[float, str, int]:
+    try:
+        mapping = detect_communities(graph, method=method, seed=seed, weight="similarity")
+        used_method = method
+    except Exception:
+        mapping = detect_communities(graph, method="louvain", seed=seed, weight="similarity")
+        used_method = "louvain"
+
+    common = [
+        ticker
+        for ticker in sorted(set(mapping) & set(sector_by_ticker.index.astype(str)))
+        if clean_label(sector_by_ticker.get(ticker, "")) != ""
+    ]
+    if len(common) < 2:
+        return np.nan, used_method, len(common)
+    score = adjusted_mutual_info_score(
+        [clean_label(sector_by_ticker.get(ticker, "")) for ticker in common],
+        [str(mapping[ticker]) for ticker in common],
+    )
+    return float(score), used_method, len(common)
+
+
+def filter_comparison_scores(root: Path, results: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    tmfg = ami_by_window(results["node_communities"], results["node_metrics"], layer="return", method="leiden")
+    manifest = results["network_manifest"][results["network_manifest"]["layer"] == "return"][
+        ["window_id", "n_nodes", "n_edges"]
+    ]
+    tmfg = tmfg.merge(manifest, on="window_id", how="left")
+    tmfg["filter"] = "TMFG"
+    tmfg["community_method"] = "leiden"
+
+    config = load_pipeline_config(root)
+    matrix = prepare_return_matrix_for_baseline(root, config)
+    network = config.get("network", {})
+    min_window_observations = int(network.get("min_window_observations", 60))
+    min_variance = float(network.get("min_variance", 1e-12))
+
+    rows: list[dict[str, Any]] = []
+    return_manifest = results["network_manifest"][results["network_manifest"]["layer"] == "return"].sort_values("end_date")
+    for row in return_manifest.itertuples(index=False):
+        window_values = matrix.loc[pd.Timestamp(row.start_date) : pd.Timestamp(row.end_date)]
+        try:
+            graph = build_mst_from_window(
+                window_values,
+                min_window_observations=min_window_observations,
+                min_variance=min_variance,
+            )
+            sectors = (
+                results["node_metrics"][
+                    (results["node_metrics"]["layer"] == "return")
+                    & (results["node_metrics"]["window_id"] == int(row.window_id))
+                ]
+                .assign(ticker=lambda frame: frame["ticker"].astype(str))
+                .set_index("ticker")["gics_sector"]
+                .map(clean_label)
+            )
+            score, method, n_labelled = community_gics_ami_for_graph(graph, sectors)
+            rows.append(
+                {
+                    "window_id": int(row.window_id),
+                    "quarter": row.quarter,
+                    "end_date": pd.Timestamp(row.end_date),
+                    "community_gics_ami": score,
+                    "n_labelled": n_labelled,
+                    "n_nodes": graph.number_of_nodes(),
+                    "n_edges": graph.number_of_edges(),
+                    "filter": "MST",
+                    "community_method": method,
+                }
+            )
+        except Exception as exc:
+            LOGGER.warning("MST filter comparison skipped for %s: %s", row.quarter, exc)
+
+    mst = pd.DataFrame(rows)
+    columns = [
+        "filter",
+        "community_method",
+        "window_id",
+        "quarter",
+        "end_date",
+        "community_gics_ami",
+        "n_labelled",
+        "n_nodes",
+        "n_edges",
+    ]
+    combined = pd.concat([tmfg[columns], mst[columns]], ignore_index=True)
+    return combined.sort_values(["filter", "end_date"])
+
+
+def plot_filter_comparison(root: Path, results: dict[str, pd.DataFrame], output_dir: Path, data_dir: Path) -> None:
+    scores = filter_comparison_scores(root, results)
+    scores.to_csv(data_dir / "fig00_filter_comparison_tmfg_mst.csv", index=False)
+
+    fig, ax = plt.subplots(figsize=(7.0, 3.7))
+    shade_crises(ax)
+    colors = {"TMFG": "#243B53", "MST": "#7B8794"}
+    for filter_name, group in scores.groupby("filter"):
+        group = group.sort_values("end_date")
+        ax.plot(
+            group["end_date"],
+            group["community_gics_ami"],
+            color=colors.get(filter_name, "#4B5563"),
+            linewidth=2.0 if filter_name == "TMFG" else 1.7,
+            linestyle="-" if filter_name == "TMFG" else "--",
+            label=filter_name,
+        )
+    ax.set_title("Filter comparison: industry signal retained by TMFG versus MST")
+    ax.set_ylabel("Community vs GICS sector AMI")
+    ax.set_xlabel("Quarter end")
+    ax.set_ylim(bottom=0)
+    ax.grid(True, alpha=0.32)
+    ax.legend(loc="best")
+    plt.xticks(rotation=35, ha="right")
+    fig.tight_layout()
+    save_figure(fig, output_dir, "fig00_filter_comparison_tmfg_mst")
+    plt.close(fig)
+
+
+def sector_order(industry_distribution: pd.DataFrame, metric: str = "strength_mean") -> list[str]:
+    if industry_distribution.empty or metric not in industry_distribution.columns:
+        return list(SECTOR_PALETTE.keys())
+    order = (
+        industry_distribution[industry_distribution["layer"] == "return"]
+        .groupby("gics_sector")[metric]
+        .median()
+        .sort_values(ascending=False)
+        .index.tolist()
+    )
+    return [sector for sector in order if clean_label(sector)]
+
+
+def plot_sector_metric_distributions(results: dict[str, pd.DataFrame], output_dir: Path, data_dir: Path) -> None:
+    data = results["industry_distribution"].copy()
+    data = data[data["layer"] == "return"].copy()
+    metrics = [
+        ("degree_mean", "Mean degree"),
+        ("strength_mean", "Mean strength"),
+        ("betweenness_centrality_mean", "Mean betweenness"),
+        ("clustering_mean", "Mean clustering"),
+    ]
+    metrics = [(col, title) for col, title in metrics if col in data.columns]
+    data.to_csv(data_dir / "fig02_sector_metric_distributions.csv", index=False)
+    order = sector_order(data)
+    palette = {sector: SECTOR_PALETTE.get(sector, SECTOR_PALETTE["Unknown"]) for sector in order}
+
+    fig, axes = plt.subplots(2, 2, figsize=(8.0, 7.1), sharey=True)
+    axes_flat = axes.ravel()
+    for ax, (column, title) in zip(axes_flat, metrics, strict=False):
+        sns.violinplot(
+            data=data,
+            y="gics_sector",
+            x=column,
+            hue="gics_sector",
+            order=order,
+            palette=palette,
+            inner="quartile",
+            linewidth=0.8,
+            cut=0,
+            legend=False,
+            ax=ax,
+        )
+        ax.set_title(title)
+        ax.set_xlabel("")
+        ax.set_ylabel("")
+        ax.grid(axis="x", alpha=0.25)
+    for ax in axes_flat[len(metrics) :]:
+        ax.axis("off")
+    fig.suptitle("Sector structural fingerprints across quarterly return TMFGs", y=1.01, fontsize=11)
+    fig.tight_layout()
+    save_figure(fig, output_dir, "fig02_sector_metric_distributions")
+    plt.close(fig)
+
+
+def eta_squared(values: pd.Series, groups: pd.Series) -> float:
+    frame = pd.DataFrame({"value": pd.to_numeric(values, errors="coerce"), "group": groups.astype(str)})
+    frame = frame.replace([np.inf, -np.inf], np.nan).dropna()
+    frame = frame[frame["group"].map(clean_label) != ""]
+    if len(frame) < 3 or frame["value"].nunique() <= 1 or frame["group"].nunique() <= 1:
+        return np.nan
+    overall = frame["value"].mean()
+    total_ss = float(((frame["value"] - overall) ** 2).sum())
+    if total_ss <= 0:
+        return np.nan
+    between_ss = 0.0
+    for _, group in frame.groupby("group"):
+        between_ss += len(group) * float((group["value"].mean() - overall) ** 2)
+    return between_ss / total_ss
+
+
+def feature_partition_scores(
+    node_metrics: pd.DataFrame,
+    node_communities: pd.DataFrame,
+    layer: str = "return",
+    method: str = "leiden",
+) -> pd.DataFrame:
+    membership = node_communities[
+        (node_communities["layer"] == layer) & (node_communities["community_method"] == method)
+    ].copy()
+    metrics = node_metrics[node_metrics["layer"] == layer].copy()
+    merged = metrics.merge(
+        membership[["layer", "window_id", "ticker", "community_id"]],
+        on=["layer", "window_id", "ticker"],
+        how="left",
+    )
+    rows: list[dict[str, Any]] = []
+    for keys, group in merged.groupby(["window_id", "quarter", "end_date"], dropna=False):
+        window_id, quarter, end_date = keys
+        for feature in ("pe_ratio", "cumulative_return"):
+            rows.append(
+                {
+                    "window_id": int(window_id),
+                    "quarter": quarter,
+                    "end_date": pd.Timestamp(end_date),
+                    "feature": feature,
+                    "partition": "Leiden communities",
+                    "eta_squared": eta_squared(group[feature], group["community_id"]),
+                }
+            )
+            rows.append(
+                {
+                    "window_id": int(window_id),
+                    "quarter": quarter,
+                    "end_date": pd.Timestamp(end_date),
+                    "feature": feature,
+                    "partition": "GICS sectors",
+                    "eta_squared": eta_squared(group[feature], group["gics_sector"]),
+                }
+            )
+    return pd.DataFrame(rows).sort_values(["feature", "partition", "end_date"])
+
+
+def plot_feature_partition_structure(results: dict[str, pd.DataFrame], output_dir: Path, data_dir: Path) -> None:
+    scores = feature_partition_scores(results["node_metrics"], results["node_communities"])
+    scores.to_csv(data_dir / "fig03_feature_partition_structure.csv", index=False)
+
+    features = [("pe_ratio", "PE ratio"), ("cumulative_return", "Cumulative return")]
+    partitions = ["Leiden communities", "GICS sectors"]
+    fig, axes = plt.subplots(2, 2, figsize=(8.0, 5.8), sharex=True, sharey=True)
+    for row_idx, (feature, feature_label) in enumerate(features):
+        for col_idx, partition in enumerate(partitions):
+            ax = axes[row_idx, col_idx]
+            subset = scores[(scores["feature"] == feature) & (scores["partition"] == partition)]
+            shade_crises(ax)
+            ax.plot(subset["end_date"], subset["eta_squared"], color="#243B53", linewidth=1.8)
+            ax.set_title(f"{feature_label} by {partition}")
+            ax.set_ylim(0, max(0.35, np.nanmax(scores["eta_squared"]) * 1.05))
+            ax.grid(True, alpha=0.3)
+            if row_idx == 1:
+                ax.set_xlabel("Quarter end")
+            if col_idx == 0:
+                ax.set_ylabel("Variance explained (eta²)")
+            ax.tick_params(axis="x", rotation=35)
+    fig.suptitle("Feature structure captured by network communities versus GICS", y=1.02, fontsize=11)
+    fig.tight_layout()
+    save_figure(fig, output_dir, "fig03_feature_partition_structure")
+    plt.close(fig)
+
+
+def choose_window(manifest: pd.DataFrame, quarter: str, layer: str = "return") -> int:
+    subset = manifest[(manifest["layer"] == layer) & (manifest["quarter"] == quarter)]
+    if not subset.empty:
+        return int(subset["window_id"].iloc[0])
+    available = manifest[manifest["layer"] == layer].copy()
+    available["end_date"] = pd.to_datetime(available["end_date"])
+    target = pd.Period(quarter, freq="Q").to_timestamp(how="end")
+    idx = (available["end_date"] - target).abs().idxmin()
+    return int(available.loc[idx, "window_id"])
+
+
+def build_snapshot_graph(edge_list: pd.DataFrame, node_metrics: pd.DataFrame, layer: str, window_id: int) -> nx.Graph:
+    edges = edge_list[(edge_list["layer"] == layer) & (edge_list["window_id"] == window_id)]
+    attrs = node_metrics[(node_metrics["layer"] == layer) & (node_metrics["window_id"] == window_id)]
+    graph = nx.Graph()
+    for row in attrs.to_dict(orient="records"):
+        graph.add_node(str(row["ticker"]), **row)
+    for row in edges.itertuples(index=False):
+        graph.add_edge(str(row.source), str(row.target), weight=float(row.similarity), correlation=float(row.correlation))
+    return graph
+
+
+def graph_layout(graph: nx.Graph, seed: int = 42) -> dict[str, tuple[float, float]]:
+    try:
+        import igraph as ig
+
+        nodes = list(graph.nodes())
+        index = {node: idx for idx, node in enumerate(nodes)}
+        edges = [(index[u], index[v]) for u, v in graph.edges()]
+        weights = [float(graph[u][v].get("weight", 1.0)) for u, v in graph.edges()]
+        ig_graph = ig.Graph(n=len(nodes), edges=edges, directed=False)
+        layout = ig_graph.layout_fruchterman_reingold(weights=weights, niter=700)
+        coords = np.asarray(layout.coords, dtype=float)
+        coords = (coords - coords.mean(axis=0)) / np.maximum(coords.std(axis=0), 1e-9)
+        return {node: tuple(coords[index[node]]) for node in nodes}
+    except Exception:
+        return nx.spring_layout(graph, weight="weight", seed=seed, iterations=250)
+
+
+def draw_snapshot(ax, graph: nx.Graph, title: str) -> None:
+    pos = graph_layout(graph)
+    sectors = [clean_label(graph.nodes[node].get("gics_sector", "")) or "Unknown" for node in graph.nodes()]
+    node_colors = [SECTOR_PALETTE.get(sector, SECTOR_PALETTE["Unknown"]) for sector in sectors]
+    degrees = dict(graph.degree())
+    node_sizes = [7 + 2.2 * np.sqrt(degrees.get(node, 0)) for node in graph.nodes()]
+    edge_widths = [0.18 + 0.8 * float(graph[u][v].get("weight", 0.0)) for u, v in graph.edges()]
+
+    nx.draw_networkx_edges(graph, pos, ax=ax, width=edge_widths, alpha=0.16, edge_color="#4B5563")
+    nx.draw_networkx_nodes(
+        graph,
+        pos,
+        ax=ax,
+        node_size=node_sizes,
+        node_color=node_colors,
+        linewidths=0.15,
+        edgecolors="white",
+        alpha=0.92,
+    )
+    ax.set_title(title)
+    ax.axis("off")
+
+
+def plot_network_snapshots(results: dict[str, pd.DataFrame], output_dir: Path, data_dir: Path) -> None:
+    calm_window = choose_window(results["network_manifest"], "2017Q4")
+    crisis_window = choose_window(results["network_manifest"], "2020Q1")
+    snapshots = pd.DataFrame(
+        [
+            {"label": "Calm quarter", "quarter": "2017Q4", "window_id": calm_window},
+            {"label": "Crisis quarter", "quarter": "2020Q1", "window_id": crisis_window},
+        ]
+    )
+    snapshots.to_csv(data_dir / "fig04_network_snapshots_windows.csv", index=False)
+    calm = build_snapshot_graph(results["edge_list"], results["node_metrics"], "return", calm_window)
+    crisis = build_snapshot_graph(results["edge_list"], results["node_metrics"], "return", crisis_window)
+
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 5.4))
+    draw_snapshot(axes[0], calm, f"Calm return TMFG ({snapshots.loc[0, 'quarter']})")
+    draw_snapshot(axes[1], crisis, f"Crisis return TMFG ({snapshots.loc[1, 'quarter']})")
+
+    handles = [
+        plt.Line2D([0], [0], marker="o", color="none", markerfacecolor=color, markeredgecolor="white", markersize=6, label=sector)
+        for sector, color in SECTOR_PALETTE.items()
+        if sector != "Unknown"
+    ]
+    fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.02))
+    fig.suptitle("Sector-coloured TMFG snapshots", y=1.01, fontsize=11)
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    save_figure(fig, output_dir, "fig04_network_snapshots_sector_colored")
+    plt.close(fig)
+
+
+def sector_migration_scores(
+    node_communities: pd.DataFrame,
+    node_metrics: pd.DataFrame,
+    layer: str = "return",
+    method: str = "leiden",
+) -> pd.DataFrame:
+    membership = node_communities[
+        (node_communities["layer"] == layer) & (node_communities["community_method"] == method)
+    ].copy()
+    windows = sorted(membership["window_id"].unique())
+    labels = {
+        window_id: membership[membership["window_id"] == window_id].set_index("ticker")["community_id"].astype(str)
+        for window_id in windows
+    }
+    date_by_window = membership.drop_duplicates("window_id").set_index("window_id")["end_date"].to_dict()
+    quarter_by_window = membership.drop_duplicates("window_id").set_index("window_id")["quarter"].to_dict()
+    sectors_by_window = {
+        window_id: node_metrics[(node_metrics["layer"] == layer) & (node_metrics["window_id"] == window_id)]
+        .set_index("ticker")["gics_sector"]
+        .astype(str)
+        for window_id in windows
+    }
+
+    rows: list[dict[str, Any]] = []
+    for previous_id, current_id in zip(windows[:-1], windows[1:], strict=False):
+        joined = pd.concat(
+            [labels[previous_id].rename("previous"), labels[current_id].rename("current")],
+            axis=1,
+            join="inner",
+        ).dropna()
+        if joined.empty:
+            continue
+        table = pd.crosstab(joined["previous"], joined["current"])
+        mapping = table.idxmax(axis=1).to_dict()
+        joined["mapped_previous"] = joined["previous"].map(mapping)
+        joined["preserved"] = joined["mapped_previous"] == joined["current"]
+        joined["gics_sector"] = sectors_by_window[current_id].reindex(joined.index)
+        joined = joined[joined["gics_sector"].map(clean_label) != ""]
+        for sector, group in joined.groupby("gics_sector"):
+            rows.append(
+                {
+                    "window_id": int(current_id),
+                    "quarter": quarter_by_window.get(current_id),
+                    "end_date": pd.Timestamp(date_by_window.get(current_id)),
+                    "gics_sector": sector,
+                    "community_preservation_rate": float(group["preserved"].mean()),
+                    "n_nodes": int(len(group)),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def plot_sector_migration_heatmap(results: dict[str, pd.DataFrame], output_dir: Path, data_dir: Path) -> None:
+    migration = sector_migration_scores(results["node_communities"], results["node_metrics"])
+    migration.to_csv(data_dir / "fig05_sector_migration_heatmap.csv", index=False)
+    if migration.empty:
+        return
+    order = sector_order(results["industry_distribution"])
+    pivot = migration.pivot_table(
+        index="gics_sector",
+        columns="quarter",
+        values="community_preservation_rate",
+        aggfunc="mean",
+    ).reindex(order)
+    fig, ax = plt.subplots(figsize=(11.5, 4.6))
+    sns.heatmap(
+        pivot,
+        cmap="mako",
+        vmin=0,
+        vmax=1,
+        linewidths=0.0,
+        cbar_kws={"label": "Community preservation rate"},
+        ax=ax,
+    )
+    ax.set_title("Sector-level community preservation across consecutive quarters")
+    ax.set_xlabel("Current quarter")
+    ax.set_ylabel("")
+    step = max(1, len(pivot.columns) // 12)
+    ax.set_xticks(np.arange(0.5, len(pivot.columns), step))
+    ax.set_xticklabels(pivot.columns[::step], rotation=45, ha="right")
+    fig.tight_layout()
+    save_figure(fig, output_dir, "fig05_sector_migration_heatmap")
+    plt.close(fig)
+
+
+def sector_homophily(results: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    edge_list = results["edge_list"]
+    node_metrics = results["node_metrics"]
+    rows: list[dict[str, Any]] = []
+    for keys, edges in edge_list.groupby(["layer", "window_id", "quarter", "end_date"], dropna=False):
+        layer, window_id, quarter, end_date = keys
+        attrs = node_metrics[(node_metrics["layer"] == layer) & (node_metrics["window_id"] == window_id)]
+        sector = attrs.set_index("ticker")["gics_sector"].map(clean_label)
+        source = edges["source"].map(sector)
+        target = edges["target"].map(sector)
+        valid = source.map(clean_label).ne("") & target.map(clean_label).ne("")
+        if valid.sum() == 0:
+            observed = np.nan
+        else:
+            observed = (source[valid].values == target[valid].values).mean()
+        counts = sector[sector.map(clean_label).ne("")].value_counts()
+        n = counts.sum()
+        expected = float((counts * (counts - 1)).sum() / (n * (n - 1))) if n > 1 else np.nan
+        rows.append(
+            {
+                "layer": layer,
+                "window_id": int(window_id),
+                "quarter": quarter,
+                "end_date": pd.Timestamp(end_date),
+                "within_sector_edge_fraction": observed,
+                "random_expectation": expected,
+                "homophily_lift": observed / expected if expected and expected > 0 else np.nan,
+                "labelled_edges": int(valid.sum()),
+            }
+        )
+    return pd.DataFrame(rows).sort_values(["layer", "end_date"])
+
+
+def plot_sector_homophily(results: dict[str, pd.DataFrame], output_dir: Path, data_dir: Path) -> None:
+    hom = sector_homophily(results)
+    hom.to_csv(data_dir / "fig06_sector_homophily_through_time.csv", index=False)
+    fig, axes = plt.subplots(2, 1, figsize=(7.5, 5.8), sharex=True, sharey=True)
+    for ax, layer in zip(axes, ["return", "volume"], strict=False):
+        subset = hom[hom["layer"] == layer]
+        shade_crises(ax)
+        ax.plot(
+            subset["end_date"],
+            subset["within_sector_edge_fraction"],
+            color=LAYER_COLORS.get(layer, "#243B53"),
+            linewidth=1.9,
+            label="Observed within-sector edges",
+        )
+        ax.plot(
+            subset["end_date"],
+            subset["random_expectation"],
+            color="#6B7280",
+            linestyle="--",
+            linewidth=1.5,
+            label="Random expectation",
+        )
+        ax.set_title(f"{layer.title()} layer")
+        ax.set_ylabel("Edge fraction")
+        ax.grid(True, alpha=0.3)
+        ax.legend(loc="best")
+    axes[-1].set_xlabel("Quarter end")
+    plt.xticks(rotation=35, ha="right")
+    fig.suptitle("Sector homophily through time", y=1.01, fontsize=11)
+    fig.tight_layout()
+    save_figure(fig, output_dir, "fig06_sector_homophily_through_time")
+    plt.close(fig)
+
+
+def plot_return_volume_agreement(results: dict[str, pd.DataFrame], output_dir: Path, data_dir: Path) -> None:
+    edge_lag = results["edge_lag"].copy()
+    community_lag = results["community_lag"].copy()
+    edge_lag.to_csv(data_dir / "fig07_edge_lag_data.csv", index=False)
+    community_lag.to_csv(data_dir / "fig07_community_lag_data.csv", index=False)
+    fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.7))
+    if not edge_lag.empty:
+        edge_summary = edge_lag.groupby("lag", as_index=False)["edge_jaccard"].mean()
+        axes[0].plot(edge_summary["lag"], edge_summary["edge_jaccard"], marker="o", color="#243B53")
+        axes[0].set_title("Edge overlap by lag")
+        axes[0].set_xlabel("Lag")
+        axes[0].set_ylabel("Mean edge Jaccard")
+        axes[0].grid(True, alpha=0.3)
+    if not community_lag.empty:
+        for method, group in community_lag.groupby("community_method"):
+            summary = group.groupby("lag", as_index=False)["community_nmi"].mean()
+            axes[1].plot(
+                summary["lag"],
+                summary["community_nmi"],
+                marker="o",
+                linewidth=1.3,
+                label=method,
+                color=METHOD_COLORS.get(method),
+            )
+        axes[1].set_title("Community agreement by lag")
+        axes[1].set_xlabel("Lag")
+        axes[1].set_ylabel("Mean NMI")
+        axes[1].grid(True, alpha=0.3)
+        axes[1].legend(fontsize=7)
+    fig.suptitle("Return-volume layer agreement", y=1.02, fontsize=11)
+    fig.tight_layout()
+    save_figure(fig, output_dir, "fig07_return_volume_agreement")
+    plt.close(fig)
+
+
+def run(root: Path, output_dir: Path) -> None:
+    apply_thesis_style()
+    output_dir.mkdir(parents=True, exist_ok=True)
+    data_dir = output_dir / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    results = load_results(root)
+    required = ["edge_list", "node_metrics", "node_communities", "graph_metrics"]
+    missing = [name for name in required if results[name].empty]
+    if missing:
+        raise RuntimeError(f"Missing required result tables: {missing}")
+
+    LOGGER.info("Generating filter comparison figure")
+    plot_filter_comparison(root, results, output_dir, data_dir)
+    LOGGER.info("Generating Figure 1")
+    plot_ami_stability(results, output_dir, data_dir)
+    LOGGER.info("Generating Figure 2")
+    plot_sector_metric_distributions(results, output_dir, data_dir)
+    LOGGER.info("Generating Figure 3")
+    plot_feature_partition_structure(results, output_dir, data_dir)
+    LOGGER.info("Generating Figure 4")
+    plot_network_snapshots(results, output_dir, data_dir)
+    LOGGER.info("Generating Figure 5")
+    plot_sector_migration_heatmap(results, output_dir, data_dir)
+    LOGGER.info("Generating Figure 6")
+    plot_sector_homophily(results, output_dir, data_dir)
+    LOGGER.info("Generating Figure 7")
+    plot_return_volume_agreement(results, output_dir, data_dir)
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Generate thesis figures from processed TMFG results.")
+    parser.add_argument("--root", default=".", help="Project root containing data/processed.")
+    parser.add_argument("--output-dir", default="outputs/figures", help="Figure output directory.")
+    parser.add_argument("--verbose", action="store_true")
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    configure_logging(args.verbose)
+    root = Path(args.root).resolve()
+    output_dir = (root / args.output_dir).resolve() if not Path(args.output_dir).is_absolute() else Path(args.output_dir)
+    run(root, output_dir)
+
+
+if __name__ == "__main__":
+    main()

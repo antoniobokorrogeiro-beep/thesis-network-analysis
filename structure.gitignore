@@ -1,0 +1,12 @@
+data/raw/
+data/processed/
+outputs/
+logs/
+__pycache__/
+.ipynb_checkpoints/
+.env
+.DS_Store
+*.npy
+*.npz
+*.pkl
+*.parquet
