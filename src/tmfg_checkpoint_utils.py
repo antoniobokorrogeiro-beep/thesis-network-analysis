@@ -74,14 +74,21 @@ def graph_from_edge_checkpoint(edge_group: pd.DataFrame, node_attrs: pd.DataFram
     return graph
 
 
-def matching_node_attributes(node_attributes: pd.DataFrame, layer: str, window_id: int) -> pd.DataFrame:
+def matching_node_attributes(
+    node_attributes: pd.DataFrame,
+    layer: str,
+    window_id: int,
+    window_size: int | None = None,
+) -> pd.DataFrame:
     if node_attributes.empty:
         return pd.DataFrame()
     mask = (node_attributes["layer"] == layer) & (node_attributes["window_id"] == window_id)
+    if window_size is not None and "window_size" in node_attributes.columns:
+        mask &= node_attributes["window_size"] == window_size
     attrs = node_attributes.loc[mask].copy()
     if attrs.empty:
         return attrs
-    drop_columns = ["layer", "window_id", "quarter", "start_date", "end_date"]
+    drop_columns = ["layer", "window_size", "window_id", "quarter", "start_date", "end_date"]
     return attrs.drop(columns=[column for column in drop_columns if column in attrs.columns])
 
 
@@ -90,14 +97,12 @@ def checkpoint_paths(config: dict[str, Any]) -> dict[str, Path]:
     network_metrics_dir = Path(cfg(config, "processed", "network_metrics_dir", "data/processed/network_metrics"))
     community_metrics_dir = Path(cfg(config, "processed", "community_metrics_dir", "data/processed/community_metrics"))
     alignment_metrics_dir = Path(cfg(config, "processed", "alignment_metrics_dir", "data/processed/alignment_metrics"))
-    lead_lag_metrics_dir = Path(cfg(config, "processed", "lead_lag_metrics_dir", "data/processed/lead_lag_metrics"))
     diagnostics_dir = Path(cfg(config, "processed", "diagnostics_dir", "data/processed/network_diagnostics"))
     return {
         "networks_dir": networks_dir,
         "network_metrics_dir": network_metrics_dir,
         "community_metrics_dir": community_metrics_dir,
         "alignment_metrics_dir": alignment_metrics_dir,
-        "lead_lag_metrics_dir": lead_lag_metrics_dir,
         "diagnostics_dir": diagnostics_dir,
         "edge_list": networks_dir / "edge_list_temporal.csv",
         "node_attributes": networks_dir / "node_attributes_temporal.csv",

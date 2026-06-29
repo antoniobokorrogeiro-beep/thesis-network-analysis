@@ -54,7 +54,8 @@ class ResultForRows:
 
 
 class WindowForRows:
-    def __init__(self, window_id: int, quarter: str, start_date: str, end_date: str) -> None:
+    def __init__(self, window_size: int, window_id: int, quarter: str, start_date: str, end_date: str) -> None:
+        self.window_size = int(window_size)
         self.window_id = int(window_id)
         self.quarter = str(quarter)
         self.start_date = pd.Timestamp(start_date)
@@ -77,21 +78,26 @@ def calculate_community_metrics(args: argparse.Namespace) -> dict[str, Path]:
     methods = split_csv(args.methods or cfg(config, "communities", "methods", ["greedy_modularity"]))
     seed = args.seed if args.seed is not None else cfg(config, "communities", "seed", 42)
     fail_on_error = args.fail_on_error or bool(cfg(config, "communities", "fail_on_error", False))
+    canonical_window = args.canonical_window
+    if canonical_window is None:
+        canonical_window = int(cfg(config, "network", "canonical_window", 126))
 
-    group_columns = ["layer", "window_id", "quarter", "start_date", "end_date"]
+    group_columns = ["layer", "window_size", "window_id", "quarter", "start_date", "end_date"]
     community_rows: list[dict[str, object]] = []
     summary_rows: list[dict[str, object]] = []
     graph_rows: list[dict[str, object]] = []
     errors: list[dict[str, object]] = []
 
     for keys, edge_group in edge_list.groupby(group_columns, dropna=False):
-        layer, window_id, quarter, start_date, end_date = keys
-        attrs = matching_node_attributes(node_attributes, str(layer), int(window_id))
+        layer, window_size, window_id, quarter, start_date, end_date = keys
+        attrs = matching_node_attributes(node_attributes, str(layer), int(window_id), int(window_size))
         graph = graph_from_edge_checkpoint(edge_group, attrs)
-        window = WindowForRows(int(window_id), str(quarter), str(start_date), str(end_date))
+        window = WindowForRows(int(window_size), int(window_id), str(quarter), str(start_date), str(end_date))
         result = ResultForRows(str(layer), window, graph)
         metric_subset = node_metrics[
-            (node_metrics["layer"] == layer) & (node_metrics["window_id"] == window_id)
+            (node_metrics["layer"] == layer)
+            & (node_metrics["window_size"] == window_size)
+            & (node_metrics["window_id"] == window_id)
         ].copy()
 
         for method in methods:
@@ -103,6 +109,7 @@ def calculate_community_metrics(args: argparse.Namespace) -> dict[str, Path]:
                 errors.append(
                     {
                         "layer": layer,
+                        "window_size": int(window_size),
                         "window_id": int(window_id),
                         "community_method": normalized_method,
                         "error": str(exc),
@@ -117,6 +124,7 @@ def calculate_community_metrics(args: argparse.Namespace) -> dict[str, Path]:
             graph_rows.append(
                 {
                     "layer": layer,
+                    "window_size": int(window_size),
                     "window_id": int(window_id),
                     "quarter": quarter,
                     "start_date": start_date,
@@ -130,8 +138,13 @@ def calculate_community_metrics(args: argparse.Namespace) -> dict[str, Path]:
     node_communities = pd.DataFrame(community_rows)
     community_summary = pd.DataFrame(summary_rows)
     graph_community_metrics = pd.DataFrame(graph_rows)
-    community_stability_frame = community_stability(node_communities)
-    cross_layer_stability_frame = cross_layer_community_stability(node_communities)
+    canonical_communities = (
+        node_communities[node_communities["window_size"] == canonical_window].copy()
+        if not node_communities.empty and "window_size" in node_communities.columns
+        else node_communities
+    )
+    community_stability_frame = community_stability(canonical_communities)
+    cross_layer_stability_frame = cross_layer_community_stability(canonical_communities)
     errors_frame = pd.DataFrame(errors)
 
     outputs = {
@@ -158,6 +171,7 @@ def calculate_community_metrics(args: argparse.Namespace) -> dict[str, Path]:
                 "node_metrics": node_metrics_path,
             },
             "methods": methods,
+            "canonical_window": canonical_window,
             "output_rows": {
                 "node_communities": len(node_communities),
                 "community_summary": len(community_summary),
@@ -185,6 +199,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--fail-on-error", action="store_true")
     parser.add_argument("--output-dir", default=None)
     parser.add_argument("--diagnostics-dir", default=None)
+    parser.add_argument("--canonical-window", type=int, default=None)
     parser.add_argument("--verbose", action="store_true")
     return parser.parse_args()
 

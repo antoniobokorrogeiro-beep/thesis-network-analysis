@@ -9,6 +9,7 @@ import pandas as pd
 from src.tmfg_checkpoint_utils import (
     DEFAULT_CONFIG_PATH,
     checkpoint_paths,
+    cfg,
     ensure_dir,
     graph_from_edge_checkpoint,
     load_config,
@@ -47,14 +48,17 @@ def calculate_network_metrics(args: argparse.Namespace) -> dict[str, Path]:
     node_attr_path = Path(args.node_attributes or paths["node_attributes"])
     edge_list = read_csv_checkpoint(edge_path, "edge list")
     node_attributes = read_csv_checkpoint(node_attr_path, "node attributes")
+    canonical_window = args.canonical_window
+    if canonical_window is None:
+        canonical_window = int(cfg(config, "network", "canonical_window", 126))
 
     node_frames: list[pd.DataFrame] = []
     graph_rows: list[dict[str, object]] = []
-    group_columns = ["layer", "window_id", "quarter", "start_date", "end_date"]
+    group_columns = ["layer", "window_size", "window_id", "quarter", "start_date", "end_date"]
 
     for keys, edge_group in edge_list.groupby(group_columns, dropna=False):
-        layer, window_id, quarter, start_date, end_date = keys
-        attrs = matching_node_attributes(node_attributes, str(layer), int(window_id))
+        layer, window_size, window_id, quarter, start_date, end_date = keys
+        attrs = matching_node_attributes(node_attributes, str(layer), int(window_id), int(window_size))
         graph = graph_from_edge_checkpoint(edge_group, attrs)
 
         node_metrics = calculate_node_metrics(graph)
@@ -70,6 +74,7 @@ def calculate_network_metrics(args: argparse.Namespace) -> dict[str, Path]:
         graph_rows.append(
             {
                 "layer": layer,
+                "window_size": int(window_size),
                 "window_id": int(window_id),
                 "quarter": quarter,
                 "start_date": start_date,
@@ -80,12 +85,22 @@ def calculate_network_metrics(args: argparse.Namespace) -> dict[str, Path]:
 
     node_metrics_frame = pd.concat(node_frames, ignore_index=True) if node_frames else pd.DataFrame()
     graph_metrics_frame = pd.DataFrame(graph_rows)
-    industry_windowed, industry_overall = summarize_industry_distribution(node_metrics_frame)
+    canonical_node_metrics = (
+        node_metrics_frame[node_metrics_frame["window_size"] == canonical_window].copy()
+        if not node_metrics_frame.empty and "window_size" in node_metrics_frame.columns
+        else node_metrics_frame
+    )
+    canonical_edges = (
+        edge_list[edge_list["window_size"] == canonical_window].copy()
+        if not edge_list.empty and "window_size" in edge_list.columns
+        else edge_list
+    )
+    industry_windowed, industry_overall = summarize_industry_distribution(canonical_node_metrics)
     attribute_links = attribute_topology_links(
-        node_metrics_frame,
+        canonical_node_metrics,
         min_group_size=args.min_industry_group_size,
     )
-    network_stability_frame = network_stability(edge_list)
+    network_stability_frame = network_stability(canonical_edges)
 
     outputs = {
         "node_metrics": output_dir / "node_metrics_temporal.csv",
@@ -106,6 +121,7 @@ def calculate_network_metrics(args: argparse.Namespace) -> dict[str, Path]:
         outputs["report"],
         {
             "inputs": {"edge_list": edge_path, "node_attributes": node_attr_path},
+            "canonical_window": canonical_window,
             "output_rows": {
                 "node_metrics": len(node_metrics_frame),
                 "graph_metrics": len(graph_metrics_frame),
@@ -130,6 +146,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output-dir", default=None)
     parser.add_argument("--diagnostics-dir", default=None)
     parser.add_argument("--min-industry-group-size", type=int, default=5)
+    parser.add_argument("--canonical-window", type=int, default=None)
     parser.add_argument("--verbose", action="store_true")
     return parser.parse_args()
 

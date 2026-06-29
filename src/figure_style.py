@@ -22,7 +22,7 @@ SECTOR_PALETTE = {
 
 LAYER_COLORS = {
     "return": "#2F6B9A",
-    "volume": "#D07C40",
+    "partial": "#D07C40",
 }
 
 METHOD_COLORS = {

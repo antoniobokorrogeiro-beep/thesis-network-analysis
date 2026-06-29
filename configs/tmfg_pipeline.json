@@ -1,7 +1,6 @@
 {
   "raw": {
     "return_input_file": "data/raw/all_price_chunks_and_rescue.csv",
-    "volume_input_file": "data/raw/daily_volume_2004_2024.csv",
     "pe_file": "data/raw/sp500_quarterly_pe_aligned.csv",
     "quarterly_return_attributes_file": "data/raw/sp500_quarterly_returns_aligned.csv",
     "reference_file": "data/raw/GICS_Master_list.csv"
@@ -11,16 +10,17 @@
     "network_metrics_dir": "data/processed/network_metrics",
     "community_metrics_dir": "data/processed/community_metrics",
     "alignment_metrics_dir": "data/processed/alignment_metrics",
-    "lead_lag_metrics_dir": "data/processed/lead_lag_metrics",
     "diagnostics_dir": "data/processed/network_diagnostics"
   },
   "network": {
-    "layers": ["return", "volume"],
+    "layers": ["return", "partial"],
     "window_size": 126,
+    "window_sizes": [63, 126, 252],
+    "canonical_window": 126,
+    "partial_sign_mode": "abs",
     "max_windows": 84,
     "window_selection": "last",
     "return_transform": "none",
-    "volume_transform": "log1p",
     "max_ticker_missing_fraction": 0.2,
     "max_date_missing_fraction": 0.2,
     "imputation_method": "ffill_then_ticker_median",
@@ -35,10 +35,5 @@
     "methods": ["leiden", "louvain", "greedy_modularity", "label_propagation"],
     "seed": 42,
     "fail_on_error": false
-  },
-  "lead_lag": {
-    "max_lag": 4,
-    "left_layer": "return",
-    "right_layer": "volume"
   }
 }

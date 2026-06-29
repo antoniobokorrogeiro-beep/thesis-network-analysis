@@ -53,6 +53,7 @@ def calculate_alignment_metrics(args: argparse.Namespace) -> dict[str, Path]:
         node_metrics[
             [
                 "layer",
+                "window_size",
                 "window_id",
                 "ticker",
                 "gics_sector",
@@ -64,16 +65,16 @@ def calculate_alignment_metrics(args: argparse.Namespace) -> dict[str, Path]:
                 "betweenness_centrality",
             ]
         ],
-        on=["layer", "window_id", "ticker"],
+        on=["layer", "window_size", "window_id", "ticker"],
         how="left",
     )
 
     alignment_rows: list[dict[str, object]] = []
     composition_rows: list[dict[str, object]] = []
-    group_columns = ["layer", "window_id", "quarter", "start_date", "end_date", "community_method"]
+    group_columns = ["layer", "window_size", "window_id", "quarter", "start_date", "end_date", "community_method"]
 
     for keys, group in merged.groupby(group_columns, dropna=False):
-        layer, window_id, quarter, start_date, end_date, method = keys
+        layer, window_size, window_id, quarter, start_date, end_date, method = keys
         communities = group.set_index("ticker")["community_id"].to_dict()
         for label_type, column in (
             ("gics_sector", "gics_sector"),
@@ -88,6 +89,7 @@ def calculate_alignment_metrics(args: argparse.Namespace) -> dict[str, Path]:
             alignment_rows.append(
                 {
                     "layer": layer,
+                    "window_size": int(window_size),
                     "window_id": int(window_id),
                     "quarter": quarter,
                     "start_date": start_date,
@@ -107,6 +109,7 @@ def calculate_alignment_metrics(args: argparse.Namespace) -> dict[str, Path]:
             composition_rows.append(
                 {
                     "layer": layer,
+                    "window_size": int(window_size),
                     "window_id": int(window_id),
                     "quarter": quarter,
                     "start_date": start_date,
@@ -132,6 +135,7 @@ def calculate_alignment_metrics(args: argparse.Namespace) -> dict[str, Path]:
 
     graph_alignment_columns = [
         "layer",
+        "window_size",
         "window_id",
         "quarter",
         "start_date",

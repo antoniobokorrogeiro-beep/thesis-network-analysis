@@ -7,14 +7,13 @@ Typical Colab setup:
 Typical run:
     !python temporal_sp500_tmfg.py \
         --return-input-dir /content/drive/MyDrive/xfinlink_temp_prices \
-        --volume-input-dir /content/drive/MyDrive/xfinlink_temp_volumes \
         --valuation-file /content/drive/MyDrive/sp500_valuation_preparation/clean_quarterly_valuation.parquet \
         --reference-file /content/drive/MyDrive/sp500_reference_audit/SP500_master_reference_checked.xlsx \
         --output-dir /content/drive/MyDrive/sp500_tmfg_outputs
 
-The pipeline builds two temporal network layers by default:
+The pipeline builds return and partial-correlation temporal networks by default:
     1. daily returns, 126-trading-day rolling correlations, quarterly anchors
-    2. volume, 126-trading-day rolling correlations, quarterly anchors
+    2. Ledoit-Wolf partial correlations from the same return windows
 
 Each correlation matrix is filtered with a greedy TMFG construction, then the
 script writes node, edge, graph, community, GICS-alignment, industry-distribution,
@@ -76,17 +75,6 @@ RETURN_ALIASES = (
     "simple_return",
     "pct_return",
 )
-VOLUME_ALIASES = (
-    "volume",
-    "volume_daily",
-    "daily_volume",
-    "trading_volume",
-    "shares_traded",
-    "share_volume",
-    "adj_volume",
-    "adjusted_volume",
-    "dollar_volume",
-)
 PE_ALIASES = (
     "pe_ratio",
     "pe",
@@ -110,11 +98,14 @@ NODE_METRIC_COLUMNS = (
     "avg_neighbor_correlation",
 )
 NODE_ATTRIBUTE_COLUMNS = ("pe_ratio", "cumulative_return")
+PARTIAL_SIGN_MODE = "abs"
+PARTIAL_SIGN_MODES = {"abs", "positive"}
 
 
 @dataclass(frozen=True)
 class WindowSpec:
     window_id: int
+    window_size: int
     quarter: str
     start_date: pd.Timestamp
     end_date: pd.Timestamp
@@ -224,6 +215,16 @@ def split_csv_arg(value: str | Sequence[str] | None, default: Sequence[str]) -> 
     return [part for part in values if part]
 
 
+def split_int_arg(value: str | Sequence[int] | Sequence[str] | None, default: Sequence[int]) -> list[int]:
+    if value is None:
+        return [int(part) for part in default]
+    if isinstance(value, str):
+        values = [part.strip() for part in value.split(",")]
+    else:
+        values = [str(part).strip() for part in value]
+    return [int(part) for part in values if part]
+
+
 def find_first_column(columns: Sequence[str], aliases: Sequence[str]) -> str | None:
     available = {snake_case(column): str(column) for column in columns}
     for alias in aliases:
@@ -275,8 +276,6 @@ def standardize_measure_frame(
         value_col = requested if requested in renamed.columns else None
     elif measure == "return":
         value_col = find_first_column(renamed.columns, RETURN_ALIASES)
-    elif measure == "volume":
-        value_col = find_first_column(renamed.columns, VOLUME_ALIASES)
     else:
         raise ValueError(f"Unknown measure {measure!r}")
 
@@ -300,9 +299,6 @@ def standardize_measure_frame(
             "value": pd.to_numeric(renamed[value_col], errors="coerce").replace([np.inf, -np.inf], np.nan),
         }
     )
-    if measure == "volume":
-        out.loc[out["value"] < 0, "value"] = np.nan
-
     valid = out["date"].notna() & (out["ticker"] != "") & out["value"].notna()
     return out.loc[valid].sort_values(["date", "ticker"]).reset_index(drop=True)
 
@@ -348,7 +344,7 @@ def load_measure_source(
     pattern: str = "*.parquet",
     value_column: str | None = None,
 ) -> pd.DataFrame:
-    """Load one return or volume long-form source."""
+    """Load one return long-form source."""
 
     if input_file and input_dir:
         raise ValueError(f"Provide either {measure} input_file or input_dir, not both.")
@@ -564,6 +560,7 @@ def select_quarterly_windows(
         specs.append(
             WindowSpec(
                 window_id=len(specs) + 1,
+                window_size=window_size,
                 quarter=str(period),
                 start_date=pd.Timestamp(trading_index[start_pos]),
                 end_date=pd.Timestamp(end_date),
@@ -581,6 +578,7 @@ def select_quarterly_windows(
     return [
         WindowSpec(
             window_id=idx,
+            window_size=spec.window_size,
             quarter=spec.quarter,
             start_date=spec.start_date,
             end_date=spec.end_date,
@@ -647,13 +645,27 @@ def add_weighted_edge(graph: nx.Graph, nodes: list[str], i: int, j: int, corr: n
 def build_tmfg_from_correlation(
     corr: pd.DataFrame,
     initial_tetra_candidates: int = 40,
+    distance: pd.DataFrame | None = None,
+    similarity: pd.DataFrame | None = None,
 ) -> nx.Graph:
     """Build a greedy Triangulated Maximally Filtered Graph from correlations."""
 
     corr = corr.replace([np.inf, -np.inf], np.nan).fillna(0.0).clip(-1.0, 1.0)
     np.fill_diagonal(corr.values, 1.0)
-    distance_df = correlation_to_distance(corr)
-    similarity_df = correlation_to_similarity(corr)
+    distance_df = (
+        correlation_to_distance(corr)
+        if distance is None
+        else distance.reindex(index=corr.index, columns=corr.columns).replace([np.inf, -np.inf], np.nan).fillna(0.0)
+    )
+    similarity_df = (
+        correlation_to_similarity(corr)
+        if similarity is None
+        else similarity.reindex(index=corr.index, columns=corr.columns).replace([np.inf, -np.inf], np.nan).fillna(0.0)
+    )
+    distance_df = distance_df.clip(lower=0.0)
+    similarity_df = similarity_df.clip(lower=0.0, upper=1.0)
+    np.fill_diagonal(distance_df.values, 0.0)
+    np.fill_diagonal(similarity_df.values, 1.0)
 
     nodes = list(map(str, corr.columns))
     corr_np = corr.to_numpy(dtype=float)
@@ -739,6 +751,18 @@ def build_tmfg_network(
     min_window_observations: int,
     min_variance: float,
 ) -> tuple[nx.Graph, pd.DataFrame]:
+    window = filtered_network_window(layer_values, min_window_observations, min_variance)
+    corr = window.corr(method="pearson").replace([np.inf, -np.inf], np.nan).fillna(0.0).clip(-1.0, 1.0)
+    np.fill_diagonal(corr.values, 1.0)
+    graph = build_tmfg_from_correlation(corr, initial_tetra_candidates=initial_tetra_candidates)
+    return graph, corr
+
+
+def filtered_network_window(
+    layer_values: pd.DataFrame,
+    min_window_observations: int,
+    min_variance: float,
+) -> pd.DataFrame:
     observations = layer_values.notna().sum(axis=0)
     variance = layer_values.var(axis=0, skipna=True)
     keep = observations[observations >= min_window_observations].index.intersection(
@@ -747,11 +771,67 @@ def build_tmfg_network(
     window = layer_values.loc[:, keep]
     if window.shape[1] < 4:
         raise ValueError("Fewer than four tickers have enough variation in this window.")
+    return window
 
-    corr = window.corr(method="pearson").replace([np.inf, -np.inf], np.nan).fillna(0.0).clip(-1.0, 1.0)
-    np.fill_diagonal(corr.values, 1.0)
-    graph = build_tmfg_from_correlation(corr, initial_tetra_candidates=initial_tetra_candidates)
-    return graph, corr
+
+def build_partial_tmfg_network(
+    layer_values: pd.DataFrame,
+    initial_tetra_candidates: int,
+    min_window_observations: int,
+    min_variance: float,
+    sign_mode: str = PARTIAL_SIGN_MODE,
+) -> tuple[nx.Graph, pd.DataFrame]:
+    if sign_mode not in PARTIAL_SIGN_MODES:
+        raise ValueError(f"PARTIAL_SIGN_MODE must be one of {sorted(PARTIAL_SIGN_MODES)}.")
+
+    try:
+        from sklearn.covariance import LedoitWolf
+    except ImportError as exc:  # pragma: no cover - depends on runtime environment.
+        raise ImportError("sklearn is required for partial-correlation networks.") from exc
+
+    window = filtered_network_window(layer_values, min_window_observations, min_variance)
+    clean = window.replace([np.inf, -np.inf], np.nan)
+    if clean.isna().any().any():
+        medians = clean.median(axis=0, skipna=True)
+        clean = clean.fillna(medians)
+    values = clean.to_numpy(dtype=float)
+    if not np.isfinite(values).all():
+        raise ValueError("Partial-correlation window contains non-finite values after imputation.")
+
+    covariance = LedoitWolf().fit(values).covariance_
+    if not np.isfinite(covariance).all():
+        raise ValueError("Ledoit-Wolf covariance contains non-finite values.")
+
+    try:
+        precision = np.linalg.inv(covariance)
+    except np.linalg.LinAlgError as exc:
+        raise ValueError("Ledoit-Wolf covariance could not be inverted.") from exc
+
+    diagonal = np.diag(precision)
+    if (not np.isfinite(diagonal).all()) or np.any(diagonal <= 1e-12):
+        raise ValueError("Precision matrix has non-finite or near-zero diagonal entries.")
+
+    denominator = np.sqrt(np.outer(diagonal, diagonal))
+    partial = -precision / denominator
+    np.fill_diagonal(partial, 1.0)
+    partial = np.clip(partial, -1.0, 1.0)
+    if not np.isfinite(partial).all():
+        raise ValueError("Partial-correlation matrix contains non-finite values.")
+
+    signed = pd.DataFrame(partial, index=window.columns, columns=window.columns)
+    if sign_mode == "abs":
+        dependency = signed.abs()
+    else:
+        dependency = signed.clip(lower=0.0)
+    np.fill_diagonal(dependency.values, 1.0)
+    distance = correlation_to_distance(dependency)
+    graph = build_tmfg_from_correlation(
+        signed,
+        initial_tetra_candidates=initial_tetra_candidates,
+        distance=distance,
+        similarity=dependency,
+    )
+    return graph, signed
 
 
 def load_reference(reference_file: str | Path | None, sheet_name: str = "Master Expanded") -> pd.DataFrame:
@@ -1269,6 +1349,7 @@ def community_summary_rows(
         rows.append(
             {
                 "layer": layer,
+                "window_size": window.window_size,
                 "window_id": window.window_id,
                 "quarter": window.quarter,
                 "start_date": window.start_date.date().isoformat(),
@@ -1303,13 +1384,23 @@ def analyze_one_network(
     min_window_observations: int,
     min_variance: float,
     valuation_stale_quarters: int,
+    partial_sign_mode: str = PARTIAL_SIGN_MODE,
 ) -> NetworkResult:
-    graph, corr = build_tmfg_network(
-        layer_window,
-        initial_tetra_candidates=initial_tetra_candidates,
-        min_window_observations=min_window_observations,
-        min_variance=min_variance,
-    )
+    if layer == "partial":
+        graph, corr = build_partial_tmfg_network(
+            layer_window,
+            initial_tetra_candidates=initial_tetra_candidates,
+            min_window_observations=min_window_observations,
+            min_variance=min_variance,
+            sign_mode=partial_sign_mode,
+        )
+    else:
+        graph, corr = build_tmfg_network(
+            layer_window,
+            initial_tetra_candidates=initial_tetra_candidates,
+            min_window_observations=min_window_observations,
+            min_variance=min_variance,
+        )
     attach_node_attributes(
         graph,
         reference=reference,
@@ -1337,6 +1428,7 @@ def edge_rows_for_result(result: NetworkResult) -> list[dict[str, Any]]:
         rows.append(
             {
                 "layer": result.layer,
+                "window_size": result.window.window_size,
                 "window_id": result.window.window_id,
                 "quarter": result.window.quarter,
                 "start_date": result.window.start_date.date().isoformat(),
@@ -1357,6 +1449,7 @@ def node_rows_for_result(result: NetworkResult) -> pd.DataFrame:
     out.insert(0, "start_date", result.window.start_date.date().isoformat())
     out.insert(0, "quarter", result.window.quarter)
     out.insert(0, "window_id", result.window.window_id)
+    out.insert(0, "window_size", result.window.window_size)
     out.insert(0, "layer", result.layer)
     return out
 
@@ -1372,6 +1465,7 @@ def graph_row_for_method(
     sub_alignment = contingency_metrics(community_labels, sub_labels)
     row = {
         "layer": result.layer,
+        "window_size": result.window.window_size,
         "window_id": result.window.window_id,
         "quarter": result.window.quarter,
         "start_date": result.window.start_date.date().isoformat(),
@@ -1400,6 +1494,7 @@ def community_assignment_rows(
     return [
         {
             "layer": result.layer,
+            "window_size": result.window.window_size,
             "window_id": result.window.window_id,
             "quarter": result.window.quarter,
             "start_date": result.window.start_date.date().isoformat(),
@@ -1423,12 +1518,12 @@ def summarize_industry_distribution(node_metrics: pd.DataFrame) -> tuple[pd.Data
 
     agg_spec: dict[str, list[str]] = {column: ["mean", "std", "median", "min", "max"] for column in metrics}
     windowed = (
-        grouped.groupby(["layer", "window_id", "quarter", "end_date", "gics_sector"], dropna=False)
+        grouped.groupby(["layer", "window_size", "window_id", "quarter", "end_date", "gics_sector"], dropna=False)
         .agg(node_count=("ticker", "nunique"), **{f"{metric}_{stat}": (metric, stat) for metric, stats in agg_spec.items() for stat in stats})
         .reset_index()
     )
     overall = (
-        grouped.groupby(["layer", "gics_sector"], dropna=False)
+        grouped.groupby(["layer", "window_size", "gics_sector"], dropna=False)
         .agg(node_window_count=("ticker", "size"), unique_tickers=("ticker", "nunique"), **{f"{metric}_{stat}": (metric, stat) for metric, stats in agg_spec.items() for stat in stats})
         .reset_index()
     )
@@ -1471,11 +1566,18 @@ def attribute_topology_links(node_metrics: pd.DataFrame, min_group_size: int = 5
                     }
                 )
 
-    for keys, group in node_metrics.groupby(["layer", "window_id", "quarter", "end_date"], dropna=False):
-        layer, window_id, quarter, end_date = keys
+    for keys, group in node_metrics.groupby(["layer", "window_size", "window_id", "quarter", "end_date"], dropna=False):
+        layer, window_size, window_id, quarter, end_date = keys
         add_rows(
             "all_nodes_window",
-            {"layer": layer, "window_id": window_id, "quarter": quarter, "end_date": end_date, "gics_sector": ""},
+            {
+                "layer": layer,
+                "window_size": window_size,
+                "window_id": window_id,
+                "quarter": quarter,
+                "end_date": end_date,
+                "gics_sector": "",
+            },
             group,
         )
         for sector, sector_group in group.groupby("gics_sector", dropna=False):
@@ -1484,6 +1586,7 @@ def attribute_topology_links(node_metrics: pd.DataFrame, min_group_size: int = 5
                     "industry_window",
                     {
                         "layer": layer,
+                        "window_size": window_size,
                         "window_id": window_id,
                         "quarter": quarter,
                         "end_date": end_date,
@@ -1492,17 +1595,31 @@ def attribute_topology_links(node_metrics: pd.DataFrame, min_group_size: int = 5
                     sector_group,
                 )
 
-    for layer, group in node_metrics.groupby("layer", dropna=False):
+    for (layer, window_size), group in node_metrics.groupby(["layer", "window_size"], dropna=False):
         add_rows(
             "all_nodes_overall",
-            {"layer": layer, "window_id": "", "quarter": "", "end_date": "", "gics_sector": ""},
+            {
+                "layer": layer,
+                "window_size": window_size,
+                "window_id": "",
+                "quarter": "",
+                "end_date": "",
+                "gics_sector": "",
+            },
             group,
         )
         for sector, sector_group in group.groupby("gics_sector", dropna=False):
             if clean_text(sector) and len(sector_group) >= min_group_size:
                 add_rows(
                     "industry_overall",
-                    {"layer": layer, "window_id": "", "quarter": "", "end_date": "", "gics_sector": sector},
+                    {
+                        "layer": layer,
+                        "window_size": window_size,
+                        "window_id": "",
+                        "quarter": "",
+                        "end_date": "",
+                        "gics_sector": sector,
+                    },
                     sector_group,
                 )
 
@@ -1514,7 +1631,10 @@ def community_stability(node_communities: pd.DataFrame) -> pd.DataFrame:
     if node_communities.empty:
         return pd.DataFrame()
 
-    for (layer, method), group in node_communities.groupby(["layer", "community_method"], dropna=False):
+    for (layer, window_size, method), group in node_communities.groupby(
+        ["layer", "window_size", "community_method"],
+        dropna=False,
+    ):
         windows = sorted(group["window_id"].unique())
         by_window = {
             window_id: group[group["window_id"] == window_id].set_index("ticker")["community_id"].to_dict()
@@ -1531,6 +1651,7 @@ def community_stability(node_communities: pd.DataFrame) -> pd.DataFrame:
                 {
                     "comparison": "consecutive_windows",
                     "layer": layer,
+                    "window_size": int(window_size),
                     "community_method": method,
                     "previous_window_id": int(previous_id),
                     "current_window_id": int(current_id),
@@ -1552,7 +1673,10 @@ def cross_layer_community_stability(node_communities: pd.DataFrame) -> pd.DataFr
     if node_communities.empty or node_communities["layer"].nunique() < 2:
         return pd.DataFrame()
 
-    for (window_id, method), group in node_communities.groupby(["window_id", "community_method"], dropna=False):
+    for (window_size, window_id, method), group in node_communities.groupby(
+        ["window_size", "window_id", "community_method"],
+        dropna=False,
+    ):
         layers = sorted(group["layer"].unique())
         for left_layer, right_layer in itertools.combinations(layers, 2):
             left = group[group["layer"] == left_layer].set_index("ticker")["community_id"].astype(str).to_dict()
@@ -1564,6 +1688,7 @@ def cross_layer_community_stability(node_communities: pd.DataFrame) -> pd.DataFr
             rows.append(
                 {
                     "comparison": "same_window_cross_layer",
+                    "window_size": int(window_size),
                     "window_id": int(window_id),
                     "end_date": end_date,
                     "community_method": method,
@@ -1588,7 +1713,7 @@ def network_stability(edge_list: pd.DataFrame) -> pd.DataFrame:
     if edge_list.empty:
         return pd.DataFrame()
 
-    for layer, group in edge_list.groupby("layer", dropna=False):
+    for (layer, window_size), group in edge_list.groupby(["layer", "window_size"], dropna=False):
         windows = sorted(group["window_id"].unique())
         by_window = {window_id: edge_set(group[group["window_id"] == window_id]) for window_id in windows}
         date_by_window = group.drop_duplicates("window_id").set_index("window_id")["end_date"].to_dict()
@@ -1601,6 +1726,7 @@ def network_stability(edge_list: pd.DataFrame) -> pd.DataFrame:
                 {
                     "comparison": "consecutive_windows",
                     "layer": layer,
+                    "window_size": int(window_size),
                     "previous_window_id": int(previous_id),
                     "current_window_id": int(current_id),
                     "previous_end_date": date_by_window.get(previous_id, ""),
@@ -1613,7 +1739,7 @@ def network_stability(edge_list: pd.DataFrame) -> pd.DataFrame:
             )
 
     if edge_list["layer"].nunique() >= 2:
-        for window_id, group in edge_list.groupby("window_id", dropna=False):
+        for (window_size, window_id), group in edge_list.groupby(["window_size", "window_id"], dropna=False):
             layers = sorted(group["layer"].unique())
             for left_layer, right_layer in itertools.combinations(layers, 2):
                 left = edge_set(group[group["layer"] == left_layer])
@@ -1624,6 +1750,7 @@ def network_stability(edge_list: pd.DataFrame) -> pd.DataFrame:
                     {
                         "comparison": "same_window_cross_layer",
                         "layer": f"{left_layer}_vs_{right_layer}",
+                        "window_size": int(window_size),
                         "previous_window_id": int(window_id),
                         "current_window_id": int(window_id),
                         "previous_end_date": group["end_date"].iloc[0] if "end_date" in group else "",
@@ -1672,21 +1799,18 @@ def write_json(path: str | Path, payload: dict[str, Any]) -> Path:
 def run_temporal_tmfg_pipeline(
     return_input_file: str | Path | None = None,
     return_input_dir: str | Path | None = DEFAULT_INPUT_DIR,
-    volume_input_file: str | Path | None = None,
-    volume_input_dir: str | Path | None = None,
     valuation_file: str | Path | None = DEFAULT_VALUATION_FILE,
     reference_file: str | Path | None = DEFAULT_REFERENCE_FILE,
     output_dir: str | Path = DEFAULT_OUTPUT_DIR,
     return_pattern: str = "price_*.parquet",
-    volume_pattern: str = "volume_*.parquet",
     return_column: str | None = None,
-    volume_column: str | None = None,
-    layers: Sequence[str] = ("return", "volume"),
+    layers: Sequence[str] = ("return", "partial"),
     window_size: int = 126,
+    window_sizes: Sequence[int] | None = None,
     max_windows: int | None = 84,
     window_selection: str = "last",
     return_transform: str = "none",
-    volume_transform: str = "log1p",
+    partial_sign_mode: str = PARTIAL_SIGN_MODE,
     max_ticker_missing_fraction: float = 0.20,
     max_date_missing_fraction: float = 0.20,
     imputation_method: str = "ffill_then_ticker_median",
@@ -1706,12 +1830,12 @@ def run_temporal_tmfg_pipeline(
     requested_layers = [layer.lower().strip() for layer in layers]
     if "return" not in requested_layers:
         raise ValueError("The return layer is required so cumulative return attributes can be calculated.")
-    if any(layer not in {"return", "volume"} for layer in requested_layers):
-        raise ValueError("layers must contain only return and/or volume.")
+    if any(layer not in {"return", "partial"} for layer in requested_layers):
+        raise ValueError("layers must contain only return and/or partial.")
+    if partial_sign_mode not in PARTIAL_SIGN_MODES:
+        raise ValueError(f"PARTIAL_SIGN_MODE must be one of {sorted(PARTIAL_SIGN_MODES)}.")
 
-    mount_google_drive_if_colab(
-        [return_input_file, return_input_dir, volume_input_file, volume_input_dir, valuation_file, reference_file, output_dir]
-    )
+    mount_google_drive_if_colab([return_input_file, return_input_dir, valuation_file, reference_file, output_dir])
 
     reports: dict[str, Any] = {"layers": {}, "skipped_windows": [], "community_errors": []}
     matrices: dict[str, pd.DataFrame] = {}
@@ -1731,24 +1855,12 @@ def run_temporal_tmfg_pipeline(
     )
     matrices["return"] = return_matrix
     reports["layers"]["return"] = return_report
-
-    if "volume" in requested_layers:
-        effective_volume_dir = volume_input_dir if volume_input_dir is not None else return_input_dir
-        volume_matrix, volume_report = prepare_measure_matrix(
-            measure="volume",
-            input_file=volume_input_file,
-            input_dir=None if volume_input_file else effective_volume_dir,
-            pattern=volume_pattern,
-            value_column=volume_column,
-            transform=volume_transform,
-            max_ticker_missing_fraction=max_ticker_missing_fraction,
-            max_date_missing_fraction=max_date_missing_fraction,
-            imputation_method=imputation_method,
-            ffill_limit=ffill_limit,
-            min_variance=min_variance,
-        )
-        matrices["volume"] = volume_matrix
-        reports["layers"]["volume"] = volume_report
+    if "partial" in requested_layers:
+        matrices["partial"] = return_matrix
+        reports["layers"]["partial"] = {
+            "source_layer": "return",
+            "partial_sign_mode": partial_sign_mode,
+        }
 
     reference = load_reference(reference_file)
     valuation = load_valuation_panel(valuation_file)
@@ -1757,15 +1869,22 @@ def run_temporal_tmfg_pipeline(
 
     common_index = common_trading_index([matrices[layer] for layer in requested_layers])
     matrices = {layer: matrix.loc[common_index] for layer, matrix in matrices.items()}
-    windows = select_quarterly_windows(
-        common_index,
-        window_size=window_size,
-        max_windows=max_windows,
-        selection=window_selection,
-    )
+    effective_window_sizes = [int(size) for size in (window_sizes or [window_size])]
+    windows: list[WindowSpec] = []
+    window_counts: dict[int, int] = {}
+    for effective_window_size in effective_window_sizes:
+        selected_windows = select_quarterly_windows(
+            common_index,
+            window_size=effective_window_size,
+            max_windows=max_windows,
+            selection=window_selection,
+        )
+        windows.extend(selected_windows)
+        window_counts[int(effective_window_size)] = len(selected_windows)
     if not windows:
-        raise ValueError("No quarterly windows could be formed after the 126-day lookback requirement.")
+        raise ValueError("No quarterly windows could be formed after the configured lookback requirements.")
     reports["window_count"] = len(windows)
+    reports["window_counts"] = window_counts
     reports["first_window_end"] = windows[0].end_date
     reports["last_window_end"] = windows[-1].end_date
 
@@ -1794,13 +1913,15 @@ def run_temporal_tmfg_pipeline(
                     min_window_observations=min_window_observations,
                     min_variance=min_variance,
                     valuation_stale_quarters=valuation_stale_quarters,
+                    partial_sign_mode=partial_sign_mode,
                 )
             except Exception as exc:
                 reports["skipped_windows"].append(
-                    {
-                        "layer": layer,
-                        "window_id": spec.window_id,
-                        "quarter": spec.quarter,
+                        {
+                            "layer": layer,
+                            "window_size": spec.window_size,
+                            "window_id": spec.window_id,
+                            "quarter": spec.quarter,
                         "end_date": spec.end_date,
                         "reason": str(exc),
                     }
@@ -1819,6 +1940,7 @@ def run_temporal_tmfg_pipeline(
                     reports["community_errors"].append(
                         {
                             "layer": layer,
+                            "window_size": spec.window_size,
                             "window_id": spec.window_id,
                             "community_method": normalized_method,
                             "error": str(exc),
@@ -1881,11 +2003,12 @@ def run_temporal_tmfg_pipeline(
     reports["output_rows"] = {key: int(len(frame)) for key, (frame, _filename) in tables.items()}
     reports["parameters"] = {
         "window_size": window_size,
+        "window_sizes": effective_window_sizes,
         "max_windows": max_windows,
         "window_selection": window_selection,
         "layers": requested_layers,
         "return_transform": return_transform,
-        "volume_transform": volume_transform,
+        "partial_sign_mode": partial_sign_mode,
         "community_methods": list(community_methods),
         "initial_tetra_candidates": initial_tetra_candidates,
         "min_window_observations": min_window_observations,
@@ -1898,26 +2021,18 @@ def run_temporal_tmfg_pipeline(
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Build temporal S&P 500 TMFG return and volume networks.")
+    parser = argparse.ArgumentParser(description="Build temporal S&P 500 TMFG return networks.")
     return_source = parser.add_mutually_exclusive_group(required=False)
     return_source.add_argument("--return-input-file", default=None, help="Single long-form return parquet/csv/json file.")
     return_source.add_argument("--return-input-dir", default=DEFAULT_INPUT_DIR, help="Directory containing return files.")
-    volume_source = parser.add_mutually_exclusive_group(required=False)
-    volume_source.add_argument("--volume-input-file", default=None, help="Single long-form volume parquet/csv/json file.")
-    volume_source.add_argument(
-        "--volume-input-dir",
-        default=None,
-        help="Directory containing volume files. Defaults to --return-input-dir when omitted.",
-    )
     parser.add_argument("--valuation-file", default=DEFAULT_VALUATION_FILE, help="Clean quarterly valuation file with PE ratio.")
     parser.add_argument("--reference-file", default=DEFAULT_REFERENCE_FILE, help="S&P 500 reference workbook/json/csv with GICS.")
     parser.add_argument("--output-dir", default=DEFAULT_OUTPUT_DIR, help="Directory for analysis outputs.")
     parser.add_argument("--return-pattern", default="price_*.parquet", help="Glob pattern for return files.")
-    parser.add_argument("--volume-pattern", default="volume_*.parquet", help="Glob pattern for volume files.")
     parser.add_argument("--return-column", default=None, help="Explicit return column name when auto-detection is not enough.")
-    parser.add_argument("--volume-column", default=None, help="Explicit volume column name when auto-detection is not enough.")
-    parser.add_argument("--layers", default="return,volume", help="Comma-separated layers to build. Return is required.")
+    parser.add_argument("--layers", default="return,partial", help="Comma-separated relations to build. Return is required.")
     parser.add_argument("--window-size", type=int, default=126, help="Rolling window length in trading days.")
+    parser.add_argument("--window-sizes", default=None, help="Comma-separated rolling window lengths.")
     parser.add_argument(
         "--max-windows",
         type=int,
@@ -1937,10 +2052,10 @@ def parse_args() -> argparse.Namespace:
         help="Transform applied before return correlations.",
     )
     parser.add_argument(
-        "--volume-transform",
-        default="log1p",
-        choices=("none", "log", "log1p", "pct_change", "log_diff"),
-        help="Transform applied before volume correlations.",
+        "--partial-sign-mode",
+        default=PARTIAL_SIGN_MODE,
+        choices=sorted(PARTIAL_SIGN_MODES),
+        help="How partial correlations are converted to TMFG edge weights.",
     )
     parser.add_argument("--max-ticker-missing-fraction", type=float, default=0.20)
     parser.add_argument("--max-date-missing-fraction", type=float, default=0.20)
@@ -1990,21 +2105,18 @@ def main() -> None:
         run_temporal_tmfg_pipeline(
             return_input_file=args.return_input_file,
             return_input_dir=None if args.return_input_file else args.return_input_dir,
-            volume_input_file=args.volume_input_file,
-            volume_input_dir=None if args.volume_input_file else args.volume_input_dir,
             valuation_file=args.valuation_file,
             reference_file=args.reference_file,
             output_dir=args.output_dir,
             return_pattern=args.return_pattern,
-            volume_pattern=args.volume_pattern,
             return_column=args.return_column,
-            volume_column=args.volume_column,
-            layers=split_csv_arg(args.layers, default=("return", "volume")),
+            layers=split_csv_arg(args.layers, default=("return", "partial")),
             window_size=args.window_size,
+            window_sizes=split_int_arg(args.window_sizes, default=(args.window_size,)),
             max_windows=max_windows,
             window_selection=args.window_selection,
             return_transform=args.return_transform,
-            volume_transform=args.volume_transform,
+            partial_sign_mode=args.partial_sign_mode,
             max_ticker_missing_fraction=args.max_ticker_missing_fraction,
             max_date_missing_fraction=args.max_date_missing_fraction,
             imputation_method=args.imputation_method,

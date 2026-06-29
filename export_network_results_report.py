@@ -12,8 +12,6 @@ METRICS_DIR = Path("data/processed/network_metrics")
 DIAG_DIR = Path("data/processed/network_diagnostics")
 ALIGNMENT_DIR = Path("data/processed/alignment_metrics")
 COMMUNITY_DIR = Path("data/processed/community_metrics")
-LEAD_LAG_DIR = Path("data/processed/lead_lag_metrics")
-CAUSAL_DIR = Path("data/processed/causal_models")
 OUTPUT_DIR = Path("outputs")
 OUTPUT_FILE = OUTPUT_DIR / "network_results_report.html"
 
@@ -70,23 +68,6 @@ def read_inputs():
     }
 
     for name, path in community_paths.items():
-        data[name] = pd.read_csv(path) if path.exists() else None
-
-    lead_lag_paths = {
-        "lead_lag_sector_best": LEAD_LAG_DIR / "lead_lag_sector_best_lags.csv",
-        "lead_lag_subindustry_best": LEAD_LAG_DIR / "lead_lag_subindustry_best_lags.csv",
-    }
-
-    for name, path in lead_lag_paths.items():
-        data[name] = pd.read_csv(path) if path.exists() else None
-
-    causal_paths = {
-        "causal_results": CAUSAL_DIR / "causal_panel_results.csv",
-        "causal_direction_comparison": CAUSAL_DIR / "causal_direction_comparison.csv",
-        "causal_significant": CAUSAL_DIR / "causal_panel_significant_results_fdr10.csv",
-    }
-
-    for name, path in causal_paths.items():
         data[name] = pd.read_csv(path) if path.exists() else None
 
     for df in data.values():
@@ -241,11 +222,6 @@ def main():
     community_migration_by_subindustry = data["community_migration_by_subindustry"]
     cross_layer_comembership = data["cross_layer_comembership"]
     cross_layer_overlap_by_sector = data["cross_layer_overlap_by_sector"]
-    lead_lag_sector_best = data["lead_lag_sector_best"]
-    lead_lag_subindustry_best = data["lead_lag_subindustry_best"]
-    causal_results = data["causal_results"]
-    causal_direction_comparison = data["causal_direction_comparison"]
-    causal_significant = data["causal_significant"]
 
     latest_quarter = str(summary["quarter_period"].max())
 
@@ -608,64 +584,6 @@ def main():
 
         sections.append(section("PE vs Return Community Comembership", cross_body))
 
-    if lead_lag_sector_best is not None or lead_lag_subindustry_best is not None:
-        lead_lag_body = ""
-        if lead_lag_sector_best is not None:
-            sector_best = lead_lag_sector_best.sort_values("abs_correlation", ascending=False)
-            lead_lag_body += "<h3>Best Sector Lead-Lag Relationships</h3>"
-            lead_lag_body += table_html(sector_best, max_rows=40)
-        if lead_lag_subindustry_best is not None:
-            sub_best = lead_lag_subindustry_best.sort_values("abs_correlation", ascending=False)
-            lead_lag_body += "<h3>Best Sub-Industry Lead-Lag Relationships</h3>"
-            lead_lag_body += table_html(sub_best, max_rows=40)
-
-        sections.append(
-            section(
-                "Lead-Lag Analysis",
-                f"""
-                <p>Positive lags mean return-layer metrics lead PE-layer metrics. Negative lags mean PE-layer metrics lead return-layer metrics. These are exploratory correlations, not causal estimates.</p>
-                {lead_lag_body}
-                """
-            )
-        )
-
-    if causal_results is not None:
-        causal_body = """
-        <p>These models estimate fixed-effects lead-lag relationships of the form future target-layer metric equals current source-layer metric, entity fixed effects, quarter fixed effects, and the current target-layer metric as a lagged-outcome control. They support directional prediction after controls, not full causal identification by themselves.</p>
-        """
-
-        model_summary = causal_results.groupby(["group_type", "direction", "status"]).size().reset_index(name="n_models")
-        causal_body += "<h3>Model Counts</h3>"
-        causal_body += table_html(model_summary, max_rows=30)
-
-        if causal_significant is not None and len(causal_significant):
-            sig_cols = [
-                "group_type", "metric", "direction", "horizon_quarters", "interpretation",
-                "standardized_beta", "std_error", "t_stat", "p_value", "q_value_fdr",
-                "adj_r_squared", "n_observations", "n_entities",
-            ]
-            causal_body += "<h3>FDR 10% Significant Results</h3>"
-            causal_body += table_html(
-                causal_significant.sort_values(["q_value_fdr", "p_value"])[sig_cols],
-                max_rows=40,
-            )
-        else:
-            causal_body += "<p>No FDR 10% significant fixed-effects lead-lag results found.</p>"
-
-        if causal_direction_comparison is not None and len(causal_direction_comparison):
-            comp = causal_direction_comparison.copy()
-            if "abs_beta_difference" in comp.columns:
-                comp = comp.sort_values("abs_beta_difference", key=lambda s: s.abs(), ascending=False)
-            causal_body += "<h3>Direction Comparison</h3>"
-            causal_body += table_html(comp, max_rows=40)
-
-        sections.append(
-            section(
-                "Fixed-Effects Directional Models",
-                causal_body,
-            )
-        )
-
     sections.append(
         section(
             "Recommended Next Steps",
@@ -675,7 +593,6 @@ def main():
               <li>Interpret communities as similarity neighborhoods, not causal economic sectors.</li>
               <li>Use pairwise comembership persistence for community stability because raw community labels are arbitrary across quarters.</li>
               <li>Use sector and sub-industry migration rates to identify GICS groups whose network neighborhoods change most over time.</li>
-              <li>Use lead-lag results as screening evidence, then validate the strongest relationships with plots and robustness checks.</li>
             </ol>
             """
         )

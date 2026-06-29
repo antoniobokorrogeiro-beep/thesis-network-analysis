@@ -22,6 +22,9 @@ from temporal_sp500_tmfg import (
     TICKER_ALIASES,
     WindowSpec,
     attach_node_attributes,
+    PARTIAL_SIGN_MODE,
+    PARTIAL_SIGN_MODES,
+    build_partial_tmfg_network,
     build_tmfg_network,
     clean_text,
     common_trading_index,
@@ -64,6 +67,16 @@ def split_csv(value: str | Sequence[str]) -> list[str]:
     if isinstance(value, str):
         return [part.strip() for part in value.split(",") if part.strip()]
     return [str(part).strip() for part in value if str(part).strip()]
+
+
+def split_ints(value: str | Sequence[int] | Sequence[str] | None) -> list[int]:
+    if value is None:
+        return []
+    if isinstance(value, str):
+        parts = [part.strip() for part in value.split(",") if part.strip()]
+    else:
+        parts = [str(part).strip() for part in value if str(part).strip()]
+    return [int(part) for part in parts]
 
 
 def load_quarterly_return_attributes(path: str | Path | None) -> pd.DataFrame:
@@ -159,6 +172,7 @@ def edge_rows(layer: str, spec: WindowSpec, graph) -> list[dict[str, Any]]:
         rows.append(
             {
                 "layer": layer,
+                "window_size": spec.window_size,
                 "window_id": spec.window_id,
                 "quarter": spec.quarter,
                 "start_date": spec.start_date.date().isoformat(),
@@ -179,6 +193,7 @@ def node_attribute_rows(layer: str, spec: WindowSpec, graph) -> list[dict[str, A
         rows.append(
             {
                 "layer": layer,
+                "window_size": spec.window_size,
                 "window_id": spec.window_id,
                 "quarter": spec.quarter,
                 "start_date": spec.start_date.date().isoformat(),
@@ -205,12 +220,16 @@ def build_quarterly_networks(args: argparse.Namespace) -> dict[str, Path]:
     networks_dir = ensure_dir(args.output_dir or paths["networks_dir"])
     diagnostics_dir = ensure_dir(args.diagnostics_dir or paths["diagnostics_dir"])
 
-    layers = split_csv(args.layers or cfg(config, "network", "layers", ["return", "volume"]))
+    layers = split_csv(args.layers or cfg(config, "network", "layers", ["return", "partial"]))
     if "return" not in layers:
         raise ValueError("The return layer is required for cumulative-return node attributes.")
+    if any(layer not in {"return", "partial"} for layer in layers):
+        raise ValueError("layers must contain only return and/or partial.")
+    partial_sign_mode = args.partial_sign_mode or cfg(config, "network", "partial_sign_mode", PARTIAL_SIGN_MODE)
+    if partial_sign_mode not in PARTIAL_SIGN_MODES:
+        raise ValueError(f"PARTIAL_SIGN_MODE must be one of {sorted(PARTIAL_SIGN_MODES)}.")
 
     return_file = args.return_input_file or cfg(config, "raw", "return_input_file")
-    volume_file = args.volume_input_file or cfg(config, "raw", "volume_input_file")
     pe_file = args.pe_file or cfg(config, "raw", "pe_file")
     quarterly_return_file = args.quarterly_return_attributes_file or cfg(
         config,
@@ -241,41 +260,32 @@ def build_quarterly_networks(args: argparse.Namespace) -> dict[str, Path]:
     )
     matrices["return"] = return_matrix
     reports["layers"]["return"] = return_report
-
-    if "volume" in layers:
-        volume_matrix, volume_report = prepare_measure_matrix(
-            measure="volume",
-            input_file=volume_file,
-            input_dir=None,
-            pattern="*.csv",
-            value_column=args.volume_column,
-            transform=args.volume_transform or cfg(config, "network", "volume_transform", "log1p"),
-            max_ticker_missing_fraction=args.max_ticker_missing_fraction
-            if args.max_ticker_missing_fraction is not None
-            else cfg(config, "network", "max_ticker_missing_fraction", 0.2),
-            max_date_missing_fraction=args.max_date_missing_fraction
-            if args.max_date_missing_fraction is not None
-            else cfg(config, "network", "max_date_missing_fraction", 0.2),
-            imputation_method=args.imputation_method or cfg(config, "network", "imputation_method", "ffill_then_ticker_median"),
-            ffill_limit=args.ffill_limit if args.ffill_limit is not None else cfg(config, "network", "ffill_limit", 5),
-            min_variance=args.min_variance
-            if args.min_variance is not None
-            else cfg(config, "network", "min_variance", 1e-12),
-        )
-        matrices["volume"] = volume_matrix
-        reports["layers"]["volume"] = volume_report
+    if "partial" in layers:
+        matrices["partial"] = return_matrix
+        reports["layers"]["partial"] = {
+            "source_layer": "return",
+            "partial_sign_mode": partial_sign_mode,
+        }
 
     common_index = common_trading_index([matrices[layer] for layer in layers])
     matrices = {layer: matrix.loc[common_index] for layer, matrix in matrices.items()}
     max_windows = args.max_windows if args.max_windows is not None else cfg(config, "network", "max_windows", 84)
     if max_windows == 0:
         max_windows = None
-    windows = select_quarterly_windows(
-        common_index,
-        window_size=args.window_size or cfg(config, "network", "window_size", 126),
-        max_windows=max_windows,
-        selection=args.window_selection or cfg(config, "network", "window_selection", "last"),
-    )
+    window_sizes = split_ints(args.window_sizes or cfg(config, "network", "window_sizes", None))
+    if not window_sizes:
+        window_sizes = [int(args.window_size or cfg(config, "network", "window_size", 126))]
+    windows: list[WindowSpec] = []
+    window_counts: dict[int, int] = {}
+    for window_size in window_sizes:
+        selected = select_quarterly_windows(
+            common_index,
+            window_size=window_size,
+            max_windows=max_windows,
+            selection=args.window_selection or cfg(config, "network", "window_selection", "last"),
+        )
+        windows.extend(selected)
+        window_counts[int(window_size)] = len(selected)
 
     reference = load_reference(reference_file)
     valuation = load_valuation_panel(pe_file)
@@ -284,6 +294,7 @@ def build_quarterly_networks(args: argparse.Namespace) -> dict[str, Path]:
     reports["valuation_rows"] = int(len(valuation))
     reports["quarterly_return_attribute_rows"] = int(len(quarterly_returns))
     reports["window_count"] = int(len(windows))
+    reports["window_counts"] = window_counts
 
     edge_output_rows: list[dict[str, Any]] = []
     node_output_rows: list[dict[str, Any]] = []
@@ -297,13 +308,23 @@ def build_quarterly_networks(args: argparse.Namespace) -> dict[str, Path]:
             layer_window = window_slice(matrices[layer], spec)
             returns_window = window_slice(matrices["return"], spec)
             try:
-                graph, _corr = build_tmfg_network(
-                    layer_window,
-                    initial_tetra_candidates=args.initial_tetra_candidates
-                    or cfg(config, "network", "initial_tetra_candidates", 40),
-                    min_window_observations=min_window_observations,
-                    min_variance=min_variance,
-                )
+                if layer == "partial":
+                    graph, _corr = build_partial_tmfg_network(
+                        layer_window,
+                        initial_tetra_candidates=args.initial_tetra_candidates
+                        or cfg(config, "network", "initial_tetra_candidates", 40),
+                        min_window_observations=min_window_observations,
+                        min_variance=min_variance,
+                        sign_mode=partial_sign_mode,
+                    )
+                else:
+                    graph, _corr = build_tmfg_network(
+                        layer_window,
+                        initial_tetra_candidates=args.initial_tetra_candidates
+                        or cfg(config, "network", "initial_tetra_candidates", 40),
+                        min_window_observations=min_window_observations,
+                        min_variance=min_variance,
+                    )
                 attach_node_attributes(
                     graph,
                     reference=reference,
@@ -327,6 +348,7 @@ def build_quarterly_networks(args: argparse.Namespace) -> dict[str, Path]:
                 reports["skipped_networks"].append(
                     {
                         "layer": layer,
+                        "window_size": spec.window_size,
                         "window_id": spec.window_id,
                         "quarter": spec.quarter,
                         "end_date": spec.end_date,
@@ -340,6 +362,7 @@ def build_quarterly_networks(args: argparse.Namespace) -> dict[str, Path]:
             manifest_rows.append(
                 {
                     "layer": layer,
+                    "window_size": spec.window_size,
                     "window_id": spec.window_id,
                     "quarter": spec.quarter,
                     "start_date": spec.start_date.date().isoformat(),
@@ -352,6 +375,7 @@ def build_quarterly_networks(args: argparse.Namespace) -> dict[str, Path]:
     window_rows = [
         {
             "window_id": spec.window_id,
+            "window_size": spec.window_size,
             "quarter": spec.quarter,
             "start_date": spec.start_date.date().isoformat(),
             "end_date": spec.end_date.date().isoformat(),
@@ -384,10 +408,9 @@ def build_quarterly_networks(args: argparse.Namespace) -> dict[str, Path]:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Stage 1: build quarterly return and volume TMFG networks.")
+    parser = argparse.ArgumentParser(description="Stage 1: build quarterly return TMFG networks.")
     parser.add_argument("--config", default=str(DEFAULT_CONFIG_PATH))
     parser.add_argument("--return-input-file", default=None)
-    parser.add_argument("--volume-input-file", default=None)
     parser.add_argument("--pe-file", default=None)
     parser.add_argument("--quarterly-return-attributes-file", default=None)
     parser.add_argument("--reference-file", default=None)
@@ -395,12 +418,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--diagnostics-dir", default=None)
     parser.add_argument("--layers", default=None)
     parser.add_argument("--return-column", default=None)
-    parser.add_argument("--volume-column", default=None)
     parser.add_argument("--window-size", type=int, default=None)
+    parser.add_argument("--window-sizes", default=None, help="Comma-separated rolling window lengths.")
     parser.add_argument("--max-windows", type=int, default=None)
     parser.add_argument("--window-selection", choices=("first", "last", "all"), default=None)
     parser.add_argument("--return-transform", choices=("none", "log", "log1p", "pct_change", "log_diff"), default=None)
-    parser.add_argument("--volume-transform", choices=("none", "log", "log1p", "pct_change", "log_diff"), default=None)
+    parser.add_argument("--partial-sign-mode", choices=sorted(PARTIAL_SIGN_MODES), default=None)
     parser.add_argument("--max-ticker-missing-fraction", type=float, default=None)
     parser.add_argument("--max-date-missing-fraction", type=float, default=None)
     parser.add_argument("--imputation-method", default=None)
