@@ -89,6 +89,7 @@ NODE_METRIC_COLUMNS = (
     "closeness_centrality",
     "eigenvector_centrality",
     "clustering",
+    "core_periphery_score",
     "avg_neighbor_similarity",
     "avg_neighbor_correlation",
 )
@@ -1103,6 +1104,12 @@ def calculate_node_metrics(graph: nx.Graph) -> pd.DataFrame:
     closeness = nx.closeness_centrality(graph, distance="distance")
     clustering = nx.clustering(graph, weight="similarity")
     try:
+        core_number = nx.core_number(graph)
+        max_core = max(core_number.values()) if core_number else 0
+        core_periphery = {node: (core_number.get(node, 0) / max_core if max_core else np.nan) for node in graph.nodes()}
+    except Exception:
+        core_periphery = {node: np.nan for node in graph.nodes()}
+    try:
         eigenvector = nx.eigenvector_centrality(graph, weight="similarity", max_iter=1000, tol=1e-6)
     except Exception:
         eigenvector = {node: np.nan for node in graph.nodes()}
@@ -1128,6 +1135,7 @@ def calculate_node_metrics(graph: nx.Graph) -> pd.DataFrame:
                 "closeness_centrality": float(closeness.get(node, np.nan)),
                 "eigenvector_centrality": float(eigenvector.get(node, np.nan)),
                 "clustering": float(clustering.get(node, np.nan)),
+                "core_periphery_score": float(core_periphery.get(node, np.nan)),
                 "avg_neighbor_similarity": float(avg_neighbor_similarity.get(node, np.nan)),
                 "avg_neighbor_correlation": float(avg_neighbor_correlation.get(node, np.nan)),
             }

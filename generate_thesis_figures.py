@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 from scipy.sparse.csgraph import minimum_spanning_tree
+from scipy.stats import kruskal
 from sklearn.metrics import adjusted_mutual_info_score
 
 from src.figure_style import (
@@ -31,6 +32,16 @@ from temporal_sp500_tmfg import (
 
 LOGGER = logging.getLogger("generate_thesis_figures")
 CANONICAL_WINDOW = 126
+STRUCTURAL_METRICS = [
+    ("degree", "Degree"),
+    ("betweenness_centrality", "Betweenness"),
+    ("closeness_centrality", "Closeness"),
+    ("eigenvector_centrality", "Eigenvector"),
+    ("clustering", "Clustering"),
+    ("core_periphery_score", "Core/periphery"),
+]
+LEVERAGE_SCOPE_SECTORS = ("Financials", "Industrials", "Information Technology")
+LEVERAGE_BANDS = ("Low", "Medium", "High")
 
 
 def configure_logging(verbose: bool = False) -> None:
@@ -482,89 +493,206 @@ def plot_sector_metric_distributions(results: dict[str, pd.DataFrame], output_di
     plt.close(fig)
 
 
-def eta_squared(values: pd.Series, groups: pd.Series) -> float:
-    frame = pd.DataFrame({"value": pd.to_numeric(values, errors="coerce"), "group": groups.astype(str)})
-    frame = frame.replace([np.inf, -np.inf], np.nan).dropna()
-    frame = frame[frame["group"].map(clean_label) != ""]
-    if len(frame) < 3 or frame["value"].nunique() <= 1 or frame["group"].nunique() <= 1:
-        return np.nan
-    overall = frame["value"].mean()
-    total_ss = float(((frame["value"] - overall) ** 2).sum())
-    if total_ss <= 0:
-        return np.nan
-    between_ss = 0.0
-    for _, group in frame.groupby("group"):
-        between_ss += len(group) * float((group["value"].mean() - overall) ** 2)
-    return between_ss / total_ss
+def assign_leverage_bands(frame: pd.DataFrame) -> pd.DataFrame:
+    banded = frame.copy()
+    banded["leverage"] = pd.to_numeric(banded.get("leverage"), errors="coerce")
+    banded["leverage_band"] = pd.Series(pd.NA, index=banded.index, dtype="object")
+    valid = banded["leverage"].replace([np.inf, -np.inf], np.nan).dropna()
+    if len(valid) < 3 or valid.nunique() < 3:
+        return banded
+    try:
+        ranks = valid.rank(method="first")
+        bands = pd.qcut(ranks, q=3, labels=list(LEVERAGE_BANDS))
+    except ValueError:
+        return banded
+    banded.loc[valid.index, "leverage_band"] = bands.astype(str)
+    return banded
 
 
-def feature_partition_scores(
-    node_metrics: pd.DataFrame,
-    node_communities: pd.DataFrame,
-    layer: str = "return",
-    method: str = "leiden",
-) -> pd.DataFrame:
-    membership = node_communities[
-        (node_communities["layer"] == layer) & (node_communities["community_method"] == method)
-    ].copy()
-    metrics = node_metrics[node_metrics["layer"] == layer].copy()
-    merged = metrics.merge(
-        membership[["layer", "window_size", "window_id", "ticker", "community_id"]],
-        on=["layer", "window_size", "window_id", "ticker"],
-        how="left",
-    )
+def kruskal_effect(values: pd.Series, bands: pd.Series) -> tuple[float, float, float, dict[str, int]]:
+    frame = pd.DataFrame(
+        {
+            "value": pd.to_numeric(values, errors="coerce"),
+            "band": bands.astype("object"),
+        }
+    ).replace([np.inf, -np.inf], np.nan)
+    frame = frame[frame["band"].isin(LEVERAGE_BANDS)].dropna()
+    counts = {band: int((frame["band"] == band).sum()) for band in LEVERAGE_BANDS}
+    groups = [frame.loc[frame["band"] == band, "value"] for band in LEVERAGE_BANDS if counts[band] > 0]
+    n_obs = int(sum(len(group) for group in groups))
+    if len(groups) < 2 or n_obs <= len(groups) or frame["value"].nunique() <= 1:
+        return np.nan, np.nan, np.nan, counts
+    try:
+        statistic, p_value = kruskal(*groups, nan_policy="omit")
+    except ValueError:
+        return np.nan, np.nan, np.nan, counts
+    denominator = n_obs - len(groups)
+    effect = (float(statistic) - len(groups) + 1.0) / denominator if denominator > 0 else np.nan
+    if np.isfinite(effect):
+        effect = float(np.clip(effect, 0.0, 1.0))
+    return float(statistic), float(p_value), effect, counts
+
+
+def leverage_band_test_rows(node_metrics: pd.DataFrame) -> pd.DataFrame:
+    if node_metrics.empty or "leverage" not in node_metrics.columns:
+        return pd.DataFrame()
+    metrics = [(column, label) for column, label in STRUCTURAL_METRICS if column in node_metrics.columns]
+    if not metrics:
+        return pd.DataFrame()
+
     rows: list[dict[str, Any]] = []
-    for keys, group in merged.groupby(["window_size", "window_id", "quarter", "end_date"], dropna=False):
-        window_size, window_id, quarter, end_date = keys
-        for feature in ("leverage",):
-            rows.append(
-                {
-                    "window_size": int(window_size),
-                    "window_id": int(window_id),
-                    "quarter": quarter,
-                    "end_date": pd.Timestamp(end_date),
-                    "feature": feature,
-                    "partition": "Leiden communities",
-                    "eta_squared": eta_squared(group[feature], group["community_id"]),
-                }
+    group_columns = ["layer", "window_size", "window_id", "quarter", "end_date"]
+    for keys, group in node_metrics.groupby(group_columns, dropna=False):
+        layer, window_size, window_id, quarter, end_date = keys
+        scopes = [("All sectors", group)]
+        for sector in LEVERAGE_SCOPE_SECTORS:
+            scopes.append((sector, group[group["gics_sector"].map(clean_label) == sector]))
+        for scope, scope_frame in scopes:
+            if scope_frame.empty:
+                continue
+            banded = assign_leverage_bands(scope_frame)
+            for metric, metric_label in metrics:
+                statistic, p_value, effect, counts = kruskal_effect(banded[metric], banded["leverage_band"])
+                rows.append(
+                    {
+                        "layer": layer,
+                        "window_size": int(window_size),
+                        "window_id": int(window_id),
+                        "quarter": quarter,
+                        "end_date": pd.Timestamp(end_date),
+                        "scope": scope,
+                        "financials_caveat": scope == "Financials",
+                        "metric": metric,
+                        "metric_label": metric_label,
+                        "kruskal_h": statistic,
+                        "p_value": p_value,
+                        "effect_size": effect,
+                        "n_observations": int(sum(counts.values())),
+                        "n_low": counts["Low"],
+                        "n_medium": counts["Medium"],
+                        "n_high": counts["High"],
+                    }
+                )
+    if not rows:
+        return pd.DataFrame()
+    return pd.DataFrame(rows).sort_values(["scope", "metric", "layer", "end_date"])
+
+
+def plot_leverage_band_separation(results: dict[str, pd.DataFrame], output_dir: Path, data_dir: Path) -> None:
+    scores = leverage_band_test_rows(results["node_metrics"])
+    scores.to_csv(data_dir / "fig03_leverage_band_separation.csv", index=False)
+    if scores.empty:
+        return
+
+    pooled = (
+        scores.groupby(["layer", "window_size", "window_id", "quarter", "end_date", "scope"], dropna=False)[
+            "effect_size"
+        ]
+        .mean()
+        .reset_index()
+    )
+    scopes = ["All sectors", *LEVERAGE_SCOPE_SECTORS]
+    fig, axes = plt.subplots(2, 2, figsize=(10.0, 6.6), sharex=True, sharey=True)
+    for ax, scope in zip(axes.ravel(), scopes, strict=False):
+        subset = pooled[pooled["scope"] == scope].copy()
+        shade_crises(ax)
+        for layer, layer_group in subset.groupby("layer"):
+            layer_group = layer_group.sort_values("end_date")
+            ax.plot(
+                layer_group["end_date"],
+                layer_group["effect_size"],
+                color=LAYER_COLORS.get(layer, "#4B5563"),
+                linewidth=1.8,
+                label=layer.title(),
             )
-            rows.append(
-                {
-                    "window_size": int(window_size),
-                    "window_id": int(window_id),
-                    "quarter": quarter,
-                    "end_date": pd.Timestamp(end_date),
-                    "feature": feature,
-                    "partition": "GICS sectors",
-                    "eta_squared": eta_squared(group[feature], group["gics_sector"]),
-                }
+        title = scope
+        if scope == "Financials":
+            title = "Financials (definitionally high leverage)"
+        ax.set_title(title)
+        ax.set_ylim(bottom=0)
+        ax.grid(True, alpha=0.28)
+        ax.tick_params(axis="x", rotation=35)
+    axes[0, 0].set_ylabel("Mean epsilon-squared")
+    axes[1, 0].set_ylabel("Mean epsilon-squared")
+    axes[1, 0].set_xlabel("Quarter end")
+    axes[1, 1].set_xlabel("Quarter end")
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.01))
+    fig.suptitle("Leverage-band structural separation through time", y=1.01, fontsize=11)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    save_figure(fig, output_dir, "fig03_leverage_band_separation")
+    plt.close(fig)
+
+
+def representative_quarter(node_metrics: pd.DataFrame, preferred: str = "2020Q1") -> str | None:
+    quarters = sorted(q for q in node_metrics.get("quarter", pd.Series(dtype=str)).dropna().astype(str).unique())
+    if not quarters:
+        return None
+    if preferred in quarters:
+        return preferred
+    return quarters[len(quarters) // 2]
+
+
+def plot_leverage_metric_bands(results: dict[str, pd.DataFrame], output_dir: Path, data_dir: Path) -> None:
+    node_metrics = results["node_metrics"].copy()
+    metrics = [(column, label) for column, label in STRUCTURAL_METRICS if column in node_metrics.columns]
+    quarter = representative_quarter(node_metrics)
+    if quarter is None or not metrics:
+        return
+
+    rows: list[dict[str, Any]] = []
+    quarter_data = node_metrics[node_metrics["quarter"].astype(str) == quarter].copy()
+    for keys, group in quarter_data.groupby(["layer", "window_size", "window_id"], dropna=False):
+        layer, window_size, window_id = keys
+        banded = assign_leverage_bands(group)
+        for metric, metric_label in metrics:
+            values = banded[["ticker", "leverage_band", metric]].copy()
+            values[metric] = pd.to_numeric(values[metric], errors="coerce")
+            values = values[values["leverage_band"].isin(LEVERAGE_BANDS)].dropna(subset=[metric])
+            for row in values.itertuples(index=False):
+                rows.append(
+                    {
+                        "layer": layer,
+                        "window_size": int(window_size),
+                        "window_id": int(window_id),
+                        "quarter": quarter,
+                        "ticker": row.ticker,
+                        "leverage_band": row.leverage_band,
+                        "metric": metric,
+                        "metric_label": metric_label,
+                        "value": float(getattr(row, metric)),
+                    }
+                )
+
+    plot_data = pd.DataFrame(rows)
+    plot_data.to_csv(data_dir / "fig04_leverage_metric_bands_representative.csv", index=False)
+    if plot_data.empty:
+        return
+
+    layers = [layer for layer in ("return", "partial") if layer in set(plot_data["layer"])]
+    fig, axes = plt.subplots(len(layers), len(metrics), figsize=(12.8, 3.2 * len(layers)), squeeze=False)
+    for row_idx, layer in enumerate(layers):
+        for col_idx, (metric, metric_label) in enumerate(metrics):
+            ax = axes[row_idx, col_idx]
+            subset = plot_data[(plot_data["layer"] == layer) & (plot_data["metric"] == metric)]
+            sns.boxplot(
+                data=subset,
+                x="leverage_band",
+                y="value",
+                order=list(LEVERAGE_BANDS),
+                color=LAYER_COLORS.get(layer, "#4B5563"),
+                width=0.65,
+                linewidth=0.8,
+                fliersize=1.0,
+                ax=ax,
             )
-    return pd.DataFrame(rows).sort_values(["feature", "partition", "end_date"])
-
-
-def plot_feature_partition_structure(results: dict[str, pd.DataFrame], output_dir: Path, data_dir: Path) -> None:
-    scores = feature_partition_scores(results["node_metrics"], results["node_communities"])
-    scores.to_csv(data_dir / "fig03_feature_partition_structure.csv", index=False)
-
-    features = [("leverage", "Leverage")]
-    partitions = ["Leiden communities", "GICS sectors"]
-    fig, axes = plt.subplots(1, 2, figsize=(8.0, 3.4), sharex=True, sharey=True)
-    for row_idx, (feature, feature_label) in enumerate(features):
-        for col_idx, partition in enumerate(partitions):
-            ax = axes[col_idx]
-            subset = scores[(scores["feature"] == feature) & (scores["partition"] == partition)]
-            shade_crises(ax)
-            ax.plot(subset["end_date"], subset["eta_squared"], color="#243B53", linewidth=1.8)
-            ax.set_title(f"{feature_label} by {partition}")
-            ax.set_ylim(0, max(0.35, np.nanmax(scores["eta_squared"]) * 1.05))
-            ax.grid(True, alpha=0.3)
-            ax.set_xlabel("Quarter end")
-            if col_idx == 0:
-                ax.set_ylabel("Variance explained (eta²)")
-            ax.tick_params(axis="x", rotation=35)
-    fig.suptitle("Leverage structure captured by network communities versus GICS", y=1.02, fontsize=11)
+            ax.set_title(metric_label)
+            ax.set_xlabel("")
+            ax.set_ylabel(layer.title() if col_idx == 0 else "")
+            ax.grid(axis="y", alpha=0.25)
+    fig.suptitle(f"Structural metrics by leverage band ({quarter}, canonical window)", y=1.02, fontsize=11)
     fig.tight_layout()
-    save_figure(fig, output_dir, "fig03_feature_partition_structure")
+    save_figure(fig, output_dir, "fig04_leverage_metric_bands_representative")
     plt.close(fig)
 
 
@@ -855,7 +983,9 @@ def run(root: Path, output_dir: Path) -> None:
     LOGGER.info("Generating Figure 2")
     plot_sector_metric_distributions(canonical_results, output_dir, data_dir)
     LOGGER.info("Generating Figure 3")
-    plot_feature_partition_structure(canonical_results, output_dir, data_dir)
+    plot_leverage_band_separation(canonical_results, output_dir, data_dir)
+    LOGGER.info("Generating leverage metric-band panel")
+    plot_leverage_metric_bands(canonical_results, output_dir, data_dir)
     LOGGER.info("Generating Figure 4")
     plot_network_snapshots(canonical_results, output_dir, data_dir)
     LOGGER.info("Generating Figure 5")
