@@ -7,7 +7,7 @@ Typical Colab setup:
 Typical run:
     !python temporal_sp500_tmfg.py \
         --return-input-dir /content/drive/MyDrive/xfinlink_temp_prices \
-        --valuation-file /content/drive/MyDrive/sp500_valuation_preparation/clean_quarterly_valuation.parquet \
+        --leverage-file data/raw/quarterly_total_debt_total_assets_2004_2024_requested_ticker_safe_raw.csv \
         --reference-file /content/drive/MyDrive/sp500_reference_audit/SP500_master_reference_checked.xlsx \
         --output-dir /content/drive/MyDrive/sp500_tmfg_outputs
 
@@ -49,7 +49,7 @@ LOGGER = logging.getLogger("temporal_sp500_tmfg")
 
 DEFAULT_INPUT_DIR = "/content/drive/MyDrive/xfinlink_temp_prices"
 DEFAULT_OUTPUT_DIR = "/content/drive/MyDrive/sp500_tmfg_outputs"
-DEFAULT_VALUATION_FILE = "/content/drive/MyDrive/sp500_valuation_preparation/clean_quarterly_valuation.parquet"
+DEFAULT_LEVERAGE_FILE = "data/raw/quarterly_total_debt_total_assets_2004_2024_requested_ticker_safe_raw.csv"
 DEFAULT_REFERENCE_FILE = "outputs/sp500_reference_audit/SP500_master_reference_checked.xlsx"
 
 DATE_ALIASES = (
@@ -75,16 +75,11 @@ RETURN_ALIASES = (
     "simple_return",
     "pct_return",
 )
-PE_ALIASES = (
-    "pe_ratio",
-    "pe",
-    "p_e",
-    "p_e_ratio",
-    "trailing_pe",
-    "forward_pe",
-    "price_earnings_ratio",
-    "price_to_earnings",
-)
+LEVERAGE_DATE_ALIASES = ("period_end", "date", "quarter", "quarter_end", "fiscal_quarter_end")
+LEVERAGE_TICKER_ALIASES = ("requested_ticker", "ticker", "symbol", "returned_ticker")
+TOTAL_DEBT_ALIASES = ("total_debt", "debt", "total_liabilities")
+TOTAL_ASSETS_ALIASES = ("total_assets", "assets")
+LEVERAGE_ALIASES = ("total_debt_to_total_assets", "leverage", "debt_to_assets", "debt_assets")
 
 NODE_METRIC_COLUMNS = (
     "degree",
@@ -97,7 +92,7 @@ NODE_METRIC_COLUMNS = (
     "avg_neighbor_similarity",
     "avg_neighbor_correlation",
 )
-NODE_ATTRIBUTE_COLUMNS = ("pe_ratio", "cumulative_return")
+NODE_ATTRIBUTE_COLUMNS = ("leverage",)
 PARTIAL_SIGN_MODE = "abs"
 PARTIAL_SIGN_MODES = {"abs", "positive"}
 
@@ -898,63 +893,60 @@ def load_reference(reference_file: str | Path | None, sheet_name: str = "Master 
     return out.loc[:, columns].reset_index(drop=True)
 
 
-def load_valuation_panel(valuation_file: str | Path | None) -> pd.DataFrame:
-    columns = ["date", "ticker", "pe_ratio"]
-    if valuation_file is None:
+def load_leverage_panel(leverage_file: str | Path | None) -> pd.DataFrame:
+    columns = ["date", "ticker", "total_debt", "total_assets", "leverage"]
+    if leverage_file is None:
         return pd.DataFrame(columns=columns)
-    path = Path(valuation_file)
+    path = Path(leverage_file)
     if not path.exists():
-        LOGGER.warning("Valuation file not found: %s", path)
+        LOGGER.warning("Leverage file not found: %s", path)
         return pd.DataFrame(columns=columns)
 
     raw = read_table(path)
     renamed = raw.copy()
     renamed.columns = [snake_case(column) for column in renamed.columns]
 
-    date_col = find_first_column(renamed.columns, DATE_ALIASES + ("quarter_end", "fiscal_quarter_end"))
-    ticker_col = find_first_column(renamed.columns, TICKER_ALIASES)
-    pe_col = find_first_column(renamed.columns, PE_ALIASES)
-    if date_col is not None and (ticker_col is None or pe_col is None):
-        value_columns = [column for column in renamed.columns if column != date_col]
-        wide = renamed.loc[:, [date_col, *value_columns]].copy()
-        wide[date_col] = parse_date_series(wide[date_col], quarter_labels_as_end=True)
-        long = wide.melt(id_vars=date_col, var_name="ticker", value_name="pe_ratio")
-        long = long.rename(columns={date_col: "date"})
-        long["ticker"] = long["ticker"].map(normalize_ticker)
-        long["pe_ratio"] = pd.to_numeric(long["pe_ratio"], errors="coerce").replace([np.inf, -np.inf], np.nan)
-        valid = long["date"].notna() & (long["ticker"] != "") & long["pe_ratio"].notna()
-        return long.loc[valid, ["date", "ticker", "pe_ratio"]].sort_values(["date", "ticker"]).reset_index(drop=True)
+    date_col = find_first_column(renamed.columns, LEVERAGE_DATE_ALIASES)
+    ticker_col = find_first_column(renamed.columns, LEVERAGE_TICKER_ALIASES)
+    debt_col = find_first_column(renamed.columns, TOTAL_DEBT_ALIASES)
+    assets_col = find_first_column(renamed.columns, TOTAL_ASSETS_ALIASES)
+    leverage_col = find_first_column(renamed.columns, LEVERAGE_ALIASES)
+    if date_col is None or ticker_col is None:
+        raise ValueError(f"Could not infer date/ticker columns in leverage file {path}.")
+    if (debt_col is None or assets_col is None) and leverage_col is None:
+        raise ValueError(f"Could not infer leverage or total_debt/total_assets columns in leverage file {path}.")
 
-    if date_col is None or ticker_col is None or pe_col is None:
-        try:
-            from valuation_data_common import standardize_valuation_frame, valid_valuation_mask
-
-            standardized, _ = standardize_valuation_frame(raw)
-            standardized = standardized.loc[valid_valuation_mask(standardized)]
-            renamed = standardized.copy()
-            date_col, ticker_col, pe_col = "date", "ticker", "pe_ratio"
-        except Exception as exc:
-            raise ValueError(
-                f"Could not infer date/ticker/PE columns in valuation file {path}. "
-                f"Available columns: {list(raw.columns)}"
-            ) from exc
+    debt = pd.to_numeric(renamed[debt_col], errors="coerce") if debt_col else pd.Series(np.nan, index=renamed.index)
+    assets = pd.to_numeric(renamed[assets_col], errors="coerce") if assets_col else pd.Series(np.nan, index=renamed.index)
+    if leverage_col:
+        leverage = pd.to_numeric(renamed[leverage_col], errors="coerce")
+    else:
+        leverage = debt / assets.replace(0, np.nan)
 
     out = pd.DataFrame(
         {
             "date": parse_date_series(renamed[date_col], quarter_labels_as_end=True),
             "ticker": renamed[ticker_col].map(normalize_ticker),
-            "pe_ratio": pd.to_numeric(renamed[pe_col], errors="coerce").replace([np.inf, -np.inf], np.nan),
+            "total_debt": debt.replace([np.inf, -np.inf], np.nan),
+            "total_assets": assets.replace([np.inf, -np.inf], np.nan),
+            "leverage": leverage.replace([np.inf, -np.inf], np.nan),
         }
     )
-    out = out[out["date"].notna() & (out["ticker"] != "") & out["pe_ratio"].notna()]
-    return out.sort_values(["date", "ticker"]).reset_index(drop=True)
+    valid = out["date"].notna() & (out["ticker"] != "") & out["leverage"].notna()
+    valid &= out["total_assets"].isna() | (out["total_assets"] > 0)
+    return out.loc[valid, columns].sort_values(["date", "ticker"]).reset_index(drop=True)
 
 
-def valuation_asof(valuation: pd.DataFrame, tickers: Sequence[str], end_date: pd.Timestamp, stale_quarters: int) -> dict[str, float]:
-    if valuation.empty:
+def leverage_asof(
+    leverage: pd.DataFrame,
+    tickers: Sequence[str],
+    end_date: pd.Timestamp,
+    stale_quarters: int,
+) -> dict[str, float]:
+    if leverage.empty:
         return {ticker: np.nan for ticker in tickers}
 
-    current = valuation[valuation["date"] <= end_date].copy()
+    current = leverage[leverage["date"] <= end_date].copy()
     if stale_quarters > 0:
         cutoff = end_date - pd.DateOffset(months=stale_quarters * 3 + 1)
         current = current[current["date"] >= cutoff]
@@ -964,37 +956,35 @@ def valuation_asof(valuation: pd.DataFrame, tickers: Sequence[str], end_date: pd
     latest = (
         current.sort_values(["ticker", "date"])
         .drop_duplicates("ticker", keep="last")
-        .set_index("ticker")["pe_ratio"]
+        .set_index("ticker")["leverage"]
     )
-    return {ticker: float(latest[ticker]) if ticker in latest.index else np.nan for ticker in tickers}
-
-
-def cumulative_returns_for_window(returns_window: pd.DataFrame, tickers: Sequence[str]) -> dict[str, float]:
-    out: dict[str, float] = {}
-    for ticker in tickers:
-        if ticker not in returns_window.columns:
-            out[ticker] = np.nan
-            continue
-        series = pd.to_numeric(returns_window[ticker], errors="coerce").dropna()
-        if series.empty:
-            out[ticker] = np.nan
-        else:
-            out[ticker] = float((1.0 + series).prod() - 1.0)
-    return out
+    values = pd.Series({ticker: float(latest[ticker]) if ticker in latest.index else np.nan for ticker in tickers}, dtype=float)
+    valid = values.replace([np.inf, -np.inf], np.nan).dropna()
+    if len(valid) >= 3:
+        lower = valid.quantile(0.01)
+        upper = valid.quantile(0.99)
+        clamped = values.clip(lower=lower, upper=upper)
+        changed = values.notna() & (clamped != values)
+        if changed.any():
+            LOGGER.info(
+                "Winsorized leverage for %s: %.2f%% of labelled nodes clamped",
+                end_date.date().isoformat(),
+                100.0 * float(changed.sum()) / float(values.notna().sum()),
+            )
+        values = clamped
+    return values.to_dict()
 
 
 def attach_node_attributes(
     graph: nx.Graph,
     reference: pd.DataFrame,
-    valuation: pd.DataFrame,
-    returns_window: pd.DataFrame,
+    leverage: pd.DataFrame,
     end_date: pd.Timestamp,
-    valuation_stale_quarters: int,
+    leverage_stale_quarters: int,
 ) -> None:
     tickers = list(map(str, graph.nodes()))
     reference_map = reference.set_index("ticker").to_dict("index") if not reference.empty else {}
-    pe_map = valuation_asof(valuation, tickers, end_date=end_date, stale_quarters=valuation_stale_quarters)
-    cumulative_return_map = cumulative_returns_for_window(returns_window, tickers)
+    leverage_map = leverage_asof(leverage, tickers, end_date=end_date, stale_quarters=leverage_stale_quarters)
 
     for ticker in tickers:
         row = reference_map.get(ticker, {})
@@ -1008,8 +998,7 @@ def attach_node_attributes(
                 "classification_status": row.get("classification_status", ""),
                 "classification_confidence": row.get("classification_confidence", ""),
                 "sector_change_flag": row.get("sector_change_flag", ""),
-                "pe_ratio": pe_map.get(ticker, np.nan),
-                "cumulative_return": cumulative_return_map.get(ticker, np.nan),
+                "leverage": leverage_map.get(ticker, np.nan),
             }
         )
 
@@ -1131,8 +1120,7 @@ def calculate_node_metrics(graph: nx.Graph) -> pd.DataFrame:
                 "classification_status": data.get("classification_status", ""),
                 "classification_confidence": data.get("classification_confidence", ""),
                 "sector_change_flag": data.get("sector_change_flag", ""),
-                "pe_ratio": data.get("pe_ratio", np.nan),
-                "cumulative_return": data.get("cumulative_return", np.nan),
+                "leverage": data.get("leverage", np.nan),
                 "degree": int(degree.get(node, 0)),
                 "degree_centrality": float(degree_centrality.get(node, np.nan)),
                 "strength": float(strength.get(node, np.nan)),
@@ -1361,10 +1349,8 @@ def community_summary_rows(
                 "dominant_gics_sector_share": float(sector_counts.iloc[0] / len(group)) if not sector_counts.empty else np.nan,
                 "dominant_gics_sub_industry": top_sub,
                 "dominant_gics_sub_industry_share": float(sub_counts.iloc[0] / len(group)) if not sub_counts.empty else np.nan,
-                "mean_pe_ratio": float(group["pe_ratio"].mean(skipna=True)),
-                "median_pe_ratio": float(group["pe_ratio"].median(skipna=True)),
-                "mean_cumulative_return": float(group["cumulative_return"].mean(skipna=True)),
-                "median_cumulative_return": float(group["cumulative_return"].median(skipna=True)),
+                "mean_leverage": float(group["leverage"].mean(skipna=True)),
+                "median_leverage": float(group["leverage"].median(skipna=True)),
                 "mean_degree": float(group["degree"].mean(skipna=True)),
                 "mean_strength": float(group["strength"].mean(skipna=True)),
                 "mean_betweenness_centrality": float(group["betweenness_centrality"].mean(skipna=True)),
@@ -1379,11 +1365,11 @@ def analyze_one_network(
     layer_window: pd.DataFrame,
     returns_window: pd.DataFrame,
     reference: pd.DataFrame,
-    valuation: pd.DataFrame,
+    leverage: pd.DataFrame,
     initial_tetra_candidates: int,
     min_window_observations: int,
     min_variance: float,
-    valuation_stale_quarters: int,
+    leverage_stale_quarters: int,
     partial_sign_mode: str = PARTIAL_SIGN_MODE,
 ) -> NetworkResult:
     if layer == "partial":
@@ -1404,10 +1390,9 @@ def analyze_one_network(
     attach_node_attributes(
         graph,
         reference=reference,
-        valuation=valuation,
-        returns_window=returns_window,
+        leverage=leverage,
         end_date=spec.end_date,
-        valuation_stale_quarters=valuation_stale_quarters,
+        leverage_stale_quarters=leverage_stale_quarters,
     )
     node_metrics = calculate_node_metrics(graph)
     graph_metrics = calculate_graph_metrics(graph)
@@ -1799,7 +1784,7 @@ def write_json(path: str | Path, payload: dict[str, Any]) -> Path:
 def run_temporal_tmfg_pipeline(
     return_input_file: str | Path | None = None,
     return_input_dir: str | Path | None = DEFAULT_INPUT_DIR,
-    valuation_file: str | Path | None = DEFAULT_VALUATION_FILE,
+    leverage_file: str | Path | None = DEFAULT_LEVERAGE_FILE,
     reference_file: str | Path | None = DEFAULT_REFERENCE_FILE,
     output_dir: str | Path = DEFAULT_OUTPUT_DIR,
     return_pattern: str = "price_*.parquet",
@@ -1818,7 +1803,7 @@ def run_temporal_tmfg_pipeline(
     min_variance: float = 1e-12,
     min_window_observations: int = 60,
     initial_tetra_candidates: int = 40,
-    valuation_stale_quarters: int = 8,
+    leverage_stale_quarters: int = 8,
     community_methods: Sequence[str] = ("leiden", "louvain", "greedy_modularity", "label_propagation"),
     seed: int = 42,
     fail_on_community_error: bool = False,
@@ -1835,7 +1820,7 @@ def run_temporal_tmfg_pipeline(
     if partial_sign_mode not in PARTIAL_SIGN_MODES:
         raise ValueError(f"PARTIAL_SIGN_MODE must be one of {sorted(PARTIAL_SIGN_MODES)}.")
 
-    mount_google_drive_if_colab([return_input_file, return_input_dir, valuation_file, reference_file, output_dir])
+    mount_google_drive_if_colab([return_input_file, return_input_dir, leverage_file, reference_file, output_dir])
 
     reports: dict[str, Any] = {"layers": {}, "skipped_windows": [], "community_errors": []}
     matrices: dict[str, pd.DataFrame] = {}
@@ -1863,9 +1848,9 @@ def run_temporal_tmfg_pipeline(
         }
 
     reference = load_reference(reference_file)
-    valuation = load_valuation_panel(valuation_file)
+    leverage = load_leverage_panel(leverage_file)
     reports["reference_rows"] = int(len(reference))
-    reports["valuation_rows"] = int(len(valuation))
+    reports["leverage_rows"] = int(len(leverage))
 
     common_index = common_trading_index([matrices[layer] for layer in requested_layers])
     matrices = {layer: matrix.loc[common_index] for layer, matrix in matrices.items()}
@@ -1908,11 +1893,11 @@ def run_temporal_tmfg_pipeline(
                     layer_window=layer_window,
                     returns_window=returns_window,
                     reference=reference,
-                    valuation=valuation,
+                    leverage=leverage,
                     initial_tetra_candidates=initial_tetra_candidates,
                     min_window_observations=min_window_observations,
                     min_variance=min_variance,
-                    valuation_stale_quarters=valuation_stale_quarters,
+                    leverage_stale_quarters=leverage_stale_quarters,
                     partial_sign_mode=partial_sign_mode,
                 )
             except Exception as exc:
@@ -2012,7 +1997,7 @@ def run_temporal_tmfg_pipeline(
         "community_methods": list(community_methods),
         "initial_tetra_candidates": initial_tetra_candidates,
         "min_window_observations": min_window_observations,
-        "valuation_stale_quarters": valuation_stale_quarters,
+        "leverage_stale_quarters": leverage_stale_quarters,
     }
     report_path = write_json(output_path / "tmfg_pipeline_report.json", reports)
     outputs["report"] = report_path
@@ -2025,7 +2010,7 @@ def parse_args() -> argparse.Namespace:
     return_source = parser.add_mutually_exclusive_group(required=False)
     return_source.add_argument("--return-input-file", default=None, help="Single long-form return parquet/csv/json file.")
     return_source.add_argument("--return-input-dir", default=DEFAULT_INPUT_DIR, help="Directory containing return files.")
-    parser.add_argument("--valuation-file", default=DEFAULT_VALUATION_FILE, help="Clean quarterly valuation file with PE ratio.")
+    parser.add_argument("--leverage-file", default=DEFAULT_LEVERAGE_FILE, help="Quarterly total debt / total assets file.")
     parser.add_argument("--reference-file", default=DEFAULT_REFERENCE_FILE, help="S&P 500 reference workbook/json/csv with GICS.")
     parser.add_argument("--output-dir", default=DEFAULT_OUTPUT_DIR, help="Directory for analysis outputs.")
     parser.add_argument("--return-pattern", default="price_*.parquet", help="Glob pattern for return files.")
@@ -2079,10 +2064,10 @@ def parse_args() -> argparse.Namespace:
         help="High-strength candidate pool used to choose the initial TMFG tetrahedron.",
     )
     parser.add_argument(
-        "--valuation-stale-quarters",
+        "--leverage-stale-quarters",
         type=int,
         default=8,
-        help="Latest PE can be this many quarters old. Use 0 to allow any past PE.",
+        help="Latest leverage can be this many quarters old. Use 0 to allow any past leverage.",
     )
     parser.add_argument(
         "--community-methods",
@@ -2105,7 +2090,7 @@ def main() -> None:
         run_temporal_tmfg_pipeline(
             return_input_file=args.return_input_file,
             return_input_dir=None if args.return_input_file else args.return_input_dir,
-            valuation_file=args.valuation_file,
+            leverage_file=args.leverage_file,
             reference_file=args.reference_file,
             output_dir=args.output_dir,
             return_pattern=args.return_pattern,
@@ -2124,7 +2109,7 @@ def main() -> None:
             min_variance=args.min_variance,
             min_window_observations=args.min_window_observations,
             initial_tetra_candidates=args.initial_tetra_candidates,
-            valuation_stale_quarters=args.valuation_stale_quarters,
+            leverage_stale_quarters=args.leverage_stale_quarters,
             community_methods=split_csv_arg(
                 args.community_methods,
                 default=("leiden", "louvain", "greedy_modularity", "label_propagation"),

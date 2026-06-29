@@ -516,7 +516,7 @@ def feature_partition_scores(
     rows: list[dict[str, Any]] = []
     for keys, group in merged.groupby(["window_size", "window_id", "quarter", "end_date"], dropna=False):
         window_size, window_id, quarter, end_date = keys
-        for feature in ("pe_ratio", "cumulative_return"):
+        for feature in ("leverage",):
             rows.append(
                 {
                     "window_size": int(window_size),
@@ -546,24 +546,23 @@ def plot_feature_partition_structure(results: dict[str, pd.DataFrame], output_di
     scores = feature_partition_scores(results["node_metrics"], results["node_communities"])
     scores.to_csv(data_dir / "fig03_feature_partition_structure.csv", index=False)
 
-    features = [("pe_ratio", "PE ratio"), ("cumulative_return", "Cumulative return")]
+    features = [("leverage", "Leverage")]
     partitions = ["Leiden communities", "GICS sectors"]
-    fig, axes = plt.subplots(2, 2, figsize=(8.0, 5.8), sharex=True, sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(8.0, 3.4), sharex=True, sharey=True)
     for row_idx, (feature, feature_label) in enumerate(features):
         for col_idx, partition in enumerate(partitions):
-            ax = axes[row_idx, col_idx]
+            ax = axes[col_idx]
             subset = scores[(scores["feature"] == feature) & (scores["partition"] == partition)]
             shade_crises(ax)
             ax.plot(subset["end_date"], subset["eta_squared"], color="#243B53", linewidth=1.8)
             ax.set_title(f"{feature_label} by {partition}")
             ax.set_ylim(0, max(0.35, np.nanmax(scores["eta_squared"]) * 1.05))
             ax.grid(True, alpha=0.3)
-            if row_idx == 1:
-                ax.set_xlabel("Quarter end")
+            ax.set_xlabel("Quarter end")
             if col_idx == 0:
                 ax.set_ylabel("Variance explained (eta²)")
             ax.tick_params(axis="x", rotation=35)
-    fig.suptitle("Feature structure captured by network communities versus GICS", y=1.02, fontsize=11)
+    fig.suptitle("Leverage structure captured by network communities versus GICS", y=1.02, fontsize=11)
     fig.tight_layout()
     save_figure(fig, output_dir, "fig03_feature_partition_structure")
     plt.close(fig)

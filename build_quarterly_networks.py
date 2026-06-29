@@ -18,8 +18,6 @@ from src.tmfg_checkpoint_utils import (
     write_stage_report,
 )
 from temporal_sp500_tmfg import (
-    DATE_ALIASES,
-    TICKER_ALIASES,
     WindowSpec,
     attach_node_attributes,
     PARTIAL_SIGN_MODE,
@@ -28,31 +26,15 @@ from temporal_sp500_tmfg import (
     build_tmfg_network,
     clean_text,
     common_trading_index,
-    find_first_column,
+    load_leverage_panel,
     load_reference,
-    load_valuation_panel,
-    normalize_ticker,
-    parse_date_series,
     prepare_measure_matrix,
-    read_table,
     select_quarterly_windows,
-    snake_case,
     window_slice,
 )
 
 
 LOGGER = logging.getLogger("build_quarterly_networks")
-
-CUMULATIVE_RETURN_ALIASES = (
-    "cumulative_return",
-    "cum_return",
-    "quarterly_return",
-    "quarter_return",
-    "total_return",
-    "return",
-    "returns",
-)
-
 
 def configure_logging(verbose: bool = False) -> None:
     level = logging.DEBUG if verbose else logging.INFO
@@ -77,92 +59,6 @@ def split_ints(value: str | Sequence[int] | Sequence[str] | None) -> list[int]:
     else:
         parts = [str(part).strip() for part in value if str(part).strip()]
     return [int(part) for part in parts]
-
-
-def load_quarterly_return_attributes(path: str | Path | None) -> pd.DataFrame:
-    if path is None or not Path(path).exists():
-        return pd.DataFrame(columns=["date", "ticker", "cumulative_return"])
-
-    raw = read_table(path)
-    renamed = raw.copy()
-    renamed.columns = [snake_case(column) for column in renamed.columns]
-    date_col = find_first_column(renamed.columns, DATE_ALIASES + ("quarter", "quarter_end"))
-    ticker_col = find_first_column(renamed.columns, TICKER_ALIASES)
-    value_col = find_first_column(renamed.columns, CUMULATIVE_RETURN_ALIASES)
-
-    if date_col is not None and ticker_col is not None and value_col is not None:
-        out = pd.DataFrame(
-            {
-                "date": parse_date_series(renamed[date_col], quarter_labels_as_end=True),
-                "ticker": renamed[ticker_col].map(normalize_ticker),
-                "cumulative_return": pd.to_numeric(renamed[value_col], errors="coerce").replace(
-                    [np.inf, -np.inf],
-                    np.nan,
-                ),
-            }
-        )
-    else:
-        original_columns = list(raw.columns)
-        clean_to_original = {snake_case(column): column for column in original_columns}
-        date_key = next((snake_case(alias) for alias in DATE_ALIASES if snake_case(alias) in clean_to_original), None)
-        date_source = clean_to_original[date_key] if date_key else original_columns[0]
-        value_columns = [column for column in original_columns if column != date_source]
-        wide = raw.loc[:, [date_source, *value_columns]].copy()
-        wide[date_source] = parse_date_series(wide[date_source], quarter_labels_as_end=True)
-        out = wide.melt(id_vars=date_source, var_name="ticker", value_name="cumulative_return")
-        out = out.rename(columns={date_source: "date"})
-        out["ticker"] = out["ticker"].map(normalize_ticker)
-        out["cumulative_return"] = pd.to_numeric(out["cumulative_return"], errors="coerce").replace(
-            [np.inf, -np.inf],
-            np.nan,
-        )
-
-    valid = out["date"].notna() & (out["ticker"] != "") & out["cumulative_return"].notna()
-    return out.loc[valid, ["date", "ticker", "cumulative_return"]].sort_values(["date", "ticker"]).reset_index(drop=True)
-
-
-def cumulative_return_asof(
-    panel: pd.DataFrame,
-    tickers: Sequence[str],
-    end_date: pd.Timestamp,
-    stale_quarters: int,
-) -> dict[str, float]:
-    if panel.empty:
-        return {}
-
-    current = panel[panel["date"] <= end_date].copy()
-    if stale_quarters > 0:
-        cutoff = end_date - pd.DateOffset(months=stale_quarters * 3 + 1)
-        current = current[current["date"] >= cutoff]
-    if current.empty:
-        return {}
-
-    latest = (
-        current.sort_values(["ticker", "date"])
-        .drop_duplicates("ticker", keep="last")
-        .set_index("ticker")["cumulative_return"]
-    )
-    return {ticker: float(latest[ticker]) if ticker in latest.index else np.nan for ticker in tickers}
-
-
-def override_cumulative_returns(
-    graph,
-    quarterly_returns: pd.DataFrame,
-    end_date: pd.Timestamp,
-    stale_quarters: int,
-) -> None:
-    values = cumulative_return_asof(
-        quarterly_returns,
-        [str(node) for node in graph.nodes()],
-        end_date=end_date,
-        stale_quarters=stale_quarters,
-    )
-    if not values:
-        return
-    for node in graph.nodes():
-        value = values.get(str(node), np.nan)
-        if pd.notna(value):
-            graph.nodes[node]["cumulative_return"] = float(value)
 
 
 def edge_rows(layer: str, spec: WindowSpec, graph) -> list[dict[str, Any]]:
@@ -207,8 +103,7 @@ def node_attribute_rows(layer: str, spec: WindowSpec, graph) -> list[dict[str, A
                 "classification_status": clean_text(data.get("classification_status", "")),
                 "classification_confidence": clean_text(data.get("classification_confidence", "")),
                 "sector_change_flag": clean_text(data.get("sector_change_flag", "")),
-                "pe_ratio": data.get("pe_ratio", np.nan),
-                "cumulative_return": data.get("cumulative_return", np.nan),
+                "leverage": data.get("leverage", np.nan),
             }
         )
     return rows
@@ -222,7 +117,7 @@ def build_quarterly_networks(args: argparse.Namespace) -> dict[str, Path]:
 
     layers = split_csv(args.layers or cfg(config, "network", "layers", ["return", "partial"]))
     if "return" not in layers:
-        raise ValueError("The return layer is required for cumulative-return node attributes.")
+        raise ValueError("The return layer is required for return-anchored node attributes.")
     if any(layer not in {"return", "partial"} for layer in layers):
         raise ValueError("layers must contain only return and/or partial.")
     partial_sign_mode = args.partial_sign_mode or cfg(config, "network", "partial_sign_mode", PARTIAL_SIGN_MODE)
@@ -230,12 +125,7 @@ def build_quarterly_networks(args: argparse.Namespace) -> dict[str, Path]:
         raise ValueError(f"PARTIAL_SIGN_MODE must be one of {sorted(PARTIAL_SIGN_MODES)}.")
 
     return_file = args.return_input_file or cfg(config, "raw", "return_input_file")
-    pe_file = args.pe_file or cfg(config, "raw", "pe_file")
-    quarterly_return_file = args.quarterly_return_attributes_file or cfg(
-        config,
-        "raw",
-        "quarterly_return_attributes_file",
-    )
+    leverage_file = args.leverage_file or cfg(config, "raw", "leverage_file")
     reference_file = args.reference_file or cfg(config, "raw", "reference_file")
 
     reports: dict[str, Any] = {"layers": {}, "skipped_networks": []}
@@ -288,11 +178,9 @@ def build_quarterly_networks(args: argparse.Namespace) -> dict[str, Path]:
         window_counts[int(window_size)] = len(selected)
 
     reference = load_reference(reference_file)
-    valuation = load_valuation_panel(pe_file)
-    quarterly_returns = load_quarterly_return_attributes(quarterly_return_file)
+    leverage = load_leverage_panel(leverage_file)
     reports["reference_rows"] = int(len(reference))
-    reports["valuation_rows"] = int(len(valuation))
-    reports["quarterly_return_attribute_rows"] = int(len(quarterly_returns))
+    reports["leverage_rows"] = int(len(leverage))
     reports["window_count"] = int(len(windows))
     reports["window_counts"] = window_counts
 
@@ -328,20 +216,11 @@ def build_quarterly_networks(args: argparse.Namespace) -> dict[str, Path]:
                 attach_node_attributes(
                     graph,
                     reference=reference,
-                    valuation=valuation,
-                    returns_window=returns_window,
+                    leverage=leverage,
                     end_date=spec.end_date,
-                    valuation_stale_quarters=args.valuation_stale_quarters
-                    if args.valuation_stale_quarters is not None
-                    else cfg(config, "network", "valuation_stale_quarters", 8),
-                )
-                override_cumulative_returns(
-                    graph,
-                    quarterly_returns,
-                    end_date=spec.end_date,
-                    stale_quarters=args.quarterly_return_stale_quarters
-                    if args.quarterly_return_stale_quarters is not None
-                    else cfg(config, "network", "quarterly_return_stale_quarters", 2),
+                    leverage_stale_quarters=args.leverage_stale_quarters
+                    if args.leverage_stale_quarters is not None
+                    else cfg(config, "network", "leverage_stale_quarters", 8),
                 )
             except Exception as exc:
                 LOGGER.warning("Skipping %s window %s: %s", layer, spec.window_id, exc)
@@ -411,8 +290,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Stage 1: build quarterly return TMFG networks.")
     parser.add_argument("--config", default=str(DEFAULT_CONFIG_PATH))
     parser.add_argument("--return-input-file", default=None)
-    parser.add_argument("--pe-file", default=None)
-    parser.add_argument("--quarterly-return-attributes-file", default=None)
+    parser.add_argument("--leverage-file", default=None)
     parser.add_argument("--reference-file", default=None)
     parser.add_argument("--output-dir", default=None)
     parser.add_argument("--diagnostics-dir", default=None)
@@ -431,8 +309,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--min-variance", type=float, default=None)
     parser.add_argument("--min-window-observations", type=int, default=None)
     parser.add_argument("--initial-tetra-candidates", type=int, default=None)
-    parser.add_argument("--valuation-stale-quarters", type=int, default=None)
-    parser.add_argument("--quarterly-return-stale-quarters", type=int, default=None)
+    parser.add_argument("--leverage-stale-quarters", type=int, default=None)
     parser.add_argument("--verbose", action="store_true")
     return parser.parse_args()
 

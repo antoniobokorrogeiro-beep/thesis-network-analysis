@@ -58,8 +58,7 @@ def calculate_alignment_metrics(args: argparse.Namespace) -> dict[str, Path]:
                 "ticker",
                 "gics_sector",
                 "gics_sub_industry",
-                "pe_ratio",
-                "cumulative_return",
+                "leverage",
                 "degree",
                 "strength",
                 "betweenness_centrality",
@@ -125,8 +124,7 @@ def calculate_alignment_metrics(args: argparse.Namespace) -> dict[str, Path]:
                     "dominant_gics_sub_industry_share": float(sub_counts.iloc[0] / len(community_group))
                     if not sub_counts.empty
                     else np.nan,
-                    "mean_pe_ratio": float(community_group["pe_ratio"].mean(skipna=True)),
-                    "mean_cumulative_return": float(community_group["cumulative_return"].mean(skipna=True)),
+                    "mean_leverage": float(community_group["leverage"].mean(skipna=True)),
                     "mean_degree": float(community_group["degree"].mean(skipna=True)),
                     "mean_strength": float(community_group["strength"].mean(skipna=True)),
                     "mean_betweenness_centrality": float(community_group["betweenness_centrality"].mean(skipna=True)),
