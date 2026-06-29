@@ -1822,7 +1822,7 @@ def run_temporal_tmfg_pipeline(
 
     requested_layers = [layer.lower().strip() for layer in layers]
     if "return" not in requested_layers:
-        raise ValueError("The return layer is required so cumulative return attributes can be calculated.")
+        raise ValueError("The return layer is required as the source series for network construction.")
     if any(layer not in {"return", "partial"} for layer in requested_layers):
         raise ValueError("layers must contain only return and/or partial.")
     if partial_sign_mode not in PARTIAL_SIGN_MODES:
