@@ -222,6 +222,8 @@ def plot_ami_horizon(results: dict[str, pd.DataFrame], output_dir: Path, data_di
         return
 
     window_sizes = sorted(scores["window_size"].dropna().astype(int).unique())
+    ymax = pd.to_numeric(scores["community_gics_ami"], errors="coerce").max()
+    ymax = 0.1 if pd.isna(ymax) else max(0.1, float(ymax) * 1.08)
     fig, axes = plt.subplots(len(window_sizes), 1, figsize=(7.4, 2.45 * len(window_sizes)), sharex=True, sharey=True)
     axes = np.atleast_1d(axes)
     for ax, window_size in zip(axes, window_sizes, strict=False):
@@ -238,8 +240,9 @@ def plot_ami_horizon(results: dict[str, pd.DataFrame], output_dir: Path, data_di
             )
         ax.set_title(f"{window_size}-day window")
         ax.set_ylabel("AMI")
-        ax.set_ylim(bottom=0)
         ax.grid(True, alpha=0.32)
+    for ax in axes:
+        ax.set_ylim(0, ymax)
     axes[-1].set_xlabel("Quarter end")
     axes[-1].tick_params(axis="x", rotation=35)
     handles, labels = axes[0].get_legend_handles_labels()
