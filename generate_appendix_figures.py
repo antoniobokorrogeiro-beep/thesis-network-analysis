@@ -28,6 +28,12 @@ LOGGER = logging.getLogger("generate_appendix_figures")
 APPENDIX_CONTEXTS = (("2017Q4", "Calm quarter"), ("2020Q1", "Crisis quarter"))
 APPENDIX_LAYERS = ("return", "partial")
 COMMUNITY_METHOD = "leiden"
+SECTOR_GRID_CONTEXTS = (
+    ("2017Q4", "return", "Calm return\n2017Q4"),
+    ("2020Q1", "return", "Crisis return\n2020Q1"),
+    ("2017Q4", "partial", "Calm partial\n2017Q4"),
+    ("2020Q1", "partial", "Crisis partial\n2020Q1"),
+)
 
 
 def configure_logging(verbose: bool = False) -> None:
@@ -227,6 +233,152 @@ def plot_sector_highlight_atlas(
     plt.close(fig)
     frame = pd.DataFrame(rows)
     frame.to_csv(data_dir / f"{stem}.csv", index=False)
+    return frame
+
+
+def sector_slug(sector: str) -> str:
+    slug = "".join(char.lower() if char.isalnum() else "_" for char in sector)
+    while "__" in slug:
+        slug = slug.replace("__", "_")
+    return slug.strip("_")
+
+
+def format_float(value: float) -> str:
+    return "n/a" if pd.isna(value) else f"{value:.2f}"
+
+
+def draw_sector_context_panel(
+    ax,
+    graph: nx.Graph,
+    positions: dict[str, tuple[float, float]],
+    sector: str,
+    membership: pd.Series,
+    panel_title: str,
+) -> dict[str, Any]:
+    sector_nodes = [
+        node
+        for node, attrs in graph.nodes(data=True)
+        if clean_label(attrs.get("gics_sector", "")) == sector
+    ]
+    sector_set = set(sector_nodes)
+    color = SECTOR_PALETTE.get(sector, SECTOR_PALETTE["Unknown"])
+
+    nx.draw_networkx_edges(graph, positions, ax=ax, width=0.16, alpha=0.035, edge_color="#64748B")
+    incident_edges = [(u, v) for u, v in graph.edges() if u in sector_set or v in sector_set]
+    internal_edges = [(u, v) for u, v in incident_edges if u in sector_set and v in sector_set]
+    nx.draw_networkx_edges(graph, positions, edgelist=incident_edges, ax=ax, width=0.24, alpha=0.10, edge_color="#475569")
+    nx.draw_networkx_edges(graph, positions, edgelist=internal_edges, ax=ax, width=0.70, alpha=0.78, edge_color=color)
+    nx.draw_networkx_nodes(
+        graph,
+        positions,
+        nodelist=list(graph.nodes()),
+        ax=ax,
+        node_size=4.5,
+        node_color="#94A3B8",
+        alpha=0.10,
+        linewidths=0,
+    )
+    degrees = dict(graph.degree())
+    highlighted_sizes = [17 + 2.0 * np.sqrt(degrees.get(node, 0)) for node in sector_nodes]
+    nx.draw_networkx_nodes(
+        graph,
+        positions,
+        nodelist=sector_nodes,
+        ax=ax,
+        node_size=highlighted_sizes,
+        node_color=color,
+        alpha=0.95,
+        linewidths=0.25,
+        edgecolors="white",
+    )
+
+    dispersion = normalized_spatial_dispersion(sector_nodes, positions)
+    community_count, dominant_share = sector_fragmentation(sector_nodes, membership)
+    ax.set_title(
+        f"{panel_title}\nn={len(sector_nodes)} | k={community_count}",
+        fontsize=8.4,
+    )
+    ax.axis("off")
+    return {
+        "gics_sector": sector,
+        "n_nodes": len(sector_nodes),
+        "spatial_dispersion": dispersion,
+        "community_count": community_count,
+        "dominant_community_share": dominant_share,
+        "internal_edges": len(internal_edges),
+        "incident_edges": len(incident_edges),
+    }
+
+
+def plot_sector_comparison_grids(
+    results: dict[str, pd.DataFrame],
+    output_dir: Path,
+    data_dir: Path,
+    window_size: int,
+) -> pd.DataFrame:
+    sectors = sector_order(results["node_metrics"])
+    context_graphs: dict[tuple[str, str], dict[str, Any]] = {}
+    for quarter, layer, panel_title in SECTOR_GRID_CONTEXTS:
+        window_id, manifest_row = context_window(results, quarter, layer, window_size)
+        graph = build_snapshot_graph(
+            results["edge_list"],
+            results["node_metrics"],
+            layer,
+            window_id,
+            window_size=window_size,
+        )
+        context_graphs[(quarter, layer)] = {
+            "panel_title": panel_title,
+            "window_id": window_id,
+            "manifest_row": manifest_row,
+            "graph": graph,
+            "positions": graph_layout(graph),
+            "membership": context_membership(results["node_communities"], layer, window_size, window_id),
+        }
+
+    rows: list[dict[str, Any]] = []
+    for sector in sectors:
+        LOGGER.info("Generating sector comparison grid for %s", sector)
+        fig, axes = plt.subplots(2, 2, figsize=(9.2, 8.4))
+        for ax, (quarter, layer, _panel_title) in zip(axes.ravel(), SECTOR_GRID_CONTEXTS, strict=True):
+            context = context_graphs[(quarter, layer)]
+            metrics = draw_sector_context_panel(
+                ax,
+                context["graph"],
+                context["positions"],
+                sector,
+                context["membership"],
+                context["panel_title"],
+            )
+            manifest_row = context["manifest_row"]
+            rows.append(
+                {
+                    "target_quarter": quarter,
+                    "actual_quarter": manifest_row.quarter,
+                    "context_label": context["panel_title"].replace("\n", " "),
+                    "layer": layer,
+                    "window_size": window_size,
+                    "window_id": context["window_id"],
+                    "end_date": pd.Timestamp(manifest_row.end_date),
+                    **metrics,
+                }
+            )
+        fig.suptitle(f"Appendix sector comparison grid: {sector}", y=1.01, fontsize=12)
+        fig.text(
+            0.5,
+            0.012,
+            "Top row: return layer; bottom row: partial layer. Left column: 2017Q4 calm; right column: 2020Q1 crisis.",
+            ha="center",
+            fontsize=8,
+            color="#475569",
+        )
+        fig.tight_layout(rect=(0, 0.03, 1, 0.98))
+        stem = f"appendix_sector_grid_{sector_slug(sector)}"
+        save_figure(fig, output_dir, stem)
+        plt.close(fig)
+
+    frame = pd.DataFrame(rows)
+    frame.to_csv(data_dir / "appendix_sector_grid_summary.csv", index=False)
     return frame
 
 
@@ -469,6 +621,8 @@ def run(root: Path, output_dir: Path) -> None:
 
     pd.concat(atlas_rows, ignore_index=True).to_csv(data_dir / "appendix_sector_highlight_summary.csv", index=False)
     pd.concat(alluvial_rows, ignore_index=True).to_csv(data_dir / "appendix_sector_community_alluvial_summary.csv", index=False)
+    LOGGER.info("Generating per-sector appendix comparison grids")
+    plot_sector_comparison_grids(canonical_results, output_dir, data_dir, window_size)
 
 
 def parse_args() -> argparse.Namespace:

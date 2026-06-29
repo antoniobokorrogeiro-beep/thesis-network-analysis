@@ -31,7 +31,7 @@ TABLE_PATHS = {
     "community_gics_alignment": ALIGNMENT_DIR / "community_gics_alignment.csv",
     "community_industry_composition": ALIGNMENT_DIR / "community_industry_composition.csv",
     "ami_horizon_figure_data": FIGURE_DATA_DIR / "fig01_ami_horizon_through_time.csv",
-    "leverage_band_figure_data": FIGURE_DATA_DIR / "fig03_leverage_band_separation.csv",
+    "leverage_band_figure_data": FIGURE_DATA_DIR / "fig03_leverage_metric_bands_time_averaged.csv",
     "persistence_figure_data": FIGURE_DATA_DIR / "fig05_sector_migration_heatmap.csv",
 }
 
@@ -52,14 +52,9 @@ FIGURES = [
         "Canonical-window structural metric distributions by GICS sector.",
     ),
     (
-        "fig03_leverage_band_separation",
-        "Leverage-Band Structural Separation",
-        "Per-quarter leverage tercile separation for return and partial networks.",
-    ),
-    (
-        "fig03_leverage_metric_bands_representative",
-        "Representative Leverage-Band Metrics",
-        "Canonical-window structural metrics by leverage band for a representative quarter.",
+        "fig03_leverage_metric_bands_time_averaged",
+        "Time-Averaged Structural Metrics By Leverage Band",
+        "Quarter-weighted canonical-window structural metrics by leverage band for 2004-2024.",
     ),
     (
         "fig04_network_snapshots_sector_colored",
@@ -231,10 +226,10 @@ def report_sections(tables: dict[str, pd.DataFrame]) -> list[str]:
     leverage = tables["leverage_band_figure_data"]
     if not leverage.empty:
         leverage_summary = (
-            leverage.groupby(["layer", "scope", "metric_label"], dropna=False)["effect_size"]
-            .median()
-            .reset_index(name="median_effect_size")
-            .sort_values(["scope", "metric_label", "layer"])
+            leverage.groupby(["layer", "metric_label", "leverage_band"], dropna=False)["quarter_band_mean"]
+            .agg(mean_quarter_band_mean="mean", median_quarter_band_mean="median")
+            .reset_index()
+            .sort_values(["metric_label", "layer", "leverage_band"])
         )
         sections.append(section("Leverage Structural Summary", table_html(leverage_summary, max_rows=36)))
 

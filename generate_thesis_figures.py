@@ -647,39 +647,62 @@ def representative_quarter(node_metrics: pd.DataFrame, preferred: str = "2020Q1"
 
 def plot_leverage_metric_bands(results: dict[str, pd.DataFrame], output_dir: Path, data_dir: Path) -> None:
     node_metrics = results["node_metrics"].copy()
-    metrics = [(column, label) for column, label in STRUCTURAL_METRICS if column in node_metrics.columns]
-    quarter = representative_quarter(node_metrics)
-    if quarter is None or not metrics:
+    metrics = [
+        (column, label)
+        for column, label in STRUCTURAL_METRICS
+        if column in node_metrics.columns and column != "core_periphery_score"
+    ]
+    if not metrics:
         return
 
     rows: list[dict[str, Any]] = []
-    quarter_data = node_metrics[node_metrics["quarter"].astype(str) == quarter].copy()
-    for keys, group in quarter_data.groupby(["layer", "window_size", "window_id"], dropna=False):
-        layer, window_size, window_id = keys
+    group_columns = ["layer", "window_size", "window_id", "quarter", "end_date"]
+    for keys, group in node_metrics.groupby(group_columns, dropna=False):
+        layer, window_size, window_id, quarter, end_date = keys
         banded = assign_leverage_bands(group)
         for metric, metric_label in metrics:
             values = banded[["ticker", "leverage_band", metric]].copy()
             values[metric] = pd.to_numeric(values[metric], errors="coerce")
             values = values[values["leverage_band"].isin(LEVERAGE_BANDS)].dropna(subset=[metric])
-            for row in values.itertuples(index=False):
+            if values.empty:
+                continue
+            for band in LEVERAGE_BANDS:
+                band_values = values[values["leverage_band"] == band][metric]
+                if band_values.empty:
+                    continue
                 rows.append(
                     {
                         "layer": layer,
                         "window_size": int(window_size),
                         "window_id": int(window_id),
                         "quarter": quarter,
-                        "ticker": row.ticker,
-                        "leverage_band": row.leverage_band,
+                        "end_date": pd.Timestamp(end_date),
+                        "leverage_band": band,
                         "metric": metric,
                         "metric_label": metric_label,
-                        "value": float(getattr(row, metric)),
+                        "quarter_band_mean": float(band_values.mean()),
+                        "quarter_band_median": float(band_values.median()),
+                        "n_firms": int(len(band_values)),
                     }
                 )
 
     plot_data = pd.DataFrame(rows)
-    plot_data.to_csv(data_dir / "fig03_leverage_metric_bands_representative.csv", index=False)
+    plot_data.to_csv(data_dir / "fig03_leverage_metric_bands_time_averaged.csv", index=False)
     if plot_data.empty:
         return
+    summary = (
+        plot_data.groupby(["layer", "metric", "metric_label", "leverage_band"], dropna=False)
+        .agg(
+            mean_quarter_band_mean=("quarter_band_mean", "mean"),
+            median_quarter_band_mean=("quarter_band_mean", "median"),
+            q25_quarter_band_mean=("quarter_band_mean", lambda values: values.quantile(0.25)),
+            q75_quarter_band_mean=("quarter_band_mean", lambda values: values.quantile(0.75)),
+            n_quarters=("quarter", "nunique"),
+            mean_n_firms=("n_firms", "mean"),
+        )
+        .reset_index()
+    )
+    summary.to_csv(data_dir / "fig03_leverage_metric_bands_time_averaged_summary.csv", index=False)
 
     layers = [layer for layer in ("return", "partial") if layer in set(plot_data["layer"])]
     fig, axes = plt.subplots(len(layers), len(metrics), figsize=(12.8, 3.2 * len(layers)), squeeze=False)
@@ -690,7 +713,7 @@ def plot_leverage_metric_bands(results: dict[str, pd.DataFrame], output_dir: Pat
             sns.boxplot(
                 data=subset,
                 x="leverage_band",
-                y="value",
+                y="quarter_band_mean",
                 order=list(LEVERAGE_BANDS),
                 color=LAYER_COLORS.get(layer, "#4B5563"),
                 width=0.65,
@@ -702,9 +725,9 @@ def plot_leverage_metric_bands(results: dict[str, pd.DataFrame], output_dir: Pat
             ax.set_xlabel("")
             ax.set_ylabel(layer.title() if col_idx == 0 else "")
             ax.grid(axis="y", alpha=0.25)
-    fig.suptitle(f"Structural metrics by leverage band ({quarter}, canonical window)", y=1.02, fontsize=11)
+    fig.suptitle("Time-averaged structural metrics by leverage band (2004-2024)", y=1.02, fontsize=11)
     fig.tight_layout()
-    save_figure(fig, output_dir, "fig03_leverage_metric_bands_representative")
+    save_figure(fig, output_dir, "fig03_leverage_metric_bands_time_averaged")
     plt.close(fig)
 
 
@@ -1042,9 +1065,7 @@ def run(root: Path, output_dir: Path) -> None:
     plot_ami_horizon(results, output_dir, data_dir)
     LOGGER.info("Generating Figure 2")
     plot_sector_metric_distributions(canonical_results, output_dir, data_dir)
-    LOGGER.info("Generating Figure 3")
-    plot_leverage_band_separation(canonical_results, output_dir, data_dir)
-    LOGGER.info("Generating leverage metric-band panel")
+    LOGGER.info("Generating time-averaged leverage metric-band panel")
     plot_leverage_metric_bands(canonical_results, output_dir, data_dir)
     LOGGER.info("Generating Figure 4")
     plot_network_snapshots(canonical_results, output_dir, data_dir)
