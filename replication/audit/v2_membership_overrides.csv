@@ -1,0 +1,45 @@
+node,decision,file_ticker,note
+942_0,member_alias,BRK.B,Berkshire Hathaway (vendor ticker BRK)
+1141_0,member_alias,BF.B,Brown-Forman (vendor ticker BF)
+2119_0,member_alias,DCNAQ,Dana Corp before bankruptcy
+2213_0,member_alias,DALRQ,Delta Air Lines before bankruptcy
+2805_0,member_alias,FNMA,Fannie Mae (vendor ticker FNM)
+7239_0,member_alias,RSHCQ,RadioShack
+10888_0,member_alias,FMCC,Freddie Mac (vendor ticker FRE)
+13545_0,member_alias,CCTYQ,Circuit City
+17367_0,member_alias,LEHMQ,Lehman Brothers
+26521_0,member_alias,ETFC,E*Trade (traded as ET until 2006)
+26560_0,member_alias,CPNLQ,Calpine before bankruptcy
+30080_0,member_alias,VSTNQ,Visteon before bankruptcy
+30436_0,member_alias,BTUUQ,Peabody before bankruptcy
+30805_0,member_alias,CITGQ,CIT Group before bankruptcy
+31456_0,member_alias,ANRZQ,Alpha Natural Resources
+76480_0,member_alias,ABKFQ,Ambac
+80098_0,member_alias,AABA,Yahoo (later Altaba)
+81839_0,member_alias,DPHIQ,Delphi Corp
+85331_0,member_alias,KDP,Dr Pepper Snapple (later Keurig Dr Pepper)
+28146_1,member_alias,IQV,Quintiles (joined Aug 2017 while trading as Q)
+1019_1,same_issuer,ESV,Ensco / Valaris after restructuring
+2119_1,same_issuer,DCNAQ,Dana after bankruptcy
+2623_1,same_issuer,WFT,Weatherford after restructuring
+8458_1,same_issuer,NE,Noble after restructuring
+9244_1,same_issuer,CMVT,Comverse relisted 2011
+10270_0,same_issuer,FRC,First Republic before its 2007 sale and 2010 re-IPO
+11976_0,same_issuer,NWSA,News Corp 2004 listing
+14757_1,same_issuer,FDC,First Data after re-IPO
+15871_1,same_issuer,CHK,Chesapeake / Expand Energy after bankruptcy
+16216_0,same_issuer,CDW,CDW before its LBO
+18616_1,same_issuer,ADT,ADT after LBO and re-IPO
+20108_1,same_issuer,DYN,Dynegy after bankruptcy
+26560_1,same_issuer,CPNLQ,Calpine after bankruptcy
+28436_0,same_issuer,AMCR,Amcor Ltd ADR before the 2019 listing
+30038_1,same_issuer,FTR,Frontier after bankruptcy
+30080_1,same_issuer,VSTNQ,Visteon after bankruptcy
+30436_1,same_issuer,BTUUQ,Peabody after bankruptcy
+30805_1,same_issuer,CITGQ,CIT after bankruptcy
+32621_0,same_issuer,SMCI,Super Micro before joining in 2024
+41361_0,same_issuer,GAS,AGL Resources before taking Nicor's ticker GAS in Dec 2011
+66845_0,same_issuer,DNB,Dun & Bradstreet after LBO and re-IPO
+68745_0,same_issuer,DO,Diamond Offshore after bankruptcy
+69136_0,same_issuer,MNK,Mallinckrodt after bankruptcy
+9128_0,same_issuer,CCE,Coca-Cola Europacific Partners (successor of Coca-Cola Enterprises)

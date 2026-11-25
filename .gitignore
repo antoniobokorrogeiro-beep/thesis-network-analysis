@@ -216,3 +216,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- thesis replication (25 Nov 2026): never publish vendor data or derived panels ---
+data/raw/all_price_chunks_and_rescue.csv
+data/raw/daily_volume_2004_2024.csv
+data/raw/quarterly_total_debt_total_assets_*.csv
+data/raw/sp500_*.csv
+data/processed/
+outputs/
+experiments/*/networks/
+experiments/*/out/
+experiments/**/*.tgz
+experiments/**/*.log
+thesis_*/
+thesis_*.zip
+thesis_*.pdf

@@ -1,0 +1,208 @@
+node,sub_industry,note
+39097_0,Broadcasting,Discovery: was Integrated Telecommunication Services (wrong master-list row)
+8204_0,Apparel Retail,Foot Locker: was Home Improvement Retail
+5754_0,Broadline Retail,J C Penney (department store; 2023 vocabulary)
+7239_0,Computer & Electronics Retail,RadioShack: was Specialty Stores
+25564_0,Distributors,Pool Corp: was Department Stores
+6245_0,Automotive Retail,AutoNation: was Other Specialty Retail
+26580_0,Apparel Retail,Abercrombie & Fitch: was Home Improvement Retail
+32565_0,Cable & Satellite,Time Warner Cable: was Internet & Direct Marketing Retail
+26989_0,Automotive Retail,CarMax: was Other Specialty Retail
+16428_0,Other Specialty Retail,PetSmart: was Homefurnishing Retail
+16487_0,Automotive Parts & Equipment,BorgWarner: industry name used as sub-industry
+30564_0,Computer & Electronics Retail,GameStop: was Specialty Stores
+16760_0,Apparel Retail,Urban Outfitters: was Home Improvement Retail
+31008_0,Distributors,LKQ: was Department Stores
+30613_0,Automotive Retail,Advance Auto Parts: was Other Specialty Retail
+11086_0,Other Specialty Retail,Staples Inc: was Homefurnishing Retail
+11085_0,Other Specialty Retail,Signet: was Homefurnishing Retail
+10502_0,Other Specialty Retail,ODP: was Homefurnishing Retail
+9868_0,"Apparel, Accessories & Luxury Goods",Tiffany: was Homefurnishing Retail
+83602_0,Cable & Satellite,DirecTV: was Internet & Direct Marketing Retail
+33373_0,Broadcasting,Scripps Networks: was Catalog Retail
+1035_0,Other Specialty Retail,OfficeMax: was Homefurnishing Retail
+3100_0,Apparel Retail,Gap: was Home Improvement Retail
+2776_0,Broadline Retail,Family Dollar: was Computer & Electronics Retail
+15328_0,Oil & Gas Storage & Transportation,El Paso Corp (vendor name Empire Petroleum): was Exploration & Production
+13815_0,Commercial & Residential Mortgage Finance,Countrywide Financial
+29404_0,Regional Banks,Hudson City: Thrifts & Mortgage Finance (2023 vocabulary)
+22004_0,Regional Banks,SunTrust
+31932_0,Financial Exchanges & Data,NYSE Euronext: was Transaction & Payment Processing Services
+11650_0,Regional Banks,SVB Financial: was Diversified Banks
+48764_0,Pharmaceuticals,Schering-Plough (vendor name Spyglass Pharma)
+26532_0,Environmental & Facilities Services,Stericycle: was Security & Alarm Services
+31750_0,Diversified Support Services,Leidos: SAI ticker looked up first
+66845_0,Research & Consulting Services,Dun & Bradstreet: was Financial Exchanges & Data
+28460_0,Research & Consulting Services,Nielsen: was Human Resource & Employment Services
+34878_0,Industrial Machinery & Supplies & Components,Pall Corp
+13819_0,Human Resource & Employment Services,Dayforce: was Research & Consulting Services
+5880_0,Office Services & Supplies,Pitney Bowes: was Human Resource & Employment Services
+2363_0,Commercial Printing,R R Donnelley: was Asset Management & Custody Banks
+12720_0,Human Resource & Employment Services,Paycom: was Research & Consulting Services
+18616_0,Security & Alarm Services,ADT Corp 2012-2016
+1052_0,Human Resource & Employment Services,Robert Half: was Research & Consulting Services
+294_0,Aerospace & Defense,Howmet (Alcoa before 2016Q4: Aluminum; handled as a dated move)
+25736_0,Application Software,Citrix: was Technology Hardware
+32460_0,Electronic Manufacturing Services,IPG Photonics: was Technology Distributors
+7156_0,Electronic Equipment & Instruments,Symbol Technologies: was Electronic Components
+5029_0,Electronic Components,Molex: was Technology Distributors
+34555_0,IT Consulting & Other Services,EPAM: was Application Software
+7487_0,Data Processing & Outsourced Services,Total System Services: was Systems Software
+26339_0,Application Software,ANSYS: was Technology Hardware
+8242_0,"Technology Hardware, Storage & Peripherals",Xerox: was Electronic Equipment & Instruments
+25658_0,"Technology Hardware, Storage & Peripherals",Lexmark: was Electronic Equipment & Instruments
+28941_0,Data Processing & Outsourced Services,Convergys: was Systems Software
+1822_0,IT Consulting & Other Services,DXC: was Application Software
+19533_0,Communications Equipment,ADC Telecommunications
+16324_0,Electronic Equipment & Instruments,FLIR: was Electronic Components
+15451_0,IT Consulting & Other Services,CSRA: was Application Software
+14757_0,Data Processing & Outsourced Services,First Data: was Systems Software
+14757_1,Data Processing & Outsourced Services,First Data: was Systems Software
+19762_1,Electronic Equipment & Instruments,Vontier: was Electronic Components
+12316_0,Communications Equipment,Motorola Mobility
+11645_0,Electronic Manufacturing Services,Solectron: was Technology Distributors
+24782_0,Electric Utilities,Pepco Holdings
+20108_0,Independent Power Producers & Energy Traders,Dynegy
+20108_1,Independent Power Producers & Energy Traders,Dynegy
+18324_0,Gas Utilities,Questar
+45007_0,Oil & Gas Exploration & Production,Anadarko
+33357_0,Oil & Gas Equipment & Services,Smith International
+13466_0,Oil & Gas Equipment & Services,Cameron International
+21023_0,Education Services,DeVry / Adtalem
+388_0,Pharmaceuticals,Wyeth
+527_0,Communications Equipment,Andrew Corp
+637_0,Specialty Chemicals,Ashland
+813_0,Asset Management & Custody Banks,Bank of New York Mellon
+870_0,Health Care Supplies,Bausch & Lomb
+919_0,Integrated Telecommunication Services,BellSouth
+942_0,Multi-Sector Holdings,Berkshire Hathaway
+987_0,Health Care Equipment,Biomet
+1006_0,Household Appliances,Black & Decker
+1019_1,Oil & Gas Drilling,Ensco / Valaris
+1141_0,Distillers & Vintners,Brown-Forman
+1181_0,Rail Transportation,Burlington Northern Santa Fe
+1349_0,Consumer Finance,Providian
+1444_0,Regional Banks,Compass Bancshares
+1588_0,Electric Utilities,Cinergy
+1778_0,Passenger Ground Transportation,Avis Budget
+1941_0,Tires & Rubber,Cooper Tire
+2100_0,Restaurants,Wendy's
+2119_0,Automotive Parts & Equipment,Dana
+2119_1,Automotive Parts & Equipment,Dana
+2310_0,Broadline Retail,Dillard's
+2381_0,Publishing,Dow Jones
+2623_0,Oil & Gas Equipment & Services,Weatherford
+2623_1,Oil & Gas Equipment & Services,Weatherford
+2805_0,Commercial & Residential Mortgage Finance,Fannie Mae
+2814_0,Broadline Retail,Macy's
+3269_0,Regional Banks,Golden West Financial (thrift)
+3547_0,Specialty Chemicals,Hercules
+4243_0,Publishing,Knight Ridder
+4458_0,"Apparel, Accessories & Luxury Goods",Liz Claiborne / Kate Spade
+4499_0,Forest Products,Louisiana-Pacific
+4637_0,Construction Machinery & Heavy Transportation Equipment,Manitowoc
+4685_0,Insurance Brokers,Marsh & McLennan
+4854_0,Investment Banking & Brokerage,Merrill Lynch
+5180_0,Regional Banks,National City
+5339_0,Broadline Retail,Nordstrom
+6197_0,Footwear,Reebok
+6370_0,Specialty Chemicals,Rohm & Haas
+6440_0,Cargo Ground Transportation,Ryder
+6489_0,Property & Casualty Insurance,Safeco
+6600_0,Communications Equipment,Scientific Atlanta
+7320_0,Paper & Plastic Packaging Products & Materials,Temple-Inland
+7380_0,Electric Utilities,TXU
+7494_0,Other Specialty Retail,Toys R Us
+7936_0,Office REITs,Vornado
+8097_0,Paper & Plastic Packaging Products & Materials,WestRock
+8224_0,Packaged Foods & Meats,Wrigley
+8372_0,Investment Banking & Brokerage,Bear Stearns
+8446_0,Systems Software,Novell
+9128_0,Soft Drinks & Non-alcoholic Beverages,Coca-Cola Enterprises / Europacific
+9244_0,Communications Equipment,Comverse
+9244_1,Communications Equipment,Comverse
+9356_0,Regional Banks,Synovus
+9490_0,Life Sciences Tools & Services,Fisher Scientific
+9623_0,Pharmaceuticals,Barr Pharmaceuticals
+10437_0,Broadcasting,E W Scripps
+10520_0,Systems Software,BMC Software
+10883_0,Regional Banks,North Fork
+10888_0,Commercial & Residential Mortgage Finance,Freddie Mac
+11112_0,Timber REITs,Plum Creek
+11655_0,Regional Banks,Sovereign Bancorp
+12281_0,Regional Banks,Marshall & Ilsley
+13369_0,Environmental & Facilities Services,Allied Waste
+13533_0,Paper Products,Georgia-Pacific
+13545_0,Computer & Electronics Retail,Circuit City
+13723_0,Broadline Retail,Etsy
+13839_0,Consumer Finance,MBNA
+13973_0,Semiconductors,PMC-Sierra
+14043_0,Personal Care Products,Alberto-Culver
+14206_0,Commercial & Residential Mortgage Finance,MGIC
+14540_0,Wireless Telecommunication Services,Nextel
+14669_0,Systems Software,Veritas
+14834_0,Broadline Retail,Kohl's
+15124_0,Broadcasting,Clear Channel
+15148_0,Systems Software,McAfee
+15865_0,Retail REITs,SITE Centers
+16096_0,Electronic Manufacturing Services,Sanmina
+16722_0,Application Software,Mercury Interactive
+16873_0,"Technology Hardware, Storage & Peripherals",Gateway
+17176_0,"Technology Hardware, Storage & Peripherals",QLogic
+17210_0,Retail REITs,Macerich
+17589_0,Multi-Family Residential REITs,AIMCO
+17710_0,Data Processing & Outsourced Services,Affiliated Computer Services
+17939_0,Health Care Equipment,Guidant
+18110_0,Health Care Services,Caremark
+18454_1,Oil & Gas Storage & Transportation,Spectra Energy
+19017_0,Integrated Telecommunication Services,Embarq
+20192_0,Regional Banks,AmSouth
+20298_0,Communications Equipment,Lucent
+20506_0,Wireless Telecommunication Services,Sprint
+23795_0,Apparel Retail,L Brands
+25238_0,Semiconductors,LSI
+25593_0,Broadcasting,Viacom / CBS
+26392_0,Application Software,Siebel
+26560_0,Independent Power Producers & Energy Traders,Calpine
+26560_1,Independent Power Producers & Energy Traders,Calpine
+27166_0,Oil & Gas Exploration & Production,Kerr-McGee
+27259_0,Office REITs,Equity Office Properties
+27356_0,Office REITs,SL Green
+27616_0,Semiconductors,Applied Micro Circuits
+28007_0,Regional Banks,BB&T (vendor name Beacon Financial)
+28146_0,Integrated Telecommunication Services,Qwest
+28146_1,Life Sciences Tools & Services,Quintiles
+29215_0,Soft Drinks & Non-alcoholic Beverages,Pepsi Bottling
+29495_0,Systems Software,Red Hat
+30080_0,Automotive Parts & Equipment,Visteon
+30080_1,Automotive Parts & Equipment,Visteon
+30709_0,Homefurnishing Retail,Bed Bath & Beyond
+30805_0,Regional Banks,CIT Group
+30805_1,Regional Banks,CIT Group
+31133_0,Semiconductors,Freescale
+31613_0,Regional Banks,Charter One
+32344_0,Transaction & Payment Processing Services,Western Union (Data Processing before 2023: dated move)
+32728_0,Oil & Gas Exploration & Production,Burlington Resources
+32999_0,Application Software,Teradata
+33003_0,Pharmaceuticals,King Pharmaceuticals
+33659_0,Real Estate Services,Realogy
+33737_0,Life Sciences Tools & Services,Applied Biosystems
+34852_0,Brewers,Anheuser-Busch
+34948_0,Broadline Retail,Big Lots
+35031_0,Specialty Chemicals,Engelhard
+35150_0,Electric Utilities,TECO Energy
+41361_0,Gas Utilities,AGL Resources
+43886_0,Broadcasting,Univision
+44978_0,Electrical Components & Equipment,American Power Conversion
+53728_0,Asset Management & Custody Banks,Mellon Financial (vendor name Mountain Natl Bancshares)
+74603_0,Multi-Family Residential REITs,Archstone-Smith
+74716_0,Publishing,Tribune
+75086_0,Pharmaceuticals,Mylan
+76480_0,Property & Casualty Insurance,Ambac
+78179_0,Packaged Foods & Meats,Keurig Green Mountain
+79553_0,Oil & Gas Exploration & Production,Denbury
+80098_0,Interactive Media & Services,Yahoo
+80478_0,Life Sciences Tools & Services,IMS Health
+81839_0,Automotive Parts & Equipment,Delphi
+84081_0,Broadcasting,Discovery (DISCA)
+85331_0,Soft Drinks & Non-alcoholic Beverages,Dr Pepper Snapple
