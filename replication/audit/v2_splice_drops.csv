@@ -1,0 +1,32 @@
+node,from,to,note
+1019_0,2004-01-02,2017-05-31,VAL was Valspar (not an S&P 500 member) until 2017-06; Ensco/Valaris after
+29578_0,2004-01-02,2009-12-22,ESV (Ensco) spliced before BlackRock (BLK from 2009-12-23)
+2975_0,2004-01-02,2011-06-01,MEE (Massey Energy) spliced before Fluor (FLR from 2011-06-02)
+8458_0,2004-01-02,2009-01-13,NT (Nortel) spliced before Noble Corp (NE from 2009-01-14)
+8384_0,2004-01-02,2008-11-07,MNST was Monster Worldwide until 2008-11; Hansen/Monster Beverage after
+29211_0,2004-01-02,2005-03-01,BNK (Banknorth) spliced before Priceline (PCLN from 2005-03-02)
+33003_0,2011-03-01,2024-12-31,MHLD (Maiden Holdings) spliced after King Pharmaceuticals (KG to 2011-02-28)
+25238_0,2014-05-07,2024-12-31,SSS/LSI (Sovran / Life Storage; not a member) spliced after LSI Corp (to 2014-05-06)
+15124_0,2008-07-31,2024-12-31,CU/CCU (Cia Cervecerias Unidas; not a member) spliced after Clear Channel (CCU to 2008-07-30)
+25593_0,2014-07-29,2024-12-31,SPKE/VIA (Spark Energy / Via Renewables) spliced after CBS Corp (to 2014-07-28)
+21023_0,2021-04-21,2024-12-31,DV (DoubleVerify) spliced after DeVry / Adtalem (to 2021-04-20)
+34948_0,2024-09-09,2024-12-31,CNS (Cohen & Steers) spliced after Big Lots (to 2024-09-06)
+28007_0,2019-12-09,2024-12-31,BHLB (Berkshire Hills) spliced after BB&T (BBT to 2019-12-06)
+9250_0,2012-09-20,2024-12-31,SUSP/SUN (Susser Petroleum / Sunoco LP) spliced after Sunoco Inc (to 2012-09-19)
+30709_0,2023-05-03,2024-12-31,OSTK/BYON (Overstock / Beyond) spliced after Bed Bath & Beyond (to 2023-05-02)
+5757_0,2015-01-07,2024-12-31,LLSP is not PPL Corp
+9424_0,2013-07-19,2024-02-29,DOC was Physicians Realty Trust (not a member) between HCP Inc and Healthpeak
+12844_0,2018-11-09,2021-02-03,CTRA was Contura Energy between two Cabot Oil & Gas (COG) periods
+18178_0,2004-01-02,2009-12-11,COR was not AmerisourceBergen before 2009-12
+18178_0,2010-09-23,2021-12-27,COR was CoreSite Realty between two AmerisourceBergen (ABC) periods
+30499_0,2015-06-11,2020-11-12,AXON/AXGT was Axovant between TASER (TASR) and Axon (AAXN)
+3817_0,2004-01-02,2005-01-20,TT before 2005-01 is not American Standard
+30314_0,2004-01-02,2009-06-24,TPR/PLI (Transpro / Proliance) spliced before Coach (COH from 2009-06-25)
+32228_0,2004-01-02,2014-10-16,TNL/PULS (Technitrol / Pulse Electronics) spliced before Wyndham (WYN from 2014-10-17)
+7072_0,2004-01-02,2006-04-10,BUTL (Butler International) spliced before SLM Corp
+2406_0,2004-01-02,2009-12-23,MXM (MAXXAM) spliced before Moody's (MCO from 2009-12-24)
+778_0,2004-01-02,2013-10-11,BKR was Michael Baker Corp before Baker Hughes (BHI from 2013-10-14)
+3100_0,2004-01-02,2010-12-10,GAP was Great Atlantic & Pacific Tea before Gap Inc (GPS from 2010-12-13)
+4683_0,2004-01-02,2007-06-08,AIH is not Host Hotels (HST from 2007-06-11)
+29683_0,2004-01-02,2010-09-13,CHP (C&D Technologies) spliced before the relisted Charter (CHTR from 2010-09-14)
+12210_0,2004-01-02,2010-12-31,PTC before 2011 is not Parametric Technology (PMTC); uncertain so dropped

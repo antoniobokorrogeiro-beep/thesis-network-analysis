@@ -1,0 +1,964 @@
+node,entity_id,segment,kept,reason,start,end,name,company,tickers,sector_static,label_source,sub_industry,cs_legacy_sector,spliced,node_tickers,membership,file_ticker,evidence
+1_0,1,0,True,,2004-01-02,2024-12-31,Apple Inc,Apple Inc,AAPL,Information Technology,vendor,"Technology Hardware, Storage & Peripherals",,,AAPL,member_direct,AAPL,ticker in index during node life
+2_0,2,0,True,,2012-05-21,2024-12-31,Meta Platforms Inc,Meta Platforms Inc,FB/META,Communication Services,vendor,Interactive Media & Services,Information Technology,,FB/META,member_direct,FB,ticker in index during node life
+5_0,5,0,True,,2010-11-19,2024-12-31,General Motors Company,General Motors Company,GM,Consumer Discretionary,vendor,Automobile Manufacturers,,,GM,member_direct,GM,ticker in index during node life
+8_0,8,0,True,,2004-01-02,2024-12-31,Mondelez International Inc,Mondelez International Inc,KFT/MDLZ,Consumer Staples,vendor,Packaged Foods & Meats,,,KFT/MDLZ,member_direct,MDLZ,ticker in index during node life
+9_0,9,0,True,,2012-10-03,2015-07-02,Kraft Foods Group Inc,Kraft Foods Group Inc,KRFT,Consumer Staples,vendor,Packaged Foods & Meats,,,KRFT,member_direct,KRFT,ticker in index during node life
+49_0,49,0,True,,2013-12-10,2024-12-31,AMERICAN AIRLINES GROUP INC,AMERICAN AIRLINES GROUP INC,AAL,Industrials,vendor,Passenger Airlines,,,AAL,member_direct,AAL,ticker in index during node life
+72_0,72,0,True,,2004-01-02,2024-12-31,PINNACLE WEST CAPITAL CORP,PINNACLE WEST CAPITAL CORP,PNW,Utilities,vendor,Multi-Utilities,,,PNW,member_direct,PNW,ticker in index during node life
+75_0,75,0,True,,2004-01-02,2024-12-31,ABBOTT LABORATORIES,ABBOTT LABORATORIES,ABT,Health Care,vendor,Health Care Equipment,,,ABT,member_direct,ABT,ticker in index during node life
+141_0,141,0,True,,2004-01-02,2024-12-31,ADVANCED MICRO DEVICES INC,ADVANCED MICRO DEVICES INC,AMD,Information Technology,vendor,Semiconductors,,,AMD,member_direct,AMD,ticker in index during node life
+154_0,154,0,True,,2004-01-02,2018-11-28,AETNA INC,AETNA INC,AET,Health Care,vendor,Managed Health Care,,,AET,member_direct,AET,ticker in index during node life
+177_0,177,0,True,,2004-01-02,2024-12-31,AIR PRODUCTS & CHEMICALS INC,AIR PRODUCTS & CHEMICALS INC,APD,Materials,vendor,Industrial Gases,,,APD,member_direct,APD,ticker in index during node life
+194_0,194,0,True,,2004-01-02,2024-12-31,ALASKA AIRGROUP INC,ALASKA AIRGROUP INC,ALK,Industrials,vendor,Passenger Airlines,,,ALK,member_direct,ALK,ticker in index during node life
+202_0,202,0,True,,2004-01-02,2006-06-01,ALBERTSONS INC,ALBERTSONS INC,ABS,Consumer Staples,vendor,Food Retail,,,ABS,member_direct,ABS,ticker in index during node life
+234_0,234,0,True,,2004-01-02,2011-02-25,ALLEGHENY ENERGY INC,ALLEGHENY ENERGY INC,AYE,Utilities,vendor,Electric Utilities,,,AYE,member_direct,AYE,ticker in index during node life
+251_0,251,0,True,,2004-01-02,2024-12-31,HONEYWELL INTERNATIONAL INC,HONEYWELL INTERNATIONAL INC,HON,Industrials,vendor,Industrial Conglomerates,,,HON,member_direct,HON,ticker in index during node life
+273_0,273,0,True,,2004-01-02,2024-12-31,SKYWORKS SOLUTIONS INC,SKYWORKS SOLUTIONS INC,SWKS,Information Technology,vendor,Semiconductors,,,SWKS,member_direct,SWKS,ticker in index during node life
+294_0,294,0,True,,2004-01-02,2024-12-31,HOWMET AEROSPACE INC,HOWMET AEROSPACE INC,AA/ARNC/HWM,Industrials,vendor,Aluminum,,,AA/ARNC/HWM,member_direct,ARNC,ticker in index during node life
+315_0,315,0,True,,2004-01-02,2024-12-31,HESS CORP,HESS CORP,AHC/HES,Energy,vendor,Oil & Gas Exploration & Production,,,AHC/HES,member_direct,HES,ticker in index during node life
+357_0,357,0,True,,2004-01-02,2024-12-31,AMERICAN ELECTRIC POWER CO INC,AMERICAN ELECTRIC POWER CO INC,AEP,Utilities,vendor,Electric Utilities,,,AEP,member_direct,AEP,ticker in index during node life
+363_0,363,0,True,,2004-01-02,2024-12-31,AMERICAN EXPRESS CO,AMERICAN EXPRESS CO,AXP,Financials,vendor,Consumer Finance,,,AXP,member_direct,AXP,ticker in index during node life
+364_0,364,0,True,,2004-01-02,2024-12-31,AFLAC INC,AFLAC INC,AFL,Financials,vendor,Life & Health Insurance,,,AFL,member_direct,AFL,ticker in index during node life
+388_0,388,0,True,,2004-01-02,2009-10-15,WYETH,WYETH,WYE,Health Care,vendor,,,,WYE,member_direct,WYE,ticker in index during node life
+393_0,393,0,True,,2004-01-02,2024-12-31,AMERICAN INTERNATIONAL GROUP INC,AMERICAN INTERNATIONAL GROUP INC,AIG,Financials,vendor,Multi-line Insurance,,,AIG,member_direct,AIG,ticker in index during node life
+484_0,484,0,True,,2004-01-02,2024-12-31,AMETEK INC,AMETEK INC,AME,Industrials,vendor,Electrical Components & Equipment,,,AME,member_direct,AME,ticker in index during node life
+487_0,487,0,True,,2004-01-02,2024-12-31,AMGEN INC,AMGEN INC,AMGN,Health Care,vendor,Biotechnology,,,AMGN,member_direct,AMGN,ticker in index during node life
+511_0,511,0,True,,2004-01-02,2024-12-31,ANALOG DEVICES INC,ANALOG DEVICES INC,ADI,Information Technology,vendor,Semiconductors,,,ADI,member_direct,ADI,ticker in index during node life
+527_0,527,0,True,,2004-01-02,2007-12-27,ANDREW CORP,ANDREW CORP,ANDW,Information Technology,vendor,,,,ANDW,member_direct,ANDW,ticker in index during node life
+536_0,536,0,True,,2004-01-02,2024-12-31,NABORS INDUSTRIES LTD,NABORS INDUSTRIES LTD,NBR,Energy,vendor,Oil & Gas Drilling,,,NBR,member_direct,NBR,ticker in index during node life
+550_0,550,0,True,,2004-01-02,2024-12-31,A P A CORP,A P A CORP,APA,Energy,vendor,Oil & Gas Exploration & Production,,,APA,member_direct,APA,ticker in index during node life
+571_0,571,0,True,,2004-01-02,2024-12-31,APPLIED MATERIALS INC,APPLIED MATERIALS INC,AMAT,Information Technology,vendor,Semiconductor Materials & Equipment,,,AMAT,member_direct,AMAT,ticker in index during node life
+585_0,585,0,True,,2004-01-02,2024-12-31,ARCHER DANIELS MIDLAND CO,ARCHER DANIELS MIDLAND CO,ADM,Consumer Staples,vendor,Agricultural Products & Services,,,ADM,member_direct,ADM,ticker in index during node life
+637_0,637,0,True,,2004-01-02,2024-12-31,ASHLAND INC 2022,ASHLAND INC 2022,ASH,Materials,vendor,,,,ASH,member_direct,ASH,ticker in index during node life
+701_0,701,0,True,,2004-01-02,2024-12-31,AUTODESK INC,AUTODESK INC,ADSK,Information Technology,vendor,Application Software,,,ADSK,member_direct,ADSK,ticker in index during node life
+708_0,708,0,True,,2004-01-02,2024-12-31,AUTOMATIC DATA PROCESSING INC,AUTOMATIC DATA PROCESSING INC,ADP,Industrials,vendor,Human Resource & Employment Services,,,ADP,member_direct,ADP,ticker in index during node life
+727_0,727,0,True,,2004-01-02,2024-12-31,AVERY DENNISON CORP,AVERY DENNISON CORP,AVY,Materials,vendor,Paper & Plastic Packaging Products & Materials,,,AVY,member_direct,AVY,ticker in index during node life
+734_0,734,0,True,,2004-01-02,2020-01-03,AVON PRODUCTS INC,AVON PRODUCTS INC,AVP,Consumer Staples,vendor,Personal Care Products,,,AVP,member_direct,AVP,ticker in index during node life
+778_0,778,0,True,,2013-10-14,2024-12-31,BAKER INTERNATIONAL CORP,BAKER INTERNATIONAL CORP,BKR/BHI/BHGE,Energy,vendor,Oil & Gas Equipment & Services,,1.0,BHGE/BHI/BKR,member_direct,BHGE,ticker in index during node life
+788_0,788,0,True,,2004-01-02,2024-12-31,BALL CORP,BALL CORP,BLL/BALL,Materials,vendor,"Metal, Glass & Plastic Containers",,,BALL/BLL,member_direct,BALL,ticker in index during node life
+813_0,813,0,True,,2004-01-02,2024-12-31,BANK OF NEW YORK MELLON CORP,BANK OF NEW YORK MELLON CORP,BK,Financials,vendor,,,,BK,member_direct,BK,ticker in index during node life
+832_0,832,0,True,,2004-01-02,2017-12-28,BARD C R INC,BARD C R INC,BCR,Health Care,vendor,Health Care Equipment,,,BCR,member_direct,BCR,ticker in index during node life
+870_0,870,0,True,,2004-01-02,2007-10-26,BAUSCH & LOMB INC,BAUSCH & LOMB INC,BOL,Health Care,vendor,,,,BOL,member_direct,BOL,ticker in index during node life
+871_0,871,0,True,,2004-01-02,2024-12-31,BAXTER INTERNATIONAL INC,BAXTER INTERNATIONAL INC,BAX,Health Care,vendor,Health Care Equipment,,,BAX,member_direct,BAX,ticker in index during node life
+893_0,893,0,True,,2004-01-02,2024-12-31,BECTON DICKINSON & CO,BECTON DICKINSON & CO,BDX,Health Care,vendor,Health Care Equipment,,,BDX,member_direct,BDX,ticker in index during node life
+914_0,914,0,True,,2004-01-02,2024-12-31,VERIZON COMMUNICATIONS INC,VERIZON COMMUNICATIONS INC,VZ,Communication Services,vendor,Integrated Telecommunication Services,Telecommunication Services,,VZ,member_direct,VZ,ticker in index during node life
+919_0,919,0,True,,2004-01-02,2006-12-29,BELLSOUTH CORP,BELLSOUTH CORP,BLS,Communication Services,vendor,,Telecommunication Services,,BLS,member_direct,BLS,ticker in index during node life
+925_0,925,0,True,,2004-01-02,2019-06-10,BEMIS CO INC,BEMIS CO INC,BMS,Materials,vendor,Paper & Plastic Packaging Products & Materials,,,BMS,member_direct,BMS,ticker in index during node life
+942_0,942,0,True,,2004-01-02,2024-12-30,BERKSHIRE HATHAWAY INC,BERKSHIRE HATHAWAY INC,BRK,Financials,vendor,,,,BRK,member_alias,BRK.B,Berkshire Hathaway (vendor ticker BRK)
+949_0,949,0,True,,2004-01-02,2024-12-31,BEST BUY COMPANY INC,BEST BUY COMPANY INC,BBY,Consumer Discretionary,vendor,Computer & Electronics Retail,,,BBY,member_direct,BBY,ticker in index during node life
+978_0,978,0,True,,2004-01-02,2024-12-31,BIO RAD LABORATORIES INC,BIO RAD LABORATORIES INC,BIO,Health Care,vendor,Life Sciences Tools & Services,,,BIO,member_direct,BIO,ticker in index during node life
+987_0,987,0,True,,2004-01-02,2007-09-25,BIOMET INC,BIOMET INC,BMET,Health Care,vendor,,,,BMET,member_direct,BMET,ticker in index during node life
+1006_0,1006,0,True,,2004-01-02,2010-03-12,BLACK & DECKER CORP,BLACK & DECKER CORP,BDK,Consumer Discretionary,vendor,,,,BDK,member_direct,BDK,ticker in index during node life
+1018_0,1018,0,True,,2004-01-02,2024-12-31,BLOCK H & R INC,BLOCK H & R INC,HRB,Consumer Discretionary,vendor,Specialized Consumer Services,,,HRB,member_direct,HRB,ticker in index during node life
+1019_0,1019,0,False,never S&P 500 member (membership history),2017-06-01,2020-08-17,E N S C O PLC,E N S C O PLC,VAL/ESV,Energy,vendor_same_issuer,,,1.0,ESV/VAL,never_member,,no ticker of this node is in the index during its life
+1019_1,1019,1,True,,2021-05-04,2024-12-31,E N S C O PLC,E N S C O PLC,VAL/ESV,Energy,vendor,,,,VAL,same_issuer,ESV,Ensco / Valaris after restructuring
+1031_0,1031,0,True,,2004-01-02,2024-12-31,BOEING CO,BOEING CO,BA,Industrials,vendor,Aerospace & Defense,,,BA,member_direct,BA,ticker in index during node life
+1035_0,1035,0,True,,2004-01-02,2013-11-05,OFFICEMAX INC,OFFICEMAX INC,BCC/OMX,Consumer Discretionary,vendor,Homefurnishing Retail,,,BCC/OMX,member_direct,OMX,ticker in index during node life
+1052_0,1052,0,True,,2004-01-02,2024-12-31,ROBERT HALF INC,ROBERT HALF INC,RHI,Industrials,vendor,Research & Consulting Services,,,RHI,member_direct,RHI,ticker in index during node life
+1116_0,1116,0,True,,2004-01-02,2024-12-31,BRISTOL MYERS SQUIBB CO,BRISTOL MYERS SQUIBB CO,BMY,Health Care,vendor,Pharmaceuticals,,,BMY,member_direct,BMY,ticker in index during node life
+1141_0,1141,0,True,,2004-01-02,2024-12-31,BROWN FORMAN CORP,BROWN FORMAN CORP,BF,Consumer Staples,vendor,,,,BF,member_alias,BF.B,Brown-Forman (vendor ticker BF)
+1149_0,1149,0,True,,2004-01-02,2024-12-31,BRUNSWICK CORP,BRUNSWICK CORP,BC,Consumer Discretionary,vendor,Leisure Products,,,BC,member_direct,BC,ticker in index during node life
+1181_0,1181,0,True,,2004-01-02,2010-02-12,BURLINGTON NORTHERN SANTA FE CP,BURLINGTON NORTHERN SANTA FE CP,BNI,Industrials,vendor,,,,BNI,member_direct,BNI,ticker in index during node life
+1227_0,1227,0,True,,2004-01-02,2024-12-31,Cigna Group,Cigna Group,CI,Health Care,vendor,Health Care Services,,,CI,member_direct,CI,ticker in index during node life
+1250_0,1250,0,True,,2004-01-02,2024-12-31,CSX CORP,CSX CORP,CSX,Industrials,vendor,Rail Transportation,,,CSX,member_direct,CSX,ticker in index during node life
+1320_0,1320,0,True,,2004-01-02,2024-12-31,CAMPBELLS CO,CAMPBELLS CO,CPB,Consumer Staples,vendor,Packaged Foods & Meats,,,CPB,member_direct,CPB,ticker in index during node life
+1338_0,1338,0,True,,2004-01-02,2024-12-31,CONSTELLATION BRANDS INC,CONSTELLATION BRANDS INC,STZ,Consumer Staples,vendor,Distillers & Vintners,,,STZ,member_direct,STZ,ticker in index during node life
+1349_0,1349,0,True,,2004-01-02,2005-09-30,PROVIDIAN FINANCIAL CORP,PROVIDIAN FINANCIAL CORP,PVN,Financials,vendor,,,,PVN,member_direct,PVN,ticker in index during node life
+1366_0,1366,0,True,,2004-01-02,2024-12-31,CARDINAL HEALTH INC,CARDINAL HEALTH INC,CAH,Health Care,vendor,Health Care Distributors,,,CAH,member_direct,CAH,ticker in index during node life
+1418_0,1418,0,True,,2004-01-02,2024-12-31,CATERPILLAR INC,CATERPILLAR INC,CAT,Industrials,vendor,Construction Machinery & Heavy Transportation Equipment,,,CAT,member_direct,CAT,ticker in index during node life
+1444_0,1444,0,True,,2004-01-02,2007-09-06,COMPASS BANCSHARES INC,COMPASS BANCSHARES INC,CBSS,Financials,vendor,,,,CBSS,member_direct,CBSS,ticker in index during node life
+1466_0,1466,0,True,,2004-01-02,2024-12-31,"Lumen Technologies, Inc.","Lumen Technologies, Inc.",CTL/LUMN,Communication Services,vendor,Alternative Carriers,Telecommunication Services,,CTL/LUMN,member_direct,CTL,ticker in index during node life
+1537_0,1537,0,True,,2004-01-02,2024-12-31,JPMORGAN CHASE & CO,JPMORGAN CHASE & CO,JPM,Financials,vendor,Diversified Banks,,,JPM,member_direct,JPM,ticker in index during node life
+1553_0,1553,0,True,,2004-01-02,2024-12-31,CHEVRON CORP,CHEVRON CORP,CVX,Energy,vendor,Integrated Oil & Gas,,,CVX,member_direct,CVX,ticker in index during node life
+1579_0,1579,0,True,,2004-01-02,2024-12-31,CHURCH & DWIGHT INC,CHURCH & DWIGHT INC,CHD,Consumer Staples,vendor,Household Products,,,CHD,member_direct,CHD,ticker in index during node life
+1588_0,1588,0,True,,2004-01-02,2006-03-31,CINERGY CORP,CINERGY CORP,CIN,Utilities,vendor,,,,CIN,member_direct,CIN,ticker in index during node life
+1607_0,1607,0,True,,2004-01-02,2024-12-31,CINTAS CORP,CINTAS CORP,CTAS,Industrials,vendor,Diversified Support Services,,,CTAS,member_direct,CTAS,ticker in index during node life
+1644_0,1644,0,True,,2004-01-02,2024-12-31,CLEVELAND CLIFFS INC,CLEVELAND CLIFFS INC,CLF,Materials,vendor,Steel,,,CLF,member_direct,CLF,ticker in index during node life
+1656_0,1656,0,True,,2004-01-02,2024-12-31,CLOROX CO,CLOROX CO,CLX,Consumer Staples,vendor,Household Products,,,CLX,member_direct,CLX,ticker in index during node life
+1675_0,1675,0,True,,2004-01-02,2024-12-31,COCA COLA CO,COCA COLA CO,KO,Consumer Staples,vendor,Soft Drinks & Non-alcoholic Beverages,,,KO,member_direct,KO,ticker in index during node life
+1694_0,1694,0,True,,2004-01-02,2024-12-31,COLGATE PALMOLIVE CO,COLGATE PALMOLIVE CO,CL,Consumer Staples,vendor,Household Products,,,CL,member_direct,CL,ticker in index during node life
+1733_0,1733,0,True,,2004-01-02,2024-12-31,Aon plc,Aon plc,AOC/AON,Financials,vendor,Insurance Brokers,,,AOC/AON,member_direct,AON,ticker in index during node life
+1737_0,1737,0,True,,2004-01-02,2024-12-31,COMCAST CORP,COMCAST CORP,CMCSA,Communication Services,vendor,Cable & Satellite,Consumer Discretionary,,CMCSA,member_direct,CMCSA,ticker in index during node life
+1742_0,1742,0,True,,2004-01-02,2024-12-31,COMERICA INC,COMERICA INC,CMA,Financials,vendor,Diversified Banks,,,CMA,member_direct,CMA,ticker in index during node life
+1752_0,1752,0,True,,2004-01-02,2024-12-31,CITIGROUP INC,CITIGROUP INC,C,Financials,vendor,Diversified Banks,,,C,member_direct,C,ticker in index during node life
+1775_0,1775,0,False,never S&P 500 member (membership history),2004-01-02,2024-12-31,SUNATION ENERGY INC,SUNATION ENERGY INC,JCS/PEGY/SUNE,Industrials,vendor,,,,JCS/PEGY/SUNE,never_member,,no ticker of this node is in the index during its life
+1778_0,1778,0,True,,2004-01-02,2024-12-31,AVIS BUDGET GROUP INC,AVIS BUDGET GROUP INC,CD/CAR,Industrials,vendor,,,,CAR/CD,member_direct,CAR,ticker in index during node life
+1822_0,1822,0,True,,2004-01-02,2024-12-31,D X C TECHNOLOGY CO,D X C TECHNOLOGY CO,CSC/DXC,Information Technology,vendor,Application Software,,,CSC/DXC,member_direct,DXC,ticker in index during node life
+1841_0,1841,0,True,,2004-01-02,2024-12-31,CONAGRA BRANDS INC,CONAGRA BRANDS INC,CAG,Consumer Staples,vendor,Packaged Foods & Meats,,,CAG,member_direct,CAG,ticker in index during node life
+1879_0,1879,0,True,,2004-01-02,2024-12-31,CONSOLIDATED EDISON INC,CONSOLIDATED EDISON INC,ED,Utilities,vendor,Multi-Utilities,,,ED,member_direct,ED,ticker in index during node life
+1895_0,1895,0,True,,2004-01-02,2024-12-31,C M S ENERGY CORP,C M S ENERGY CORP,CMS,Utilities,vendor,Multi-Utilities,,,CMS,member_direct,CMS,ticker in index during node life
+1936_0,1936,0,True,,2004-01-02,2012-11-30,COOPER INDUSTRIES PLC,COOPER INDUSTRIES PLC,CBE,Industrials,vendor,Electrical Components & Equipment,,,CBE,member_direct,CBE,ticker in index during node life
+1941_0,1941,0,True,,2004-01-02,2021-06-04,COOPER TIRE & RUBBER CO,COOPER TIRE & RUBBER CO,CTB,Consumer Discretionary,vendor,,,,CTB,member_direct,CTB,ticker in index during node life
+1943_0,1943,0,True,,2004-01-02,2024-12-31,COOPER COMPANIES INC,COOPER COMPANIES INC,COO,Health Care,vendor,Health Care Supplies,,,COO,member_direct,COO,ticker in index during node life
+1944_0,1944,0,True,,2004-01-02,2024-12-31,MOLSON COORS BEVERAGE CO,MOLSON COORS BEVERAGE CO,RKY/TAP,Consumer Staples,vendor,Brewers,,,RKY/TAP,member_direct,TAP,ticker in index during node life
+1963_0,1963,0,True,,2004-01-02,2024-12-31,CORNING INC,CORNING INC,GLW,Information Technology,vendor,Electronic Components,,,GLW,member_direct,GLW,ticker in index during node life
+2051_0,2051,0,True,,2004-01-02,2024-12-31,CUMMINS INC,CUMMINS INC,CMI,Industrials,vendor,Construction Machinery & Heavy Transportation Equipment,,,CMI,member_direct,CMI,ticker in index during node life
+2100_0,2100,0,True,,2004-01-02,2024-12-31,WENDYS CO,WENDYS CO,TRY/WEN,Consumer Discretionary,vendor,,,,TRY/WEN,member_direct,WEN,ticker in index during node life
+2119_0,2119,0,True,,2004-01-02,2006-03-03,DANA CORP,DANA CORP,DCN/DAN,Consumer Discretionary,vendor_same_issuer,,,,DCN,member_alias,DCNAQ,Dana Corp before bankruptcy
+2119_1,2119,1,True,,2008-02-04,2024-12-31,DANA CORP,DANA CORP,DCN/DAN,Consumer Discretionary,vendor,,,,DAN,same_issuer,DCNAQ,Dana after bankruptcy
+2120_0,2120,0,True,,2004-01-02,2024-12-31,DANAHER CORP,DANAHER CORP,DHR,Health Care,vendor,Life Sciences Tools & Services,,,DHR,member_direct,DHR,ticker in index during node life
+2186_0,2186,0,True,,2004-01-02,2024-12-31,TARGET CORP,TARGET CORP,TGT,Consumer Staples,vendor,Consumer Staples Merchandise Retail,,,TGT,member_direct,TGT,ticker in index during node life
+2202_0,2202,0,True,,2004-01-02,2024-12-31,DEERE & CO,DEERE & CO,DE,Industrials,vendor,Agricultural & Farm Machinery,,,DE,member_direct,DE,ticker in index during node life
+2213_0,2213,0,True,,2004-01-02,2005-10-12,DELTA AIR LINES INC,DELTA AIR LINES INC,DAL,Industrials,vendor_same_issuer,Passenger Airlines,,,DAL,member_alias,DALRQ,Delta Air Lines before bankruptcy
+2213_1,2213,1,True,,2007-05-04,2024-12-31,DELTA AIR LINES INC,DELTA AIR LINES INC,DAL,Industrials,vendor,Passenger Airlines,,,DAL,member_direct,DAL,ticker in index during node life
+2254_0,2254,0,True,,2004-01-02,2024-12-31,D T E ENERGY CO,D T E ENERGY CO,DTE,Utilities,vendor,Multi-Utilities,,,DTE,member_direct,DTE,ticker in index during node life
+2310_0,2310,0,True,,2004-01-02,2024-12-31,DILLARDS INC,DILLARDS INC,DDS,Consumer Discretionary,vendor,,,,DDS,member_direct,DDS,ticker in index during node life
+2324_0,2324,0,True,,2004-01-02,2024-12-31,DISNEY WALT CO,DISNEY WALT CO,DIS,Communication Services,vendor,Movies & Entertainment,Consumer Discretionary,,DIS,member_direct,DIS,ticker in index during node life
+2351_0,2351,0,True,,2004-01-02,2007-07-06,DOLLAR GENERAL CORP,DOLLAR GENERAL CORP,DG,Consumer Staples,vendor_same_issuer,Consumer Staples Merchandise Retail,,,DG,member_direct,DG,ticker in index during node life
+2351_1,2351,1,True,,2009-11-16,2024-12-31,DOLLAR GENERAL CORP,DOLLAR GENERAL CORP,DG,Consumer Staples,vendor,Consumer Staples Merchandise Retail,,,DG,member_direct,DG,ticker in index during node life
+2358_0,2358,0,True,,2004-01-02,2024-12-31,DOMINION ENERGY INC,DOMINION ENERGY INC,D,Utilities,vendor,Multi-Utilities,,,D,member_direct,D,ticker in index during node life
+2363_0,2363,0,True,,2004-03-01,2022-02-25,DONNELLEY R R & SONS CO,DONNELLEY R R & SONS CO,RRD,Industrials,vendor,Asset Management & Custody Banks,,,RRD,member_direct,RRD,ticker in index during node life
+2379_0,2379,0,True,,2004-01-02,2024-12-31,DOVER CORP,DOVER CORP,DOV,Industrials,vendor,Industrial Machinery & Supplies & Components,,,DOV,member_direct,DOV,ticker in index during node life
+2380_0,2380,0,True,,2004-01-02,2024-12-31,DUPONT DE NEMOURS INC,DUPONT DE NEMOURS INC,DD/DWDP,Materials,vendor,Specialty Chemicals,,,DD/DWDP,member_direct,DD,ticker in index during node life
+2381_0,2381,0,True,,2004-01-02,2007-12-13,DOW JONES & CO INC,DOW JONES & CO INC,DJ,Consumer Discretionary,vendor,,,,DJ,member_direct,DJ,ticker in index during node life
+2405_0,2405,0,True,,2004-01-02,2024-12-31,DUKE ENERGY CORP,DUKE ENERGY CORP,DUK,Utilities,vendor,Electric Utilities,,,DUK,member_direct,DUK,ticker in index during node life
+2406_0,2406,0,True,,2009-12-24,2024-12-31,MOODYS CORP /DE/,MOODYS CORP /DE/,MXM/MCO,Financials,vendor,Financial Exchanges & Data,,1.0,MCO,member_direct,MCO,ticker in index during node life
+2416_0,2416,0,True,,2004-01-02,2024-12-31,FLOWSERVE CORP,FLOWSERVE CORP,FLS,Industrials,vendor,Industrial Machinery & Supplies & Components,,,FLS,member_direct,FLS,ticker in index during node life
+2447_0,2447,0,True,,2004-01-02,2024-12-31,REVVITY INC,REVVITY INC,PKI/RVTY,Health Care,vendor,Health Care Equipment,,,PKI/RVTY,member_direct,PKI,ticker in index during node life
+2489_0,2489,0,True,,2004-01-02,2024-12-31,EATON CORP PLC,EATON CORP PLC,ETN,Industrials,vendor,Electrical Components & Equipment,,,ETN,member_direct,ETN,ticker in index during node life
+2499_0,2499,0,True,,2004-01-02,2024-12-31,ECOLAB INC,ECOLAB INC,ECL,Materials,vendor,Specialty Chemicals,,,ECL,member_direct,ECL,ticker in index during node life
+2583_0,2583,0,True,,2004-01-02,2024-12-31,EMERSON ELECTRIC CO,EMERSON ELECTRIC CO,EMR,Industrials,vendor,Electrical Components & Equipment,,,EMR,member_direct,EMR,ticker in index during node life
+2623_0,2623,0,True,,2004-01-02,2015-05-12,WEATHERFORD INTERNATIONAL PLC,WEATHERFORD INTERNATIONAL PLC,WFT/WFRD,Energy,vendor_same_issuer,,,,WFT,member_direct,WFT,ticker in index during node life
+2623_1,2623,1,True,,2021-06-03,2024-12-31,WEATHERFORD INTERNATIONAL PLC,WEATHERFORD INTERNATIONAL PLC,WFT/WFRD,Energy,vendor,,,,WFRD,same_issuer,WFT,Weatherford after restructuring
+2637_0,2637,0,True,,2004-01-02,2024-12-31,ATMOS ENERGY CORP,ATMOS ENERGY CORP,ATO,Utilities,vendor,Gas Utilities,,,ATO,member_direct,ATO,ticker in index during node life
+2670_0,2670,0,True,,2004-01-02,2024-12-31,EQUIFAX INC,EQUIFAX INC,EFX,Industrials,vendor,Research & Consulting Services,,,EFX,member_direct,EFX,ticker in index during node life
+2677_0,2677,0,True,,2004-01-02,2024-12-31,E Q T CORP,E Q T CORP,EQT,Energy,vendor,Oil & Gas Exploration & Production,,,EQT,member_direct,EQT,ticker in index during node life
+2728_0,2728,0,True,,2004-01-02,2024-12-31,EXPEDITORS INTERNATIONAL OF WASHINGTON INC,EXPEDITORS INTERNATIONAL OF WASHINGTON INC,EXPD,Industrials,vendor,Air Freight & Logistics,,,EXPD,member_direct,EXPD,ticker in index during node life
+2735_0,2735,0,True,,2004-01-02,2024-12-31,EXXON MOBIL CORP,EXXON MOBIL CORP,XOM,Energy,vendor,Integrated Oil & Gas,,,XOM,member_direct,XOM,ticker in index during node life
+2740_0,2740,0,True,,2004-01-02,2024-12-31,F M C CORP,F M C CORP,FMC,Materials,vendor,Fertilizers & Agricultural Chemicals,,,FMC,member_direct,FMC,ticker in index during node life
+2745_0,2745,0,True,,2004-01-02,2024-12-31,NEXTERA ENERGY INC,NEXTERA ENERGY INC,FPL/NEE,Utilities,vendor,Multi-Utilities,,,FPL/NEE,member_direct,NEE,ticker in index during node life
+2776_0,2776,0,True,,2004-01-02,2015-07-06,FAMILY DOLLAR STORES INC,FAMILY DOLLAR STORES INC,FDO,Consumer Discretionary,vendor,Computer & Electronics Retail,,,FDO,member_direct,FDO,ticker in index during node life
+2803_0,2803,0,True,,2004-01-02,2024-12-31,FEDEX CORP,FEDEX CORP,FDX,Industrials,vendor,Air Freight & Logistics,,,FDX,member_direct,FDX,ticker in index during node life
+2805_0,2805,0,True,,2004-01-02,2010-07-07,FEDERAL NATIONAL MORTGAGE ASSOCIATION FANNIE MAE,FEDERAL NATIONAL MORTGAGE ASSOCIATION FANNIE MAE,FNM,Financials,vendor,,,,FNM,member_alias,FNMA,Fannie Mae (vendor ticker FNM)
+2808_0,2808,0,True,,2004-01-02,2024-12-31,FEDERAL REALTY INVESTMENT TR,FEDERAL REALTY INVESTMENT TR,FRT,Real Estate,vendor,Retail REITs,,,FRT,member_direct,FRT,ticker in index during node life
+2814_0,2814,0,True,,2004-01-02,2024-12-31,"Macy's, Inc.","Macy's, Inc.",FD/M,Consumer Discretionary,vendor,,,,FD/M,member_direct,M,ticker in index during node life
+2837_0,2837,0,True,,2004-01-02,2024-12-31,FIFTH THIRD BANCORP,FIFTH THIRD BANCORP,FITB,Financials,vendor,Regional Banks,,,FITB,member_direct,FITB,ticker in index during node life
+2859_0,2859,0,True,,2004-01-02,2024-12-31,REGIONS FINANCIAL CORP,REGIONS FINANCIAL CORP,RF,Financials,vendor,Regional Banks,,,RF,member_direct,RF,ticker in index during node life
+2867_0,2867,0,True,,2004-01-02,2024-12-31,US BANCORP \DE\,US BANCORP \DE\,USB,Financials,vendor,Diversified Banks,,,USB,member_direct,USB,ticker in index during node life
+2882_0,2882,0,True,,2004-01-02,2024-12-31,M & T BANK CORP,M & T BANK CORP,MTB,Financials,vendor,Regional Banks,,,MTB,member_direct,MTB,ticker in index during node life
+2910_0,2910,0,True,,2004-01-02,2024-12-31,FIRST HORIZON CORP,FIRST HORIZON CORP,FTN/FHN,Financials,vendor,Regional Banks,,,FHN/FTN,member_direct,FHN,ticker in index during node life
+2975_0,2975,0,True,,2011-06-02,2024-12-31,MASSEY ENERGY CO,MASSEY ENERGY CO,MEE/FLR,Industrials,vendor,Construction & Engineering,,1.0,FLR,member_direct,FLR,ticker in index during node life
+2989_0,2989,0,True,,2004-01-02,2024-12-31,FORD MOTOR CO,FORD MOTOR CO,F,Consumer Discretionary,vendor,Automobile Manufacturers,,,F,member_direct,F,ticker in index during node life
+3020_0,3020,0,True,,2004-01-02,2024-12-31,FRANKLIN RESOURCES INC,FRANKLIN RESOURCES INC,BEN,Financials,vendor,Asset Management & Custody Banks,,,BEN,member_direct,BEN,ticker in index during node life
+3089_0,3089,0,True,,2004-01-02,2024-12-31,GALLAGHER ARTHUR J & CO,GALLAGHER ARTHUR J & CO,AJG,Financials,vendor,Insurance Brokers,,,AJG,member_direct,AJG,ticker in index during node life
+3099_0,3099,0,True,,2004-01-02,2024-12-31,TEGNA INC,TEGNA INC,GCI/TGNA,Communication Services,vendor,Broadcasting,Consumer Discretionary,,GCI/TGNA,member_direct,TGNA,ticker in index during node life
+3100_0,3100,0,True,,2010-12-13,2024-12-31,GAP INC,GAP INC,GAP/GPS,Consumer Discretionary,vendor,Home Improvement Retail,,1.0,GAP/GPS,member_direct,GPS,ticker in index during node life
+3142_0,3142,0,True,,2004-01-02,2024-12-31,GENERAL DYNAMICS CORP,GENERAL DYNAMICS CORP,GD,Industrials,vendor,Aerospace & Defense,,,GD,member_direct,GD,ticker in index during node life
+3143_0,3143,0,True,,2004-01-02,2024-12-31,GENERAL ELECTRIC CO,GENERAL ELECTRIC CO,GE,Industrials,vendor,Aerospace & Defense,,,GE,member_direct,GE,ticker in index during node life
+3163_0,3163,0,True,,2004-01-02,2024-12-31,GENERAL MILLS INC,GENERAL MILLS INC,GIS,Consumer Staples,vendor,Packaged Foods & Meats,,,GIS,member_direct,GIS,ticker in index during node life
+3198_0,3198,0,True,,2004-01-02,2024-12-31,GENUINE PARTS CO,GENUINE PARTS CO,GPC,Consumer Discretionary,vendor,Distributors,,,GPC,member_direct,GPC,ticker in index during node life
+3269_0,3269,0,True,,2004-01-02,2006-09-29,GOLDEN WEST FINANCIAL CORP,GOLDEN WEST FINANCIAL CORP,GDW,Financials,vendor,,,,GDW,member_direct,GDW,ticker in index during node life
+3276_0,3276,0,True,,2004-01-02,2012-07-26,GOODRICH CORP,GOODRICH CORP,GR,Industrials,vendor,Aerospace & Defense,,,GR,member_direct,GR,ticker in index during node life
+3296_0,3296,0,True,,2004-01-02,2024-12-31,GRAINGER W W INC,GRAINGER W W INC,GWW,Industrials,vendor,Industrial Machinery & Supplies & Components,,,GWW,member_direct,GWW,ticker in index during node life
+3332_0,3332,0,True,,2004-01-02,2005-07-01,GREAT LAKES CHEM CORP,GREAT LAKES CHEM CORP,GLK,Materials,vendor,Specialty Chemicals,,,GLK,member_direct,GLK,ticker in index during node life
+3430_0,3430,0,True,,2004-01-02,2024-12-31,HALLIBURTON CO,HALLIBURTON CO,HAL,Energy,vendor,Oil & Gas Equipment & Services,,,HAL,member_direct,HAL,ticker in index during node life
+3468_0,3468,0,True,,2004-01-02,2024-12-31,L3HARRIS TECHNOLOGIES INC,L3HARRIS TECHNOLOGIES INC,HRS/LHX,Industrials,vendor,Aerospace & Defense,,,HRS/LHX,member_direct,HRS,ticker in index during node life
+3486_0,3486,0,True,,2004-01-02,2024-12-31,HASBRO INC,HASBRO INC,HAS,Consumer Discretionary,vendor,Leisure Products,,,HAS,member_direct,HAS,ticker in index during node life
+3505_0,3505,0,True,,2004-01-02,2024-12-31,WELLTOWER INC,WELLTOWER INC,HCN/WELL,Real Estate,vendor,Health Care REITs,,,HCN/WELL,member_direct,WELL,ticker in index during node life
+3529_0,3529,0,True,,2015-07-07,2024-12-31,KRAFT HEINZ CO,KRAFT HEINZ CO,KHC,Consumer Staples,vendor,Packaged Foods & Meats,,,KHC,member_direct,KHC,ticker in index during node life
+3540_0,3540,0,True,,2004-01-02,2024-12-31,HELMERICH & PAYNE INC,HELMERICH & PAYNE INC,HP,Energy,vendor,Oil & Gas Drilling,,,HP,member_direct,HP,ticker in index during node life
+3547_0,3547,0,True,,2004-01-02,2008-11-13,HERCULES INC,HERCULES INC,HPC,Materials,vendor,,,,HPC,member_direct,HPC,ticker in index during node life
+3554_0,3554,0,True,,2004-01-02,2024-12-31,HERSHEY CO,HERSHEY CO,HSY,Consumer Staples,vendor,Packaged Foods & Meats,,,HSY,member_direct,HSY,ticker in index during node life
+3561_0,3561,0,True,,2004-01-02,2024-12-31,H P INC,H P INC,HPQ,Information Technology,vendor,"Technology Hardware, Storage & Peripherals",,,HPQ,member_direct,HPQ,ticker in index during node life
+3588_0,3588,0,True,,2004-01-02,2007-10-24,HILTON WORLDWIDE HOLDINGS INC,HILTON WORLDWIDE HOLDINGS INC,HLT,Consumer Discretionary,vendor_same_issuer,"Hotels, Resorts & Cruise Lines",,,HLT,member_direct,HLT,ticker in index during node life
+3588_1,3588,1,True,,2013-12-13,2024-12-31,HILTON WORLDWIDE HOLDINGS INC,HILTON WORLDWIDE HOLDINGS INC,HLT,Consumer Discretionary,vendor,"Hotels, Resorts & Cruise Lines",,,HLT,member_direct,HLT,ticker in index during node life
+3607_0,3607,0,True,,2004-01-02,2024-12-31,H F SINCLAIR CORP,H F SINCLAIR CORP,HOC/HFC/DINO,Energy,vendor,Oil & Gas Refining & Marketing,,,DINO/HFC/HOC,member_direct,HFC,ticker in index during node life
+3616_0,3616,0,True,,2004-01-02,2024-12-31,HOME DEPOT INC,HOME DEPOT INC,HD,Consumer Discretionary,vendor,Home Improvement Retail,,,HD,member_direct,HD,ticker in index during node life
+3639_0,3639,0,True,,2004-01-02,2024-12-31,HORMEL FOODS CORP,HORMEL FOODS CORP,HRL,Consumer Staples,vendor,Packaged Foods & Meats,,,HRL,member_direct,HRL,ticker in index during node life
+3648_0,3648,0,True,,2004-01-02,2016-09-22,STARWOOD HOTELS & REST WLDWD INC,STARWOOD HOTELS & REST WLDWD INC,HOT,Consumer Discretionary,vendor,"Hotels, Resorts & Cruise Lines",,,HOT,member_direct,HOT,ticker in index during node life
+3660_0,3660,0,True,,2004-01-02,2024-12-31,CENTERPOINT ENERGY INC,CENTERPOINT ENERGY INC,CNP,Utilities,vendor,Multi-Utilities,,,CNP,member_direct,CNP,ticker in index during node life
+3676_0,3676,0,True,,2004-01-02,2024-12-31,HUBBELL INC,HUBBELL INC,HUB/HUBB,Industrials,vendor,Industrial Machinery & Supplies & Components,,,HUB/HUBB,member_direct,HUBB,ticker in index during node life
+3686_0,3686,0,True,,2004-01-02,2024-12-31,HUMANA INC,HUMANA INC,HUM,Health Care,vendor,Managed Health Care,,,HUM,member_direct,HUM,ticker in index during node life
+3693_0,3693,0,True,,2004-01-02,2024-12-31,HUNT J B TRANSPORT SERVICES INC,HUNT J B TRANSPORT SERVICES INC,JBHT,Industrials,vendor,Cargo Ground Transportation,,,JBHT,member_direct,JBHT,ticker in index during node life
+3695_0,3695,0,True,,2004-01-02,2024-12-31,HUNTINGTON BANCSHARES INC,HUNTINGTON BANCSHARES INC,HBAN,Financials,vendor,Regional Banks,,,HBAN,member_direct,HBAN,ticker in index during node life
+3754_0,3754,0,True,,2004-01-02,2024-12-31,I T T INC,I T T INC,ITT,Industrials,vendor,Industrial Machinery & Supplies & Components,,,ITT,member_direct,ITT,ticker in index during node life
+3767_0,3767,0,True,,2004-01-02,2024-12-31,ILLINOIS TOOL WORKS INC,ILLINOIS TOOL WORKS INC,ITW,Industrials,vendor,Industrial Machinery & Supplies & Components,,,ITW,member_direct,ITW,ticker in index during node life
+3817_0,3817,0,True,,2005-01-21,2008-06-05,TRANE TECHNOLOGIES PLC,TRANE TECHNOLOGIES PLC,TT/ASD,Industrials,vendor_same_issuer,Building Products,,1.0,ASD/TT,member_direct,TT,ticker in index during node life
+3817_1,3817,1,True,,2020-03-02,2024-12-31,TRANE TECHNOLOGIES PLC,TRANE TECHNOLOGIES PLC,TT/ASD,Industrials,vendor,Building Products,,,TT,member_direct,TT,ticker in index during node life
+3862_0,3862,0,True,,2004-01-02,2024-12-31,INTEL CORP,INTEL CORP,INTC,Information Technology,vendor,Semiconductors,,,INTC,member_direct,INTC,ticker in index during node life
+3912_0,3912,0,True,,2004-01-02,2024-12-31,INTERNATIONAL BUSINESS MACHINES CORP,INTERNATIONAL BUSINESS MACHINES CORP,IBM,Information Technology,vendor,IT Consulting & Other Services,,,IBM,member_direct,IBM,ticker in index during node life
+3920_0,3920,0,True,,2004-01-02,2024-12-31,INTERNATIONAL FLAVORS & FRAGRANCES INC,INTERNATIONAL FLAVORS & FRAGRANCES INC,IFF,Materials,vendor,Specialty Chemicals,,,IFF,member_direct,IFF,ticker in index during node life
+3941_0,3941,0,True,,2004-01-02,2024-12-31,INTERNATIONAL PAPER CO,INTERNATIONAL PAPER CO,IP,Materials,vendor,Paper & Plastic Packaging Products & Materials,,,IP,member_direct,IP,ticker in index during node life
+3970_0,3970,0,True,,2004-01-02,2024-12-31,INTERPUBLIC GROUP COS INC,INTERPUBLIC GROUP COS INC,IPG,Communication Services,vendor,Advertising,Consumer Discretionary,,IPG,member_direct,IPG,ticker in index during node life
+4033_0,4033,0,True,,2004-01-02,2024-12-31,JACOBS SOLUTIONS INC,JACOBS SOLUTIONS INC,JEC/J,Industrials,vendor,Construction & Engineering,,,J/JEC,member_direct,J,ticker in index during node life
+4046_0,4046,0,False,Scully Royalty (KHD/MFC chain); matched only because it later carried ticker MIL; never an S&P 500 member,2004-01-02,2024-12-31,,,,,,,,,,,,
+4072_0,4072,0,True,,2004-01-02,2024-12-31,JOHNSON & JOHNSON,JOHNSON & JOHNSON,JNJ,Health Care,vendor,Pharmaceuticals,,,JNJ,member_direct,JNJ,ticker in index during node life
+4074_0,4074,0,True,,2004-01-02,2024-12-31,JOHNSON CONTROLS INC,JOHNSON CONTROLS INC,JCI,Industrials,vendor,Building Products,,,JCI,member_direct,JCI,ticker in index during node life
+4102_0,4102,0,True,,2004-01-02,2024-12-31,K L A CORP,K L A CORP,KLAC,Information Technology,vendor,Semiconductor Materials & Equipment,,,KLAC,member_direct,KLAC,ticker in index during node life
+4108_0,4108,0,True,,2004-01-02,2007-05-30,KINDER MORGAN INC,KINDER MORGAN INC,KMI,Energy,vendor_same_issuer,Oil & Gas Storage & Transportation,,,KMI,member_direct,KMI,ticker in index during node life
+4108_1,4108,1,True,,2011-02-14,2024-12-31,KINDER MORGAN INC,KINDER MORGAN INC,KMI,Energy,vendor,Oil & Gas Storage & Transportation,,,KMI,member_direct,KMI,ticker in index during node life
+4130_0,4130,0,True,,2004-01-02,2021-12-13,KANSAS CITY SOUTHERN,KANSAS CITY SOUTHERN,KSU,Industrials,vendor,Rail Transportation,,,KSU,member_direct,KSU,ticker in index during node life
+4132_0,4132,0,True,,2004-01-02,2024-12-31,EVERGY INC,EVERGY INC,WR/EVRG,Utilities,vendor,Electric Utilities,,,EVRG/WR,member_direct,EVRG,ticker in index during node life
+4161_0,4161,0,True,,2004-01-02,2024-12-31,KELLANOVA,KELLANOVA,K,Consumer Staples,vendor,Packaged Foods & Meats,,,K,member_direct,K,ticker in index during node life
+4196_0,4196,0,True,,2004-01-02,2024-12-31,KEYCORP,KEYCORP,KEY,Financials,vendor,Regional Banks,,,KEY,member_direct,KEY,ticker in index during node life
+4211_0,4211,0,True,,2004-01-02,2024-12-31,KIMBERLY CLARK CORP,KIMBERLY CLARK CORP,KMB,Consumer Staples,vendor,Household Products,,,KMB,member_direct,KMB,ticker in index during node life
+4243_0,4243,0,True,,2004-01-02,2006-06-27,KNIGHT RIDDER INC,KNIGHT RIDDER INC,KRI,Consumer Discretionary,vendor,,,,KRI,member_direct,KRI,ticker in index during node life
+4263_0,4263,0,True,,2004-01-02,2024-12-31,KROGER CO,KROGER CO,KR,Consumer Staples,vendor,Food Retail,,,KR,member_direct,KR,ticker in index during node life
+4307_0,4307,0,True,,2004-01-02,2024-12-31,LAM RESEARCH CORP,LAM RESEARCH CORP,LRCX,Information Technology,vendor,Semiconductor Materials & Equipment,,,LRCX,member_direct,LRCX,ticker in index during node life
+4371_0,4371,0,True,,2004-01-02,2024-12-31,LEGGETT & PLATT INC,LEGGETT & PLATT INC,LEG,Consumer Discretionary,vendor,Home Furnishings,,,LEG,member_direct,LEG,ticker in index during node life
+4374_0,4374,0,True,,2004-01-02,2020-07-31,LEGG MASON INC,LEGG MASON INC,LM,Financials,vendor,Asset Management & Custody Banks,,,LM,member_direct,LM,ticker in index during node life
+4385_0,4385,0,True,,2004-01-02,2024-12-31,LENNAR CORP,LENNAR CORP,LEN,Consumer Discretionary,vendor,Homebuilding,,,LEN,member_direct,LEN,ticker in index during node life
+4393_0,4393,0,True,,2004-01-02,2024-12-31,JEFFERIES FINANCIAL GROUP INC,JEFFERIES FINANCIAL GROUP INC,LUK/JEF,Financials,vendor,Investment Banking & Brokerage,,,JEF/LUK,member_direct,JEF,ticker in index during node life
+4430_0,4430,0,True,,2004-01-02,2024-12-31,LILLY ELI & CO,LILLY ELI & CO,LLY,Health Care,vendor,Pharmaceuticals,,,LLY,member_direct,LLY,ticker in index during node life
+4440_0,4440,0,True,,2004-01-02,2024-12-31,LINCOLN NATIONAL CORP,LINCOLN NATIONAL CORP,LNC,Financials,vendor,Life & Health Insurance,,,LNC,member_direct,LNC,ticker in index during node life
+4458_0,4458,0,True,,2004-01-02,2017-07-11,KATE SPADE & CO,KATE SPADE & CO,LIZ/FNP/KATE,Consumer Discretionary,vendor,,,,FNP/KATE/LIZ,member_direct,KATE,ticker in index during node life
+4462_0,4462,0,True,,2004-01-02,2024-12-31,LOCKHEED MARTIN CORP,LOCKHEED MARTIN CORP,LMT,Industrials,vendor,Aerospace & Defense,,,LMT,member_direct,LMT,ticker in index during node life
+4467_0,4467,0,True,,2004-01-02,2024-12-31,LOEWS CORP,LOEWS CORP,LTR/L,Financials,vendor,Multi-line Insurance,,,L/LTR,member_direct,L,ticker in index during node life
+4473_0,4473,0,True,,2004-01-02,2024-12-31,RANGE RESOURCES CORP,RANGE RESOURCES CORP,RRC,Energy,vendor,Oil & Gas Exploration & Production,,,RRC,member_direct,RRC,ticker in index during node life
+4482_0,4482,0,True,,2004-01-02,2007-08-24,KEYSPAN CORP,KEYSPAN CORP,KSE,Utilities,vendor,Multi-Utilities,,,KSE,member_direct,KSE,ticker in index during node life
+4499_0,4499,0,True,,2004-01-02,2024-12-31,LOUISIANA PACIFIC CORP,LOUISIANA PACIFIC CORP,LPX,Materials,vendor,,,,LPX,member_direct,LPX,ticker in index during node life
+4505_0,4505,0,True,,2004-01-02,2024-12-31,LOWES COMPANIES INC,LOWES COMPANIES INC,LOW,Consumer Discretionary,vendor,Home Improvement Retail,,,LOW,member_direct,LOW,ticker in index during node life
+4637_0,4637,0,True,,2004-01-02,2024-12-31,MANITOWOC CO INC,MANITOWOC CO INC,MTW,Industrials,vendor,,,,MTW,member_direct,MTW,ticker in index during node life
+4683_0,4683,0,True,,2007-06-11,2024-12-31,HOST HOTELS & RESORTS INC,HOST HOTELS & RESORTS INC,AIH/HST,Real Estate,vendor,Hotel & Resort REITs,,1.0,HST,member_direct,HST,ticker in index during node life
+4685_0,4685,0,True,,2004-01-02,2024-12-31,MARSH & MCLENNAN COS INC,MARSH & MCLENNAN COS INC,MMC,Financials,vendor,,,,MMC,member_direct,MMC,ticker in index during node life
+4701_0,4701,0,True,,2004-01-02,2024-12-31,MASCO CORP,MASCO CORP,MAS,Industrials,vendor,Building Products,,,MAS,member_direct,MAS,ticker in index during node life
+4723_0,4723,0,True,,2004-01-02,2024-12-31,MATTEL INC,MATTEL INC,MAT,Consumer Discretionary,vendor,Leisure Products,,,MAT,member_direct,MAT,ticker in index during node life
+4751_0,4751,0,True,,2004-01-02,2024-12-31,MCCORMICK & CO INC,MCCORMICK & CO INC,MKC,Consumer Staples,vendor,Packaged Foods & Meats,,,MKC,member_direct,MKC,ticker in index during node life
+4755_0,4755,0,True,,2004-01-02,2024-12-31,MCDONALDS CORP,MCDONALDS CORP,MCD,Consumer Discretionary,vendor,Restaurants,,,MCD,member_direct,MCD,ticker in index during node life
+4764_0,4764,0,True,,2004-01-02,2024-12-31,S & P GLOBAL INC,S & P GLOBAL INC,MHP/MHFI/SPGI,Financials,vendor,Financial Exchanges & Data,,,MHFI/MHP/SPGI,member_direct,SPGI,ticker in index during node life
+4771_0,4771,0,True,,2004-01-02,2024-12-31,MCKESSON CORP,MCKESSON CORP,MCK,Health Care,vendor,Health Care Distributors,,,MCK,member_direct,MCK,ticker in index during node life
+4784_0,4784,0,True,,2004-01-02,2012-03-30,MEDCO CONTAINMENT SVCS INC,MEDCO CONTAINMENT SVCS INC,MHS,Health Care,vendor,Health Care Services,,,MHS,member_direct,MHS,ticker in index during node life
+4823_0,4823,0,True,,2004-01-02,2024-12-31,MEDTRONIC PLC,MEDTRONIC PLC,MDT,Health Care,vendor,Health Care Equipment,,,MDT,member_direct,MDT,ticker in index during node life
+4833_0,4833,0,True,,2004-01-02,2024-12-31,C V S HEALTH CORP,C V S HEALTH CORP,CVS,Health Care,vendor,Health Care Services,,,CVS,member_direct,CVS,ticker in index during node life
+4847_0,4847,0,True,,2004-01-02,2024-12-31,MERCK & CO INC,MERCK & CO INC,MRK,Health Care,vendor,Pharmaceuticals,,,MRK,member_direct,MRK,ticker in index during node life
+4850_0,4850,0,True,,2004-01-02,2021-12-01,MEREDITH CORP,MEREDITH CORP,MDP,Communication Services,vendor,Publishing,Consumer Discretionary,,MDP,member_direct,MDP,ticker in index during node life
+4854_0,4854,0,True,,2004-01-02,2008-12-31,MERRILL LYNCH & CO INC,MERRILL LYNCH & CO INC,MER,Financials,vendor,,,,MER,member_direct,MER,ticker in index during node life
+4912_0,4912,0,True,,2004-01-02,2024-12-31,MICRON TECHNOLOGY INC,MICRON TECHNOLOGY INC,MU,Information Technology,vendor,Semiconductors,,,MU,member_direct,MU,ticker in index during node life
+4926_0,4926,0,True,,2004-01-02,2024-12-31,ENTERGY CORP,ENTERGY CORP,ETR,Utilities,vendor,Electric Utilities,,,ETR,member_direct,ETR,ticker in index during node life
+4981_0,4981,0,True,,2004-01-02,2024-12-31,3M CO,3M CO,MMM,Industrials,vendor,Industrial Conglomerates,,,MMM,member_direct,MMM,ticker in index during node life
+5029_0,5029,0,True,,2004-01-02,2013-12-06,MOLEX INC,MOLEX INC,MOLX,Information Technology,vendor,Technology Distributors,,,MOLX,member_direct,MOLX,ticker in index during node life
+5090_0,5090,0,True,,2004-01-02,2024-12-31,MOTOROLA SOLUTIONS INC,MOTOROLA SOLUTIONS INC,MOT/MSI,Information Technology,vendor,Communications Equipment,,,MOT/MSI,member_direct,MSI,ticker in index during node life
+5115_0,5115,0,True,,2004-01-02,2024-12-31,MURPHY OIL CORP,MURPHY OIL CORP,MUR,Energy,vendor,Oil & Gas Exploration & Production,,,MUR,member_direct,MUR,ticker in index during node life
+5126_0,5126,0,True,,2020-11-18,2024-12-31,VIATRIS INC,VIATRIS INC,VTRS,Health Care,vendor,Pharmaceuticals,,,VTRS,member_direct,VTRS,ticker in index during node life
+5133_0,5133,0,True,,2004-01-02,2024-12-31,N C R CORP,N C R CORP,NCR/VYX,Information Technology,vendor,"Technology Hardware, Storage & Peripherals",,,NCR/VYX,member_direct,NCR,ticker in index during node life
+5180_0,5180,0,True,,2004-01-02,2008-12-31,NATIONAL CITY CORP,NATIONAL CITY CORP,NCC,Financials,vendor,,,,NCC,member_direct,NCC,ticker in index during node life
+5211_0,5211,0,True,,2004-01-02,2024-12-31,TENET HEALTHCARE CORP,TENET HEALTHCARE CORP,THC,Health Care,vendor,Health Care Facilities,,,THC,member_direct,THC,ticker in index during node life
+5294_0,5294,0,True,,2004-01-02,2024-12-31,NEW YORK TIMES CO,NEW YORK TIMES CO,NYT,Communication Services,vendor,Publishing,Consumer Discretionary,,NYT,member_direct,NYT,ticker in index during node life
+5301_0,5301,0,True,,2004-01-02,2024-12-31,NEWELL BRANDS INC,NEWELL BRANDS INC,NWL,Consumer Discretionary,vendor,Housewares & Specialties,,,NWL,member_direct,NWL,ticker in index during node life
+5306_0,5306,0,True,,2004-01-02,2024-12-31,NEWMONT CORP,NEWMONT CORP,NEM,Materials,vendor,Gold,,,NEM,member_direct,NEM,ticker in index during node life
+5325_0,5325,0,True,,2004-01-02,2024-12-31,NIKE INC,NIKE INC,NKE,Consumer Discretionary,vendor,"Apparel, Accessories & Luxury Goods",,,NKE,member_direct,NKE,ticker in index during node life
+5330_0,5330,0,True,,2004-01-02,2020-10-02,NOBLE ENERGY INC,NOBLE ENERGY INC,NBL,Energy,vendor,Oil & Gas Exploration & Production,,,NBL,member_direct,NBL,ticker in index during node life
+5338_0,5338,0,True,,2004-01-02,2024-12-31,NORDSON CORP,NORDSON CORP,NDSN,Industrials,vendor,Industrial Machinery & Supplies & Components,,,NDSN,member_direct,NDSN,ticker in index during node life
+5339_0,5339,0,True,,2004-01-02,2024-12-31,NORDSTROM INC,NORDSTROM INC,JWN,Consumer Discretionary,vendor,,,,JWN,member_direct,JWN,ticker in index during node life
+5340_0,5340,0,True,,2004-01-02,2024-12-31,NORFOLK SOUTHERN CORP,NORFOLK SOUTHERN CORP,NSC,Industrials,vendor,Rail Transportation,,,NSC,member_direct,NSC,ticker in index during node life
+5376_0,5376,0,True,,2004-01-02,2024-12-31,EVERSOURCE ENERGY,EVERSOURCE ENERGY,NU/ES,Utilities,vendor,Electric Utilities,,,ES/NU,member_direct,ES,ticker in index during node life
+5379_0,5379,0,True,,2004-01-02,2024-12-31,NISOURCE INC,NISOURCE INC,NI,Utilities,vendor,Multi-Utilities,,,NI,member_direct,NI,ticker in index during node life
+5381_0,5381,0,True,,2004-01-02,2024-12-31,X C E L ENERGY INC,X C E L ENERGY INC,XEL,Utilities,vendor,Multi-Utilities,,,XEL,member_direct,XEL,ticker in index during node life
+5383_0,5383,0,True,,2004-01-02,2024-12-31,NORTHERN TRUST CORP,NORTHERN TRUST CORP,NTRS,Financials,vendor,Asset Management & Custody Banks,,,NTRS,member_direct,NTRS,ticker in index during node life
+5385_0,5385,0,True,,2004-01-02,2024-12-31,NORTHROP GRUMMAN CORP,NORTHROP GRUMMAN CORP,NOC,Industrials,vendor,Aerospace & Defense,,,NOC,member_direct,NOC,ticker in index during node life
+5403_0,5403,0,True,,2004-01-02,2024-12-31,WELLS FARGO & CO,WELLS FARGO & CO,WFC,Financials,vendor,Diversified Banks,,,WFC,member_direct,WFC,ticker in index during node life
+5423_0,5423,0,True,,2004-01-02,2024-12-31,NUCOR CORP,NUCOR CORP,NUE,Materials,vendor,Steel,,,NUE,member_direct,NUE,ticker in index during node life
+5451_0,5451,0,True,,2004-01-02,2024-12-31,OCCIDENTAL PETROLEUM CORP,OCCIDENTAL PETROLEUM CORP,OXY,Energy,vendor,Oil & Gas Exploration & Production,,,OXY,member_direct,OXY,ticker in index during node life
+5474_0,5474,0,True,,2004-01-02,2024-12-31,FIRSTENERGY CORP,FIRSTENERGY CORP,FE,Utilities,vendor,Electric Utilities,,,FE,member_direct,FE,ticker in index during node life
+5518_0,5518,0,True,,2004-01-02,2024-12-31,ONEOK INC,ONEOK INC,OKE,Energy,vendor,Oil & Gas Storage & Transportation,,,OKE,member_direct,OKE,ticker in index during node life
+5569_0,5569,0,True,,2004-01-02,2024-12-31,"O-I Glass, Inc. /DE/","O-I Glass, Inc. /DE/",OI,Materials,vendor,"Metal, Glass & Plastic Containers",,,OI,member_direct,OI,ticker in index during node life
+5594_0,5594,0,True,,2004-01-02,2024-12-31,P N C FINANCIAL SERVICES GRP INC,P N C FINANCIAL SERVICES GRP INC,PNC,Financials,vendor,Diversified Banks,,,PNC,member_direct,PNC,ticker in index during node life
+5596_0,5596,0,True,,2004-01-02,2024-12-31,P P G INDUSTRIES INC,P P G INDUSTRIES INC,PPG,Materials,vendor,Specialty Chemicals,,,PPG,member_direct,PPG,ticker in index during node life
+5602_0,5602,0,True,,2004-01-02,2024-12-31,PACCAR INC,PACCAR INC,PCAR,Industrials,vendor,Construction Machinery & Heavy Transportation Equipment,,,PCAR,member_direct,PCAR,ticker in index during node life
+5611_0,5611,0,True,,2004-01-02,2024-12-31,P G & E CORP,P G & E CORP,PCG,Utilities,vendor,Multi-Utilities,,,PCG,member_direct,PCG,ticker in index during node life
+5618_0,5618,0,True,,2004-01-02,2024-12-31,SEMPRA,SEMPRA,SRE,Utilities,vendor,Multi-Utilities,,,SRE,member_direct,SRE,ticker in index during node life
+5682_0,5682,0,True,,2004-01-02,2024-12-31,PARKER HANNIFIN CORP,PARKER HANNIFIN CORP,PH,Industrials,vendor,Industrial Machinery & Supplies & Components,,,PH,member_direct,PH,ticker in index during node life
+5720_0,5720,0,True,,2004-01-02,2024-12-31,PAYCHEX INC,PAYCHEX INC,PAYX,Industrials,vendor,Human Resource & Employment Services,,,PAYX,member_direct,PAYX,ticker in index during node life
+5754_0,5754,0,True,,2004-01-02,2020-05-18,PENNEY J C CO INC,PENNEY J C CO INC,JCP,Consumer Discretionary,vendor,Apparel Retail,,,JCP,member_direct,JCP,ticker in index during node life
+5757_0,5757,0,True,,2004-01-02,2015-01-06,P P L CORP,P P L CORP,PPL/LLSP,Utilities,vendor_same_issuer,Electric Utilities,,1.0,PPL,member_direct,PPL,ticker in index during node life
+5757_1,5757,1,True,,2020-09-28,2024-12-31,P P L CORP,P P L CORP,PPL/LLSP,Utilities,vendor,Electric Utilities,,,PPL,member_direct,PPL,ticker in index during node life
+5764_0,5764,0,True,,2004-01-02,2024-12-31,PENTAIR PLC,PENTAIR PLC,PNR,Industrials,vendor,Industrial Machinery & Supplies & Components,,,PNR,member_direct,PNR,ticker in index during node life
+5775_0,5775,0,True,,2004-01-02,2024-12-31,PEPSICO INC,PEPSICO INC,PEP,Consumer Staples,vendor,Soft Drinks & Non-alcoholic Beverages,,,PEP,member_direct,PEP,ticker in index during node life
+5816_0,5816,0,True,,2004-01-02,2024-12-31,PFIZER INC,PFIZER INC,PFE,Health Care,vendor,Pharmaceuticals,,,PFE,member_direct,PFE,ticker in index during node life
+5823_0,5823,0,True,,2004-01-02,2024-12-31,EXELON CORP,EXELON CORP,EXC,Utilities,vendor,Electric Utilities,,,EXC,member_direct,EXC,ticker in index during node life
+5826_0,5826,0,True,,2004-01-02,2024-12-31,ALTRIA GROUP INC,ALTRIA GROUP INC,MO,Consumer Staples,vendor,Tobacco,,,MO,member_direct,MO,ticker in index during node life
+5831_0,5831,0,True,,2004-01-02,2024-12-31,CONOCOPHILLIPS,CONOCOPHILLIPS,COP,Energy,vendor,Oil & Gas Exploration & Production,,,COP,member_direct,COP,ticker in index during node life
+5833_0,5833,0,True,,2004-01-02,2024-12-31,P V H CORP,P V H CORP,PVH,Consumer Discretionary,vendor,"Apparel, Accessories & Luxury Goods",,,PVH,member_direct,PVH,ticker in index during node life
+5880_0,5880,0,True,,2004-01-02,2024-12-31,PITNEY BOWES INC,PITNEY BOWES INC,PBI,Industrials,vendor,Human Resource & Employment Services,,,PBI,member_direct,PBI,ticker in index during node life
+5969_0,5969,0,True,,2004-01-02,2016-01-29,PRECISION CASTPARTS CORP,PRECISION CASTPARTS CORP,PCP,Industrials,vendor,Aerospace & Defense,,,PCP,member_direct,PCP,ticker in index during node life
+6001_0,6001,0,True,,2004-01-02,2024-12-31,PROCTER & GAMBLE CO,PROCTER & GAMBLE CO,PG,Consumer Staples,vendor,Personal Care Products,,,PG,member_direct,PG,ticker in index during node life
+6038_0,6038,0,True,,2004-01-02,2024-12-31,PUBLIC SERVICE ENTERPRISE GP INC,PUBLIC SERVICE ENTERPRISE GP INC,PEG,Utilities,vendor,Electric Utilities,,,PEG,member_direct,PEG,ticker in index during node life
+6048_0,6048,0,True,,2004-01-02,2024-12-31,PULTE GROUP INC,PULTE GROUP INC,PHM,Consumer Discretionary,vendor,Homebuilding,,,PHM,member_direct,PHM,ticker in index during node life
+6114_0,6114,0,True,,2004-01-02,2024-12-31,RAYMOND JAMES FINANCIAL INC,RAYMOND JAMES FINANCIAL INC,RJF,Financials,vendor,Investment Banking & Brokerage,,,RJF,member_direct,RJF,ticker in index during node life
+6172_0,6172,0,True,,2004-01-02,2020-04-02,RAYTHEON CO,RAYTHEON CO,RTN,Industrials,vendor,Aerospace & Defense,,,RTN,member_direct,RTN,ticker in index during node life
+6197_0,6197,0,True,,2004-01-02,2006-01-31,REEBOK INTERNATIONAL LTD,REEBOK INTERNATIONAL LTD,RBK,Consumer Discretionary,vendor,,,,RBK,member_direct,RBK,ticker in index during node life
+6245_0,6245,0,True,,2004-01-02,2024-12-31,AUTONATION INC,AUTONATION INC,AN,Consumer Discretionary,vendor,Other Specialty Retail,,,AN,member_direct,AN,ticker in index during node life
+6357_0,6357,0,True,,2004-01-02,2024-12-31,ROCKWELL INTERNATIONAL CORP,ROCKWELL INTERNATIONAL CORP,ROK,Industrials,vendor,Electrical Components & Equipment,,,ROK,member_direct,ROK,ticker in index during node life
+6370_0,6370,0,True,,2004-01-02,2009-04-01,ROHM & HAAS CO,ROHM & HAAS CO,ROH,Materials,vendor,,,,ROH,member_direct,ROH,ticker in index during node life
+6377_0,6377,0,True,,2004-01-02,2024-12-31,ROLLINS INC,ROLLINS INC,ROL,Industrials,vendor,Environmental & Facilities Services,,,ROL,member_direct,ROL,ticker in index during node life
+6398_0,6398,0,True,,2004-01-02,2024-12-31,ROSS STORES INC,ROSS STORES INC,ROST,Consumer Discretionary,vendor,Apparel Retail,,,ROST,member_direct,ROST,ticker in index during node life
+6405_0,6405,0,True,,2004-01-02,2019-04-10,ROWAN COMPANIES PLC,ROWAN COMPANIES PLC,RDC,Energy,vendor,Oil & Gas Drilling,,,RDC,member_direct,RDC,ticker in index during node life
+6440_0,6440,0,True,,2004-01-02,2024-12-31,RYDER SYSTEM INC,RYDER SYSTEM INC,R,Industrials,vendor,,,,R,member_direct,R,ticker in index during node life
+6489_0,6489,0,True,,2004-01-02,2008-09-22,SAFECO CORP,SAFECO CORP,SAFC/SAF,Financials,vendor,,,,SAF/SAFC,member_direct,SAF,ticker in index during node life
+6496_0,6496,0,True,,2004-01-02,2015-01-29,SAFEWAY STORES INC,SAFEWAY STORES INC,SWY,Consumer Staples,vendor,Food Retail,,,SWY,member_direct,SWY,ticker in index during node life
+6508_0,6508,0,True,,2004-01-02,2017-01-04,ST JUDE MEDICAL INC,ST JUDE MEDICAL INC,STJ,Health Care,vendor,Health Care Equipment,,,STJ,member_direct,STJ,ticker in index during node life
+6511_0,6511,0,True,,2004-01-02,2024-12-31,TRAVELERS COMPANIES INC,TRAVELERS COMPANIES INC,SPC/STA/TRV,Financials,vendor,Property & Casualty Insurance,,,SPC/STA/TRV,member_direct,TRV,ticker in index during node life
+6539_0,6539,0,True,,2004-01-02,2014-08-28,HILLSHIRE BRANDS CO,HILLSHIRE BRANDS CO,SLE/HSH,Consumer Staples,vendor,Packaged Foods & Meats,,,HSH/SLE,member_direct,HSH,ticker in index during node life
+6570_0,6570,0,True,,2004-01-02,2018-12-31,SCANA CORP,SCANA CORP,SCG,Utilities,vendor,Multi-Utilities,,,SCG,member_direct,SCG,ticker in index during node life
+6585_0,6585,0,True,,2004-01-02,2024-12-31,SLB LIMITED/NV,SLB LIMITED/NV,SLB,Energy,vendor,Oil & Gas Equipment & Services,,,SLB,member_direct,SLB,ticker in index during node life
+6600_0,6600,0,True,,2004-01-02,2006-02-24,SCIENTIFIC ATLANTA INC,SCIENTIFIC ATLANTA INC,SFA,Information Technology,vendor,,,,SFA,member_direct,SFA,ticker in index during node life
+6654_0,6654,0,True,,2004-01-02,2024-12-31,SEALED AIR CORP,SEALED AIR CORP,SEE,Materials,vendor,Paper & Plastic Packaging Products & Materials,,,SEE,member_direct,SEE,ticker in index during node life
+6680_0,6680,0,False,never S&P 500 member (membership history),2004-01-02,2022-05-24,INTRICON CORP,INTRICON CORP,SLS/IIN,Health Care,vendor,,,,IIN/SLS,never_member,,no ticker of this node is in the index during its life
+6738_0,6738,0,True,,2004-01-02,2024-12-31,SHERWIN WILLIAMS CO,SHERWIN WILLIAMS CO,SHW,Materials,vendor,Specialty Chemicals,,,SHW,member_direct,SHW,ticker in index during node life
+6766_0,6766,0,True,,2004-01-02,2015-11-17,SIGMA ALDRICH CORP,SIGMA ALDRICH CORP,SIAL,Materials,vendor,Specialty Chemicals,,,SIAL,member_direct,SIAL,ticker in index during node life
+6817_0,6817,0,True,,2004-01-02,2024-12-31,SMITH A O CORP,SMITH A O CORP,AOS,Industrials,vendor,Building Products,,,AOS,member_direct,AOS,ticker in index during node life
+6823_0,6823,0,True,,2004-01-02,2024-12-31,SMUCKER J M CO,SMUCKER J M CO,SJM,Consumer Staples,vendor,Packaged Foods & Meats,,,SJM,member_direct,SJM,ticker in index during node life
+6824_0,6824,0,True,,2004-01-02,2024-12-31,SNAP ON INC,SNAP ON INC,SNA,Industrials,vendor,Industrial Machinery & Supplies & Components,,,SNA,member_direct,SNA,ticker in index during node life
+6871_0,6871,0,True,,2004-01-02,2024-12-31,EDISON INTERNATIONAL,EDISON INTERNATIONAL,EIX,Utilities,vendor,Electric Utilities,,,EIX,member_direct,EIX,ticker in index during node life
+6874_0,6874,0,True,,2004-01-02,2024-12-31,SOUTHERN CO,SOUTHERN CO,SO,Utilities,vendor,Electric Utilities,,,SO,member_direct,SO,ticker in index during node life
+6890_0,6890,0,True,,2004-01-02,2024-12-31,SOUTHWEST AIRLINES CO,SOUTHWEST AIRLINES CO,LUV,Industrials,vendor,Passenger Airlines,,,LUV,member_direct,LUV,ticker in index during node life
+6903_0,6903,0,True,,2004-01-02,2024-12-31,A T & T INC,A T & T INC,T,Communication Services,vendor,Integrated Telecommunication Services,Telecommunication Services,,T,member_direct,T,ticker in index during node life
+6906_0,6906,0,True,,2004-01-02,2024-09-30,SOUTHWESTERN ENERGY CO,SOUTHWESTERN ENERGY CO,SWN,Energy,vendor,Oil & Gas Exploration & Production,,,SWN,member_direct,SWN,ticker in index during node life
+6996_0,6996,0,True,,2004-01-02,2024-12-31,STANLEY BLACK & DECKER INC,STANLEY BLACK & DECKER INC,SWK,Industrials,vendor,Industrial Machinery & Supplies & Components,,,SWK,member_direct,SWK,ticker in index during node life
+7010_0,7010,0,True,,2004-01-02,2024-12-31,STATE STREET CORP,STATE STREET CORP,STT,Financials,vendor,Asset Management & Custody Banks,,,STT,member_direct,STT,ticker in index during node life
+7054_0,7054,0,True,,2004-01-02,2024-12-31,PUBLIC STORAGE,PUBLIC STORAGE,PSA,Real Estate,vendor,Self-Storage REITs,,,PSA,member_direct,PSA,ticker in index during node life
+7067_0,7067,0,True,,2004-01-02,2024-12-31,STRYKER CORP,STRYKER CORP,SYK,Health Care,vendor,Health Care Equipment,,,SYK,member_direct,SYK,ticker in index during node life
+7072_0,7072,0,True,,2006-04-11,2024-12-31,SLM Corp,SLM Corp,BUTL/SLM/NAVI,Financials,vendor,Consumer Finance,,1.0,NAVI/SLM,member_direct,NAVI,ticker in index during node life
+7122_0,7122,0,True,,2004-01-02,2018-10-19,SUPERVALU INC,SUPERVALU INC,SVU,Consumer Staples,vendor,Food Retail,,,SVU,member_direct,SVU,ticker in index during node life
+7156_0,7156,0,True,,2004-01-02,2007-01-09,SYMBOL TECHNOLOGIES INC,SYMBOL TECHNOLOGIES INC,SBL,Information Technology,vendor,Electronic Components,,,SBL,member_direct,SBL,ticker in index during node life
+7167_0,7167,0,True,,2004-01-02,2024-12-31,SYSCO CORP,SYSCO CORP,SYY,Consumer Staples,vendor,Food Distributors,,,SYY,member_direct,SYY,ticker in index during node life
+7239_0,7239,0,True,,2004-01-02,2015-02-02,RADIOSHACK CORP,RADIOSHACK CORP,RSH,Consumer Discretionary,vendor,Specialty Stores,,,RSH,member_alias,RSHCQ,RadioShack
+7300_0,7300,0,True,,2004-01-02,2024-12-31,A T I INC,A T I INC,ATI,Industrials,vendor,Aerospace & Defense,,,ATI,member_direct,ATI,ticker in index during node life
+7302_0,7302,0,True,,2004-01-02,2024-12-31,TELEFLEX INC,TELEFLEX INC,TFX,Health Care,vendor,Health Care Equipment,,,TFX,member_direct,TFX,ticker in index during node life
+7315_0,7315,0,True,,2004-01-02,2013-12-03,TELLABS INC,TELLABS INC,TLAB,Information Technology,vendor,Communications Equipment,,,TLAB,member_direct,TLAB,ticker in index during node life
+7320_0,7320,0,True,,2004-01-02,2012-02-10,TEMPLE INLAND INC,TEMPLE INLAND INC,TIN,Materials,vendor,,,,TIN,member_direct,TIN,ticker in index during node life
+7344_0,7344,0,True,,2004-01-02,2024-12-31,TERADYNE INC,TERADYNE INC,TER,Information Technology,vendor,Semiconductor Materials & Equipment,,,TER,member_direct,TER,ticker in index during node life
+7357_0,7357,0,True,,2004-01-02,2018-09-28,ANDEAVOR,ANDEAVOR,TSO/ANDV,Energy,vendor,Oil & Gas Refining & Marketing,,,ANDV/TSO,member_direct,ANDV,ticker in index during node life
+7376_0,7376,0,True,,2004-01-02,2024-12-31,TEXAS INSTRUMENTS INC,TEXAS INSTRUMENTS INC,TXN,Information Technology,vendor,Semiconductors,,,TXN,member_direct,TXN,ticker in index during node life
+7379_0,7379,0,True,,2004-01-02,2024-12-31,TEXAS PACIFIC LAND TRUST,TEXAS PACIFIC LAND TRUST,TPL,Energy,vendor,Oil & Gas Exploration & Production,,,TPL,member_direct,TPL,ticker in index during node life
+7380_0,7380,0,True,,2004-01-02,2007-10-10,T X U CORP,T X U CORP,TXU,Utilities,vendor,,,,TXU,member_direct,TXU,ticker in index during node life
+7390_0,7390,0,True,,2004-01-02,2024-12-31,TEXTRON INC,TEXTRON INC,TXT,Industrials,vendor,Aerospace & Defense,,,TXT,member_direct,TXT,ticker in index during node life
+7400_0,7400,0,True,,2004-01-02,2024-12-31,THERMO FISHER SCIENTIFIC INC,THERMO FISHER SCIENTIFIC INC,TMO,Health Care,vendor,Life Sciences Tools & Services,,,TMO,member_direct,TMO,ticker in index during node life
+7475_0,7475,0,True,,2004-01-02,2024-12-31,GLOBE LIFE INC,GLOBE LIFE INC,TMK/GL,Financials,vendor,Life & Health Insurance,,,GL/TMK,member_direct,GL,ticker in index during node life
+7487_0,7487,0,True,,2004-01-02,2019-09-17,TOTAL SYSTEM SERVICES INC,TOTAL SYSTEM SERVICES INC,TSS,Information Technology,vendor,Systems Software,,,TSS,member_direct,TSS,ticker in index during node life
+7494_0,7494,0,True,,2004-01-02,2005-07-21,TOYS R US INC,TOYS R US INC,TOY,Consumer Discretionary,vendor,,,,TOY,member_direct,TOY,ticker in index during node life
+7599_0,7599,0,True,,2004-01-02,2024-12-31,TYLER CORP,TYLER CORP,TYL,Information Technology,vendor,Application Software,,,TYL,member_direct,TYL,ticker in index during node life
+7603_0,7603,0,True,,2004-01-02,2024-12-31,TYSON FOODS INC,TYSON FOODS INC,TSN,Consumer Staples,vendor,Packaged Foods & Meats,,,TSN,member_direct,TSN,ticker in index during node life
+7605_0,7605,0,True,,2006-02-03,2024-12-31,U A L CORP,U A L CORP,UAUA/UAL,Industrials,vendor,Passenger Airlines,,,UAL/UAUA,member_direct,UAL,ticker in index during node life
+7657_0,7657,0,True,,2004-01-02,2024-12-31,AMEREN CORP,AMEREN CORP,AEE,Utilities,vendor,Multi-Utilities,,,AEE,member_direct,AEE,ticker in index during node life
+7662_0,7662,0,True,,2004-01-02,2024-12-31,UNION PACIFIC CORP,UNION PACIFIC CORP,UNP,Industrials,vendor,Rail Transportation,,,UNP,member_direct,UNP,ticker in index during node life
+7681_0,7681,0,True,,2004-01-02,2024-12-31,U D R INC,U D R INC,UDR,Real Estate,vendor,Multi-Family Residential REITs,,,UDR,member_direct,UDR,ticker in index during node life
+7688_0,7688,0,True,,2004-01-02,2024-12-31,UNITEDHEALTH GROUP INC,UNITEDHEALTH GROUP INC,UNH,Health Care,vendor,Managed Health Care,,,UNH,member_direct,UNH,ticker in index during node life
+7700_0,7700,0,True,,2004-01-02,2024-12-31,UNITED PARCEL SERVICE INC,UNITED PARCEL SERVICE INC,UPS,Industrials,vendor,Air Freight & Logistics,,,UPS,member_direct,UPS,ticker in index during node life
+7749_0,7749,0,True,,2004-01-02,2024-12-31,R T X CORP,R T X CORP,UTX/RTX,Industrials,vendor,Aerospace & Defense,,,RTX/UTX,member_direct,RTX,ticker in index during node life
+7785_0,7785,0,True,,2004-01-02,2024-12-31,UNIVERSAL HEALTH SERVICES INC,UNIVERSAL HEALTH SERVICES INC,UHS,Health Care,vendor,Health Care Facilities,,,UHS,member_direct,UHS,ticker in index during node life
+7805_0,7805,0,True,,2004-01-02,2024-12-31,V F CORP,V F CORP,VFC,Consumer Discretionary,vendor,"Apparel, Accessories & Luxury Goods",,,VFC,member_direct,VFC,ticker in index during node life
+7846_0,7846,0,True,,2004-01-02,2021-04-14,VARIAN MEDICAL SYSTEMS INC,VARIAN MEDICAL SYSTEMS INC,VAR,Health Care,vendor,Health Care Equipment,,,VAR,member_direct,VAR,ticker in index during node life
+7936_0,7936,0,True,,2004-01-02,2024-12-31,VORNADO REALTY TRUST,VORNADO REALTY TRUST,VNO,Real Estate,vendor,,,,VNO,member_direct,VNO,ticker in index during node life
+7943_0,7943,0,True,,2004-01-02,2024-12-31,VULCAN MATERIALS CO,VULCAN MATERIALS CO,VMC,Materials,vendor,Construction Materials,,,VMC,member_direct,VMC,ticker in index during node life
+7963_0,7963,0,True,,2004-01-02,2024-12-31,WALMART INC,WALMART INC,WMT,Consumer Staples,vendor,Consumer Staples Merchandise Retail,,,WMT,member_direct,WMT,ticker in index during node life
+7968_0,7968,0,True,,2004-01-02,2024-12-31,WALGREENS BOOTS ALLIANCE INC,WALGREENS BOOTS ALLIANCE INC,WAG/WBA,Consumer Staples,vendor,Drug Retail,,,WAG/WBA,member_direct,WBA,ticker in index during node life
+7998_0,7998,0,True,,2004-01-02,2024-12-31,GRAHAM HOLDINGS CO,GRAHAM HOLDINGS CO,WPO/GHC,Consumer Discretionary,vendor,Education Services,,,GHC/WPO,member_direct,GHC,ticker in index during node life
+8070_0,8070,0,True,,2004-01-02,2024-12-31,WESTERN DIGITAL CORP,WESTERN DIGITAL CORP,WDC,Information Technology,vendor,"Technology Hardware, Storage & Peripherals",,,WDC,member_direct,WDC,ticker in index during node life
+8097_0,8097,0,True,,2004-01-02,2024-07-05,WESTROCK CO,WESTROCK CO,MWV/WRK,Materials,vendor,,,,MWV/WRK,member_direct,MWV,ticker in index during node life
+8106_0,8106,0,True,,2004-01-02,2024-12-31,WEYERHAEUSER CO,WEYERHAEUSER CO,WY,Real Estate,vendor,Timber REITs,,,WY,member_direct,WY,ticker in index during node life
+8114_0,8114,0,True,,2004-01-02,2024-12-31,WHIRLPOOL CORP,WHIRLPOOL CORP,WHR,Consumer Discretionary,vendor,Household Appliances,,,WHR,member_direct,WHR,ticker in index during node life
+8144_0,8144,0,True,,2004-01-02,2024-12-31,WILLIAMS COS,WILLIAMS COS,WMB,Energy,vendor,Oil & Gas Storage & Transportation,,,WMB,member_direct,WMB,ticker in index during node life
+8180_0,8180,0,True,,2004-01-02,2024-12-31,W E C ENERGY GROUP INC,W E C ENERGY GROUP INC,WEC,Utilities,vendor,Electric Utilities,,,WEC,member_direct,WEC,ticker in index during node life
+8181_0,8181,0,True,,2004-01-02,2024-12-31,ALLIANT ENERGY CORP,ALLIANT ENERGY CORP,LNT,Utilities,vendor,Electric Utilities,,,LNT,member_direct,LNT,ticker in index during node life
+8182_0,8182,0,True,,2004-01-02,2015-06-29,INTEGRYS ENERGY GROUP INC,INTEGRYS ENERGY GROUP INC,WPS/TEG,Utilities,vendor,Multi-Utilities,,,TEG/WPS,member_direct,TEG,ticker in index during node life
+8204_0,8204,0,True,,2004-01-02,2024-12-31,FOOT LOCKER INC,FOOT LOCKER INC,FL,Consumer Discretionary,vendor,Home Improvement Retail,,,FL,member_direct,FL,ticker in index during node life
+8224_0,8224,0,True,,2004-01-02,2008-10-06,WRIGLEY WILLIAM JR CO,WRIGLEY WILLIAM JR CO,WWY,Consumer Staples,vendor,,,,WWY,member_direct,WWY,ticker in index during node life
+8242_0,8242,0,True,,2004-01-02,2024-12-31,XEROX HOLDINGS CORP,XEROX HOLDINGS CORP,XRX,Information Technology,vendor,Electronic Equipment & Instruments,,,XRX,member_direct,XRX,ticker in index during node life
+8271_0,8271,0,True,,2004-01-02,2024-12-31,T J X COMPANIES INC,T J X COMPANIES INC,TJX,Consumer Discretionary,vendor,Apparel Retail,,,TJX,member_direct,TJX,ticker in index during node life
+8280_0,8280,0,True,,2004-01-02,2024-12-31,"ZIONS BANCORPORATION, NATIONAL ASSOCIATION /UT/","ZIONS BANCORPORATION, NATIONAL ASSOCIATION /UT/",ZION,Financials,vendor,Regional Banks,,,ZION,member_direct,ZION,ticker in index during node life
+8367_0,8367,0,True,,2004-01-02,2024-12-31,HENRY JACK & ASSOC INC,HENRY JACK & ASSOC INC,JKHY,Financials,vendor,Transaction & Payment Processing Services,,,JKHY,member_direct,JKHY,ticker in index during node life
+8368_0,8368,0,True,,2004-01-02,2024-12-31,COSTCO WHOLESALE CORP,COSTCO WHOLESALE CORP,COST,Consumer Staples,vendor,Consumer Staples Merchandise Retail,,,COST,member_direct,COST,ticker in index during node life
+8372_0,8372,0,True,,2004-01-02,2008-05-30,BEAR STEARNS COMPANIES INC,BEAR STEARNS COMPANIES INC,BSC,Financials,vendor,,,,BSC,member_direct,BSC,ticker in index during node life
+8384_0,8384,0,True,,2008-11-10,2024-12-31,MONSTER BEVERAGE CORP,MONSTER BEVERAGE CORP,MNST/HANS,Consumer Staples,vendor,Soft Drinks & Non-alcoholic Beverages,,1.0,HANS/MNST,member_direct,MNST,ticker in index during node life
+8446_0,8446,0,True,,2004-01-02,2011-04-27,NOVELL INC,NOVELL INC,NOVL,Information Technology,vendor,,,,NOVL,member_direct,NOVL,ticker in index during node life
+8458_0,8458,0,True,,2009-01-14,2020-07-30,NOBLE CORP,NOBLE CORP,NT/NE,Energy,vendor_same_issuer,Oil & Gas Drilling,,1.0,NE,member_direct,NE,ticker in index during node life
+8458_1,8458,1,True,,2021-06-10,2024-12-31,NOBLE CORP,NOBLE CORP,NT/NE,Energy,vendor,Oil & Gas Drilling,,,NE,same_issuer,NE,Noble after restructuring
+8596_0,8596,0,True,,2004-01-02,2024-12-31,MORGAN STANLEY,MORGAN STANLEY,MWD/MS,Financials,vendor,Investment Banking & Brokerage,,,MS/MWD,member_direct,MS,ticker in index during node life
+8608_0,8608,0,True,,2004-01-02,2024-12-31,T ROWE PRICE GROUP INC,T ROWE PRICE GROUP INC,TROW,Financials,vendor,Asset Management & Custody Banks,,,TROW,member_direct,TROW,ticker in index during node life
+8611_0,8611,0,True,,2004-01-02,2024-12-31,MICROSOFT CORP,MICROSOFT CORP,MSFT,Information Technology,vendor,Systems Software,,,MSFT,member_direct,MSFT,ticker in index during node life
+8612_0,8612,0,True,,2004-01-02,2024-12-31,ORACLE CORP,ORACLE CORP,ORCL,Information Technology,vendor,Application Software,,,ORCL,member_direct,ORCL,ticker in index during node life
+8619_0,8619,0,True,,2013-06-14,2024-12-31,COTY INC,COTY INC,COTY,Consumer Staples,vendor,Personal Care Products,,,COTY,member_direct,COTY,ticker in index during node life
+8675_0,8675,0,True,,2004-01-02,2017-03-10,LINEAR TECHNOLOGY CORP,LINEAR TECHNOLOGY CORP,LLTC,Information Technology,vendor,Semiconductors,,,LLTC,member_direct,LLTC,ticker in index during node life
+8692_0,8692,0,True,,2004-01-02,2011-04-08,GENZYME CORP,GENZYME CORP,GENZ,Health Care,vendor,Biotechnology,,,GENZ,member_direct,GENZ,ticker in index during node life
+8826_0,8826,0,True,,2004-01-02,2024-12-31,HARLEY DAVIDSON INC,HARLEY DAVIDSON INC,HDI/HOG,Consumer Discretionary,vendor,Motorcycle Manufacturers,,,HDI/HOG,member_direct,HOG,ticker in index during node life
+8863_0,8863,0,False,never S&P 500 member (membership history),2012-08-17,2020-07-13,HI CRUSH INC,HI CRUSH INC,HCLP/HCR,Energy,vendor,,,,HCLP/HCR,never_member,,no ticker of this node is in the index during its life
+8885_0,8885,0,True,,2004-01-02,2024-12-31,N V R L P,N V R L P,NVR,Consumer Discretionary,vendor,Homebuilding,,,NVR,member_direct,NVR,ticker in index during node life
+8954_0,8954,0,True,,2004-01-02,2024-12-31,ADOBE INC,ADOBE INC,ADBE,Information Technology,vendor,Application Software,,,ADBE,member_direct,ADBE,ticker in index during node life
+9028_0,9028,0,True,,2004-01-02,2024-12-31,FISERV INC,FISERV INC,FISV/FI,Financials,vendor,Transaction & Payment Processing Services,,,FI/FISV,member_direct,FI,ticker in index during node life
+9073_0,9073,0,True,,2004-01-02,2024-12-31,K B HOME,K B HOME,KBH,Consumer Discretionary,vendor,Homebuilding,,,KBH,member_direct,KBH,ticker in index during node life
+9103_0,9103,0,True,,2004-01-02,2024-12-31,UNUM GROUP,UNUM GROUP,UNI/UNM,Financials,vendor,Life & Health Insurance,,,UNI/UNM,member_direct,UNM,ticker in index during node life
+9128_0,9128,0,True,,2016-06-01,2024-12-31,COCA COLA EUROPACIFIC PARTNERS,COCA COLA EUROPACIFIC PARTNERS,CCE/CCEP,Consumer Staples,vendor,,,,CCE/CCEP,same_issuer,CCE,Coca-Cola Europacific Partners (successor of Coca-Cola Enterprises)
+9155_0,9155,0,True,,2004-01-02,2017-03-10,HARMAN INTL INDS INC,HARMAN INTL INDS INC,HAR,Consumer Discretionary,vendor,Consumer Electronics,,,HAR,member_direct,HAR,ticker in index during node life
+9213_0,9213,0,True,,2004-01-02,2022-06-07,CERNER CORP,CERNER CORP,CERN,Health Care,vendor,Health Care Technology,,,CERN,member_direct,CERN,ticker in index during node life
+9244_0,9244,0,True,,2004-01-02,2007-01-31,COMVERSE TECHNOLOGY INC,COMVERSE TECHNOLOGY INC,CMVT,Information Technology,vendor_same_issuer,,,,CMVT,member_direct,CMVT,ticker in index during node life
+9244_1,9244,1,True,,2011-09-26,2013-02-04,COMVERSE TECHNOLOGY INC,COMVERSE TECHNOLOGY INC,CMVT,Information Technology,vendor,,,,CMVT,same_issuer,CMVT,Comverse relisted 2011
+9250_0,9250,0,True,,2004-01-02,2012-09-19,SUNOCO LP,SUNOCO LP,SUN/SUSP,Energy,vendor,Oil & Gas Refining & Marketing,,1.0,SUN,member_direct,SUN,ticker in index during node life
+9295_0,9295,0,True,,2004-01-02,2016-05-20,AIRGAS INC,AIRGAS INC,ARG,Materials,vendor,Industrial Gases,,,ARG,member_direct,ARG,ticker in index during node life
+9324_0,9324,0,True,,2004-01-02,2017-04-05,HARNISCHFEGER INDUSTRIES INC,HARNISCHFEGER INDUSTRIES INC,JOYG/JOY,Industrials,vendor,Construction Machinery & Heavy Transportation Equipment,,,JOY/JOYG,member_direct,JOY,ticker in index during node life
+9356_0,9356,0,True,,2004-01-02,2024-12-31,SYNOVUS FINANCIAL CORP,SYNOVUS FINANCIAL CORP,SNV,Financials,vendor,,,,SNV,member_direct,SNV,ticker in index during node life
+9424_0,9424,0,True,,2004-01-02,2024-12-31,HEALTHPEAK PROPERTIES INC,HEALTHPEAK PROPERTIES INC,HCP/DOC/PEAK,Real Estate,vendor,Health Care REITs,,1.0,DOC/HCP/PEAK,member_direct,DOC,ticker in index during node life
+9490_0,9490,0,True,,2004-01-02,2006-11-09,FISHER SCIENTIFIC GROUP INC,FISHER SCIENTIFIC GROUP INC,FSH,Health Care,vendor,,,,FSH,member_direct,FSH,ticker in index during node life
+9607_0,9607,0,True,,2004-01-02,2024-12-31,PROGRESSIVE CORP OH,PROGRESSIVE CORP OH,PGR,Financials,vendor,Property & Casualty Insurance,,,PGR,member_direct,PGR,ticker in index during node life
+9623_0,9623,0,True,,2004-01-02,2008-12-22,BARR PHARMACEUTICALS INC,BARR PHARMACEUTICALS INC,BRL,Health Care,vendor,,,,BRL,member_direct,BRL,ticker in index during node life
+9677_0,9677,0,True,,2005-10-31,2024-12-31,CADENCE DESIGN SYSTEMS INC,CADENCE DESIGN SYSTEMS INC,CDNS,Information Technology,vendor,Application Software,,,CDNS,member_direct,CDNS,ticker in index during node life
+9692_0,9692,0,True,,2004-01-02,2017-10-31,LEVEL 3 COMMUNICATIONS INC,LEVEL 3 COMMUNICATIONS INC,LVLT,Communication Services,vendor,Alternative Carriers,Telecommunication Services,,LVLT,member_direct,LVLT,ticker in index during node life
+9739_0,9739,0,True,,2004-01-02,2024-12-31,CARNIVAL CORP,CARNIVAL CORP,CCL,Consumer Discretionary,vendor,"Hotels, Resorts & Cruise Lines",,,CCL,member_direct,CCL,ticker in index during node life
+9750_0,9750,0,True,,2004-01-02,2022-09-30,DUKE REALTY CORP,DUKE REALTY CORP,DRE,Real Estate,vendor,Industrial REITs,,,DRE,member_direct,DRE,ticker in index during node life
+9792_0,9792,0,True,,2004-01-02,2024-12-31,M B I A INC,M B I A INC,MBI,Financials,vendor,Property & Casualty Insurance,,,MBI,member_direct,MBI,ticker in index during node life
+9829_0,9829,0,True,,2004-01-02,2019-11-20,CELGENE CORP,CELGENE CORP,CELG,Health Care,vendor,Biotechnology,,,CELG,member_direct,CELG,ticker in index during node life
+9845_0,9845,0,True,,2004-01-02,2022-12-21,ABIOMED INC,ABIOMED INC,ABMD,Health Care,vendor,Health Care Equipment,,,ABMD,member_direct,ABMD,ticker in index during node life
+9868_0,9868,0,True,,2004-01-02,2021-01-06,TIFFANY & CO,TIFFANY & CO,TIF,Consumer Discretionary,vendor,Homefurnishing Retail,,,TIF,member_direct,TIF,ticker in index during node life
+9895_0,9895,0,True,,2004-01-02,2024-12-31,DENTSPLY SIRONA INC,DENTSPLY SIRONA INC,XRAY,Health Care,vendor,Health Care Supplies,,,XRAY,member_direct,XRAY,ticker in index during node life
+9913_0,9913,0,True,,2013-02-04,2024-12-31,ZOETIS INC,ZOETIS INC,ZTS,Health Care,vendor,Pharmaceuticals,,,ZTS,member_direct,ZTS,ticker in index during node life
+9989_0,9989,0,True,,2004-01-02,2024-12-31,FAIR ISAAC CORP,FAIR ISAAC CORP,FIC/FICO,Information Technology,vendor,Application Software,,,FIC/FICO,member_direct,FICO,ticker in index during node life
+10094_0,10094,0,True,,2004-01-02,2024-12-31,SCHWAB CHARLES CORP,SCHWAB CHARLES CORP,SCH/SCHW,Financials,vendor,Investment Banking & Brokerage,,,SCH/SCHW,member_direct,SCHW,ticker in index during node life
+10231_0,10231,0,True,,2004-01-02,2024-12-31,FASTENAL CO,FASTENAL CO,FAST,Industrials,vendor,Trading Companies & Distributors,,,FAST,member_direct,FAST,ticker in index during node life
+10254_0,10254,0,True,,2004-01-02,2007-10-01,MAXIM INTEGRATED PRODUCTS INC,MAXIM INTEGRATED PRODUCTS INC,MXIM,Information Technology,vendor_same_issuer,Semiconductors,,,MXIM,member_direct,MXIM,ticker in index during node life
+10254_1,10254,1,True,,2008-10-09,2021-08-25,MAXIM INTEGRATED PRODUCTS INC,MAXIM INTEGRATED PRODUCTS INC,MXIM,Information Technology,vendor,Semiconductors,,,MXIM,member_direct,MXIM,ticker in index during node life
+10270_0,10270,0,True,,2004-01-02,2007-09-21,FIRST REPUBLIC BANK S F,FIRST REPUBLIC BANK S F,FRC,Financials,vendor_same_issuer,Regional Banks,,,FRC,same_issuer,FRC,First Republic before its 2007 sale and 2010 re-IPO
+10270_1,10270,1,True,,2010-12-10,2023-04-28,FIRST REPUBLIC BANK S F,FIRST REPUBLIC BANK S F,FRC,Financials,vendor,Regional Banks,,,FRC,member_direct,FRC,ticker in index during node life
+10276_0,10276,0,True,,2004-01-02,2024-12-31,AMPHENOL CORP,AMPHENOL CORP,APH,Information Technology,vendor,Electronic Components,,,APH,member_direct,APH,ticker in index during node life
+10319_0,10319,0,True,,2004-01-02,2024-05-02,PIONEER NATURAL RESOURCES CO,PIONEER NATURAL RESOURCES CO,PXD,Energy,vendor,Oil & Gas Exploration & Production,,,PXD,member_direct,PXD,ticker in index during node life
+10364_0,10364,0,True,,2004-01-02,2024-12-31,M G M RESORTS INTERNATIONAL,M G M RESORTS INTERNATIONAL,MGG/MGM,Consumer Discretionary,vendor,Casinos & Gaming,,,MGG/MGM,member_direct,MGM,ticker in index during node life
+10400_0,10400,0,True,,2004-01-02,2024-12-31,WASTE MANAGEMENT INC,WASTE MANAGEMENT INC,WMI/WM,Industrials,vendor,Environmental & Facilities Services,,,WM/WMI,member_direct,WM,ticker in index during node life
+10437_0,10437,0,True,,2004-01-02,2024-12-31,SCRIPPS E W CO,SCRIPPS E W CO,SSP,Communication Services,vendor,,Consumer Discretionary,,SSP,member_direct,SSP,ticker in index during node life
+10477_0,10477,0,True,,2004-01-02,2024-12-31,FREEPORT MCMORAN COPPER & GOLD,FREEPORT MCMORAN COPPER & GOLD,FCX,Materials,vendor,Copper,,,FCX,member_direct,FCX,ticker in index during node life
+10502_0,10502,0,True,,2004-01-02,2024-12-31,O D P CORP,O D P CORP,ODP,Consumer Discretionary,vendor,Homefurnishing Retail,,,ODP,member_direct,ODP,ticker in index during node life
+10520_0,10520,0,True,,2004-01-02,2013-09-10,B M C SOFTWARE INC,B M C SOFTWARE INC,BMC,Information Technology,vendor,,,,BMC,member_direct,BMC,ticker in index during node life
+10664_0,10664,0,True,,2004-01-02,2024-12-31,BERKLEY W R CORP,BERKLEY W R CORP,BER/WRB,Financials,vendor,Property & Casualty Insurance,,,BER/WRB,member_direct,WRB,ticker in index during node life
+10665_0,10665,0,True,,2004-01-02,2024-12-31,CINCINNATI FINANCIAL CORP,CINCINNATI FINANCIAL CORP,CINF,Financials,vendor,Property & Casualty Insurance,,,CINF,member_direct,CINF,ticker in index during node life
+10740_0,10740,0,True,,2004-01-02,2024-12-31,DEVON ENERGY CORP,DEVON ENERGY CORP,DVN,Energy,vendor,Oil & Gas Exploration & Production,,,DVN,member_direct,DVN,ticker in index during node life
+10757_0,10757,0,True,,2004-01-02,2024-12-31,LABCORP HOLDINGS INC,LABCORP HOLDINGS INC,LH,Health Care,vendor,Health Care Services,,,LH,member_direct,LH,ticker in index during node life
+10795_0,10795,0,True,,2012-10-15,2024-12-31,WORKDAY INC,WORKDAY INC,WDAY,Information Technology,vendor,Application Software,,,WDAY,member_direct,WDAY,ticker in index during node life
+10883_0,10883,0,True,,2004-01-02,2006-11-30,NORTH FORK BANCORPORATION NY INC,NORTH FORK BANCORPORATION NY INC,NFB,Financials,vendor,,,,NFB,member_direct,NFB,ticker in index during node life
+10888_0,10888,0,True,,2004-01-02,2010-07-07,FEDERAL HOME LOAN MORTGAGE CORP,FEDERAL HOME LOAN MORTGAGE CORP,FRE,Financials,vendor,,,,FRE,member_alias,FMCC,Freddie Mac (vendor ticker FRE)
+10913_0,10913,0,True,,2004-01-02,2024-12-31,VALERO ENERGY CORP,VALERO ENERGY CORP,VLO,Energy,vendor,Oil & Gas Refining & Marketing,,,VLO,member_direct,VLO,ticker in index during node life
+10922_0,10922,0,True,,2004-01-02,2024-12-31,IDEX CORP,IDEX CORP,IEX,Industrials,vendor,Industrial Machinery & Supplies & Components,,,IEX,member_direct,IEX,ticker in index during node life
+11026_0,11026,0,True,,2004-01-02,2024-12-31,BIO TECHNE CORP,BIO TECHNE CORP,TECH,Health Care,vendor,Life Sciences Tools & Services,,,TECH,member_direct,TECH,ticker in index during node life
+11029_0,11029,0,True,,2004-01-02,2024-12-31,BROWN & BROWN INC,BROWN & BROWN INC,BRO,Financials,vendor,Insurance Brokers,,,BRO,member_direct,BRO,ticker in index during node life
+11085_0,11085,0,True,,2004-11-16,2024-12-31,SIGNET JEWELERS LTD,SIGNET JEWELERS LTD,SIG,Consumer Discretionary,vendor,Homefurnishing Retail,,,SIG,member_direct,SIG,ticker in index during node life
+11086_0,11086,0,True,,2004-01-02,2017-09-12,STAPLES INC,STAPLES INC,SPLS,Consumer Discretionary,vendor,Homefurnishing Retail,,,SPLS,member_direct,SPLS,ticker in index during node life
+11091_0,11091,0,False,never S&P 500 member (membership history),2009-10-21,2016-12-22,AVIVA PLC,AVIVA PLC,AV,Financials,vendor,Communications Equipment,,,AV,never_member,,no ticker of this node is in the index during its life
+11112_0,11112,0,True,,2004-01-02,2016-02-19,PLUM CREEK TIMBER CO INC,PLUM CREEK TIMBER CO INC,PCL,Financials,vendor,,,,PCL,member_direct,PCL,ticker in index during node life
+11145_0,11145,0,True,,2004-01-02,2024-12-31,GEN DIGITAL INC,GEN DIGITAL INC,SYMC/NLOK/GEN,Information Technology,vendor,Systems Software,,,GEN/NLOK/SYMC,member_direct,GEN,ticker in index during node life
+11169_0,11169,0,True,,2013-01-03,2024-12-31,ABBVIE INC,ABBVIE INC,ABBV,Health Care,vendor,Biotechnology,,,ABBV,member_direct,ABBV,ticker in index during node life
+11203_0,11203,0,True,,2004-01-02,2022-04-01,PEOPLES UNITED FINANCIAL INC,PEOPLES UNITED FINANCIAL INC,PBCT,Financials,vendor,Regional Banks,,,PBCT,member_direct,PBCT,ticker in index during node life
+11246_0,11246,0,True,,2004-01-02,2024-12-31,EOG RESOURCES INC,EOG RESOURCES INC,EOG,Energy,vendor,Oil & Gas Exploration & Production,,,EOG,member_direct,EOG,ticker in index during node life
+11365_0,11365,0,True,,2004-01-02,2024-12-31,ELECTRONIC ARTS INC,ELECTRONIC ARTS INC,ERTS/EA,Communication Services,vendor,Interactive Home Entertainment,Information Technology,,EA/ERTS,member_direct,EA,ticker in index during node life
+11645_0,11645,0,True,,2004-01-02,2007-10-01,SOLECTRON CORP,SOLECTRON CORP,SLR,Information Technology,vendor,Technology Distributors,,,SLR,member_direct,SLR,ticker in index during node life
+11650_0,11650,0,True,,2004-01-02,2023-03-10,S V B FINANCIAL GROUP,S V B FINANCIAL GROUP,SIVB,Financials,vendor,Diversified Banks,,,SIVB,member_direct,SIVB,ticker in index during node life
+11655_0,11655,0,True,,2004-01-02,2009-01-29,SOVEREIGN BANCORP INC,SOVEREIGN BANCORP INC,SOV,Financials,vendor,,,,SOV,member_direct,SOV,ticker in index during node life
+11727_0,11727,0,True,,2004-01-02,2024-12-31,VENTAS INC,VENTAS INC,VTR,Real Estate,vendor,Health Care REITs,,,VTR,member_direct,VTR,ticker in index during node life
+11924_0,11924,0,True,,2007-04-20,2024-12-31,T MOBILE U S INC,T MOBILE U S INC,PCS/TMUS,Communication Services,vendor,Wireless Telecommunication Services,Telecommunication Services,,PCS/TMUS,member_direct,TMUS,ticker in index during node life
+11976_0,11976,0,True,,2004-01-02,2004-11-02,NEWS CORP,NEWS CORP,NWS/NWSA,Communication Services,vendor_same_issuer,Publishing,Consumer Discretionary,,NWS,same_issuer,NWSA,News Corp 2004 listing
+11976_1,11976,1,True,,2008-12-29,2024-12-31,NEWS CORP,NEWS CORP,NWS/NWSA,Communication Services,vendor,Publishing,Consumer Discretionary,,NWS/NWSA,member_direct,NWS,ticker in index during node life
+12210_0,12210,0,True,,2011-01-03,2024-12-31,P T C INC,P T C INC,PTC/PMTC,Information Technology,vendor,Application Software,,1.0,PMTC/PTC,member_direct,PTC,ticker in index during node life
+12271_0,12271,0,True,,2013-11-08,2022-10-27,TWITTER INC,TWITTER INC,TWTR,Communication Services,vendor,Interactive Media & Services,Information Technology,,TWTR,member_direct,TWTR,ticker in index during node life
+12281_0,12281,0,True,,2004-01-02,2011-07-05,NFT Ltd,Marshall & Ilsley (MI),MI/TKAT,Financials,manual,,,,MI,member_direct,MI,ticker in index during node life
+12281_1,12281,1,False,never S&P 500 member (membership history),2017-03-23,2024-12-31,NFT Ltd,NFT Ltd,MI/TKAT,Communication Services,vendor,Interactive Media & Services,Information Technology,,MI/TKAT,never_member,,no ticker of this node is in the index during its life
+12316_0,12316,0,True,,2011-01-05,2012-05-21,MARCUS & MILLICHAP INC,Motorola Mobility (MMI),MMI,Information Technology,manual,,,,MMI,member_direct,MMI,ticker in index during node life
+12316_1,12316,1,False,never S&P 500 member (membership history),2013-11-01,2024-12-31,MARCUS & MILLICHAP INC,MARCUS & MILLICHAP INC,MMI,Real Estate,vendor,Real Estate Services,,,MMI,never_member,,no ticker of this node is in the index during its life
+12375_0,12375,0,False,never S&P 500 member (membership history),2004-01-02,2019-07-05,TELECOM ITALIA S P A,TELECOM ITALIA S P A,TI,Communication Services,vendor,,Telecommunication Services,,TI,never_member,,no ticker of this node is in the index during its life
+12720_0,12720,0,True,,2014-04-16,2024-12-31,PAYCOM SOFTWARE INC,PAYCOM SOFTWARE INC,PAYC,Industrials,vendor,Research & Consulting Services,,,PAYC,member_direct,PAYC,ticker in index during node life
+12778_0,12778,0,True,,2014-08-01,2024-12-17,CATALENT INC,CATALENT INC,CTLT,Health Care,vendor,Pharmaceuticals,,,CTLT,member_direct,CTLT,ticker in index during node life
+12780_0,12780,0,False,non-S&P prior ticker holder: Keystone Automotive Industries (KEYS); acquired by LKQ Oct 2007,2004-01-02,2007-10-12,,,,,,,,,,,,
+12780_1,12780,1,True,,2014-11-04,2024-12-31,KEYSIGHT TECHNOLOGIES INC,KEYSIGHT TECHNOLOGIES INC,KEYS,Information Technology,vendor,Electronic Equipment & Instruments,,,KEYS,member_direct,KEYS,ticker in index during node life
+12844_0,12844,0,True,,2004-01-02,2024-12-31,COTERRA ENERGY INC,COTERRA ENERGY INC,COG/CTRA,Energy,vendor,Oil & Gas Exploration & Production,,1.0,COG/CTRA,member_direct,COG,ticker in index during node life
+12880_0,12880,0,True,,2014-08-01,2024-12-31,SYNCHRONY FINANCIAL,SYNCHRONY FINANCIAL,SYF,Financials,vendor,Consumer Finance,,,SYF,member_direct,SYF,ticker in index during node life
+12901_0,12901,0,False,non-S&P prior ticker holder: Lightbridge / Authorize.Net Holdings (LTBG/ANET); acquired by CyberSource Nov 2007,2004-01-02,2007-11-01,,,,,,,,,,,,
+12901_1,12901,1,True,,2014-06-09,2024-12-31,ARISTA NETWORKS INC,ARISTA NETWORKS INC,LTBG/ANET,Information Technology,vendor,Communications Equipment,,,ANET,member_direct,ANET,ticker in index during node life
+12912_0,12912,0,True,,2004-01-02,2024-12-31,CISCO SYSTEMS INC,CISCO SYSTEMS INC,CSCO,Information Technology,vendor,Communications Equipment,,,CSCO,member_direct,CSCO,ticker in index during node life
+12951_0,12951,0,True,,2004-01-02,2024-12-31,HOLOGIC INC,HOLOGIC INC,HOLX,Health Care,vendor,Health Care Equipment,,,HOLX,member_direct,HOLX,ticker in index during node life
+12971_0,12971,0,False,never S&P 500 member (membership history),2014-08-05,2015-12-17,PARAGON OFFSHORE PLC,PARAGON OFFSHORE PLC,PGN,Energy,vendor,Electric Utilities,,,PGN,never_member,,no ticker of this node is in the index during its life
+13251_0,13251,0,False,never S&P 500 member (membership history),2004-01-02,2005-06-13,CAESARS ENTERTAINMENT INC DE,CAESARS ENTERTAINMENT INC DE,PPE/CZR,Consumer Discretionary,vendor_same_issuer,Casinos & Gaming,,,CZR/PPE,never_member,,no ticker of this node is in the index during its life
+13251_1,13251,1,True,,2012-02-09,2024-12-31,CAESARS ENTERTAINMENT INC DE,CAESARS ENTERTAINMENT INC DE,PPE/CZR,Consumer Discretionary,vendor,Casinos & Gaming,,,CZR,member_direct,CZR,ticker in index during node life
+13259_0,13259,0,True,,2014-09-25,2024-12-31,CITIZENS FINANCIAL GROUP INC,CITIZENS FINANCIAL GROUP INC,CFG,Financials,vendor,Regional Banks,,,CFG,member_direct,CFG,ticker in index during node life
+13369_0,13369,0,True,,2004-01-02,2008-12-05,ALLIED WASTE INDUSTRIES INC,ALLIED WASTE INDUSTRIES INC,AW,Industrials,vendor,,,,AW,member_direct,AW,ticker in index during node life
+13414_0,13414,0,True,,2004-01-02,2006-11-17,H C A HEALTHCARE INC,H C A HEALTHCARE INC,HCA,Health Care,vendor_same_issuer,Health Care Facilities,,,HCA,member_direct,HCA,ticker in index during node life
+13414_1,13414,1,True,,2011-03-11,2024-12-31,H C A HEALTHCARE INC,H C A HEALTHCARE INC,HCA,Health Care,vendor,Health Care Facilities,,,HCA,member_direct,HCA,ticker in index during node life
+13435_0,13435,0,True,,2004-01-02,2022-02-11,XILINX INC,XILINX INC,XLNX,Information Technology,vendor,Semiconductors,,,XLNX,member_direct,XLNX,ticker in index during node life
+13466_0,13466,0,True,,2004-01-02,2016-04-01,CRONOS GROUP INC,Cameron International (CAM),CAM/CRON,Energy,manual,,,,CAM,member_direct,CAM,ticker in index during node life
+13466_1,13466,1,False,never S&P 500 member (membership history),2018-02-28,2024-12-31,CRONOS GROUP INC,CRONOS GROUP INC,CAM/CRON,Health Care,vendor,Industrial Machinery & Supplies & Components,,,CRON,never_member,,no ticker of this node is in the index during its life
+13533_0,13533,0,True,,2004-01-02,2005-12-22,GREENPOWER MOTOR CO INC,Georgia-Pacific (GP),GP,Materials,manual,,,,GP,member_direct,GP,ticker in index during node life
+13533_1,13533,1,False,never S&P 500 member (membership history),2020-08-31,2024-12-31,GREENPOWER MOTOR CO INC,GREENPOWER MOTOR CO INC,GP,Industrials,vendor,,,,GP,never_member,,no ticker of this node is in the index during its life
+13545_0,13545,0,True,,2004-01-02,2008-11-07,CHEMOURS CO,Circuit City (CC),CC,Consumer Discretionary,manual,,,,CC,member_alias,CCTYQ,Circuit City
+13545_1,13545,1,False,never S&P 500 member (membership history),2015-07-02,2024-12-31,CHEMOURS CO,CHEMOURS CO,CC,Materials,vendor,,,,CC,never_member,,no ticker of this node is in the index during its life
+13569_0,13569,0,True,,2004-01-02,2024-12-31,TRIMBLE INC,TRIMBLE INC,TRMB,Information Technology,vendor,Application Software,,,TRMB,member_direct,TRMB,ticker in index during node life
+13652_0,13652,0,True,,2015-04-02,2024-12-31,GODADDY INC,GODADDY INC,GDDY,Information Technology,vendor,Internet Services & Infrastructure,,,GDDY,member_direct,GDDY,ticker in index during node life
+13678_0,13678,0,True,,2015-03-27,2024-12-31,SOLAREDGE TECHNOLOGIES INC,SOLAREDGE TECHNOLOGIES INC,SEDG,Information Technology,vendor,Semiconductor Materials & Equipment,,,SEDG,member_direct,SEDG,ticker in index during node life
+13723_0,13723,0,True,,2015-04-17,2024-12-31,ETSY INC,ETSY INC,ETSY,Consumer Discretionary,vendor,,,,ETSY,member_direct,ETSY,ticker in index during node life
+13815_0,13815,0,True,,2004-01-02,2008-06-30,CONSOL COAL RESOURCES LP,Countrywide Financial (CFC),CFC/CNXC/CCR,Financials,manual,,,,CFC,member_direct,CFC,ticker in index during node life
+13815_1,13815,1,False,never S&P 500 member (membership history),2015-07-02,2020-12-29,CONSOL COAL RESOURCES LP,CONSOL COAL RESOURCES LP,CFC/CNXC/CCR,Energy,vendor,Diversified Metals & Mining,,,CCR/CNXC,never_member,,no ticker of this node is in the index during its life
+13819_0,13819,0,True,,2018-04-27,2024-12-31,DAYFORCE INC,DAYFORCE INC,CDAY/DAY,Industrials,vendor,Research & Consulting Services,,,CDAY/DAY,member_direct,CDAY,ticker in index during node life
+13839_0,13839,0,True,,2004-01-02,2005-12-30,M B N A CORP,M B N A CORP,KRB,Financials,vendor,,,,KRB,member_direct,KRB,ticker in index during node life
+13857_0,13857,0,False,never S&P 500 member (membership history),2015-05-08,2024-12-31,ATYR PHARMA INC,ATYR PHARMA INC,LIFE/ATYR,Health Care,vendor,Insurance Brokers,,,ATYR/LIFE,never_member,,no ticker of this node is in the index during its life
+13928_0,13928,0,True,,2004-01-02,2024-12-31,AUTOZONE INC,AUTOZONE INC,AZO,Consumer Discretionary,vendor,Automotive Retail,,,AZO,member_direct,AZO,ticker in index during node life
+13931_0,13931,0,True,,2004-01-02,2024-12-31,REGENERON PHARMACEUTICALS INC,REGENERON PHARMACEUTICALS INC,REGN,Health Care,vendor,Biotechnology,,,REGN,member_direct,REGN,ticker in index during node life
+13939_0,13939,0,True,,2015-07-06,2016-06-30,COLUMBIA PIPELINE GROUP INC,COLUMBIA PIPELINE GROUP INC,CPGX,Energy,vendor,Oil & Gas Storage & Transportation,,,CPGX,member_direct,CPGX,ticker in index during node life
+13952_0,13952,0,True,,2004-01-02,2013-05-06,COVENTRY HEALTH CARE INC,COVENTRY HEALTH CARE INC,CVH,Health Care,vendor,Managed Health Care,,,CVH,member_direct,CVH,ticker in index during node life
+13973_0,13973,0,True,,2004-01-02,2016-01-14,P M C SIERRA INC,P M C SIERRA INC,PMCS,Information Technology,vendor,,,,PMCS,member_direct,PMCS,ticker in index during node life
+13975_0,13975,0,True,,2004-01-02,2011-10-13,CEPHALON INC,CEPHALON INC,CEPH,Health Care,vendor,Biotechnology,,,CEPH,member_direct,CEPH,ticker in index during node life
+13997_0,13997,0,True,,2004-01-02,2024-12-31,UNITED STATES STEEL CORP,UNITED STATES STEEL CORP,X,Materials,vendor,Steel,,,X,member_direct,X,ticker in index during node life
+14002_0,14002,0,False,never S&P 500 member (membership history),2015-06-18,2024-05-17,ALPINE IMMUNE SCIENCES INC,ALPINE IMMUNE SCIENCES INC,NVLS/ALPN,Health Care,vendor,Semiconductor Materials & Equipment,,,ALPN/NVLS,never_member,,no ticker of this node is in the index during its life
+14020_0,14020,0,True,,2004-01-02,2014-04-08,JONES GROUP INC,JONES GROUP INC,JNY,Consumer Discretionary,vendor,"Apparel, Accessories & Luxury Goods",,,JNY,member_direct,JNY,ticker in index during node life
+14043_0,14043,0,True,,2004-01-02,2011-05-10,Virtus Diversified Income & Convertible Fund,Alberto-Culver (ACV),ACV,Consumer Staples,manual,,,,ACV,member_direct,ACV,ticker in index during node life
+14043_1,14043,1,False,closed-end fund,2015-05-26,2024-12-31,,,,,,,,,,,,
+14106_0,14106,0,True,,2004-01-02,2024-12-31,I D E X X LABORATORIES INC,I D E X X LABORATORIES INC,IDXX,Health Care,vendor,Health Care Equipment,,,IDXX,member_direct,IDXX,ticker in index during node life
+14113_0,14113,0,True,,2004-01-02,2024-12-31,A E S CORP,A E S CORP,AES,Utilities,vendor,Independent Power Producers & Energy Traders,,,AES,member_direct,AES,ticker in index during node life
+14181_0,14181,0,True,,2004-01-02,2024-12-31,VERTEX PHARMACEUTICALS INC,VERTEX PHARMACEUTICALS INC,VRTX,Health Care,vendor,Biotechnology,,,VRTX,member_direct,VRTX,ticker in index during node life
+14206_0,14206,0,True,,2004-01-02,2024-12-31,MGIC INVESTMENT CORP,MGIC INVESTMENT CORP,MTG,Financials,vendor,,,,MTG,member_direct,MTG,ticker in index during node life
+14231_0,14231,0,True,,2004-01-02,2024-12-31,ZEBRA TECHNOLOGIES CORP,ZEBRA TECHNOLOGIES CORP,ZBRA,Information Technology,vendor,Electronic Equipment & Instruments,,,ZBRA,member_direct,ZBRA,ticker in index during node life
+14268_0,14268,0,True,,2004-01-02,2024-12-31,BIOGEN INC,BIOGEN INC,BIIB,Health Care,vendor,Biotechnology,,,BIIB,member_direct,BIIB,ticker in index during node life
+14312_0,14312,0,False,never S&P 500 member (membership history),2015-07-17,2022-06-24,JUPAI HOLDINGS LTD,JUPAI HOLDINGS LTD,JP,Financials,vendor,,,,JP,never_member,,no ticker of this node is in the index during its life
+14355_0,14355,0,True,,2015-07-21,2024-12-31,PAYPAL HOLDINGS INC,PAYPAL HOLDINGS INC,PYPL,Financials,vendor,Transaction & Payment Processing Services,,,PYPL,member_direct,PYPL,ticker in index during node life
+14356_0,14356,0,True,,2004-01-02,2024-12-31,OLD DOMINION FREIGHT LINE INC,OLD DOMINION FREIGHT LINE INC,ODFL,Industrials,vendor,Cargo Ground Transportation,,,ODFL,member_direct,ODFL,ticker in index during node life
+14437_0,14437,0,True,,2004-01-02,2024-12-31,KIMCO REALTY CORP,KIMCO REALTY CORP,KIM,Real Estate,vendor,Retail REITs,,,KIM,member_direct,KIM,ticker in index during node life
+14480_0,14480,0,True,,2004-01-02,2024-12-31,PERRIGO CO PLC,PERRIGO CO PLC,PRGO,Health Care,vendor,Pharmaceuticals,,,PRGO,member_direct,PRGO,ticker in index during node life
+14493_0,14493,0,True,,2004-01-02,2024-12-31,QUALCOMM INC,QUALCOMM INC,QCOM,Information Technology,vendor,Semiconductors,,,QCOM,member_direct,QCOM,ticker in index during node life
+14530_0,14530,0,True,,2004-01-02,2024-12-31,GILEAD SCIENCES INC,GILEAD SCIENCES INC,GILD,Health Care,vendor,Biotechnology,,,GILD,member_direct,GILD,ticker in index during node life
+14540_0,14540,0,True,,2004-01-02,2005-08-12,NEXTEL COMMUNICATIONS INC,NEXTEL COMMUNICATIONS INC,NXTL,Communication Services,vendor,,Telecommunication Services,,NXTL,member_direct,NXTL,ticker in index during node life
+14560_0,14560,0,True,,2004-01-02,2017-08-25,WHOLE FOODS MARKET INC,WHOLE FOODS MARKET INC,WFMI/WFM,Consumer Staples,vendor,Food Retail,,,WFM/WFMI,member_direct,WFM,ticker in index during node life
+14585_0,14585,0,True,,2004-01-02,2024-12-31,ROPER TECHNOLOGIES INC,ROPER TECHNOLOGIES INC,ROP,Information Technology,vendor,Electronic Equipment & Instruments,,,ROP,member_direct,ROP,ticker in index during node life
+14628_0,14628,0,True,,2004-01-02,2024-12-31,SYNOPSYS INC,SYNOPSYS INC,SNPS,Information Technology,vendor,Application Software,,,SNPS,member_direct,SNPS,ticker in index during node life
+14669_0,14669,0,True,,2004-01-02,2005-07-01,"VIRTUS INVESTMENT PARTNERS, INC.",Veritas Software (VRTS),VRTS,Information Technology,manual,,,,VRTS,member_direct,VRTS,ticker in index during node life
+14669_1,14669,1,False,never S&P 500 member (membership history),2009-01-05,2024-12-31,"VIRTUS INVESTMENT PARTNERS, INC.","VIRTUS INVESTMENT PARTNERS, INC.",VRTS,Financials,vendor,,,,VRTS,never_member,,no ticker of this node is in the index during its life
+14730_0,14730,0,True,,2004-01-02,2024-12-31,MOHAWK INDUSTRIES INC,MOHAWK INDUSTRIES INC,MHK,Consumer Discretionary,vendor,Home Furnishings,,,MHK,member_direct,MHK,ticker in index during node life
+14733_0,14733,0,False,non-S&P prior ticker holder: Linens n Things (LIN); taken private Feb 2006,2004-01-02,2006-02-14,,,,,,,,,,,,
+14733_1,14733,1,False,non-S&P prior ticker holder: LIN Media (LIN); merged into Media General Dec 2014,2013-08-01,2014-12-19,,,,,,,,,,,,
+14733_2,14733,2,True,,2018-11-01,2024-12-31,LINDE PLC,LINDE PLC,LIN,Materials,vendor,Industrial Gases,,,LIN,member_direct,LIN,ticker in index during node life
+14757_0,14757,0,True,,2004-01-02,2007-09-24,FIRST DATA CORP,FIRST DATA CORP,FDC,Information Technology,vendor_same_issuer,Systems Software,,,FDC,member_direct,FDC,ticker in index during node life
+14757_1,14757,1,True,,2015-10-16,2019-07-26,FIRST DATA CORP,FIRST DATA CORP,FDC,Information Technology,vendor,Systems Software,,,FDC,same_issuer,FDC,First Data after re-IPO
+14830_0,14830,0,True,,2004-01-02,2024-12-31,BOSTON SCIENTIFIC CORP,BOSTON SCIENTIFIC CORP,BSX,Health Care,vendor,Health Care Equipment,,,BSX,member_direct,BSX,ticker in index during node life
+14834_0,14834,0,True,,2004-01-02,2024-12-31,KOHLS CORP,KOHLS CORP,KSS,Consumer Discretionary,vendor,,,,KSS,member_direct,KSS,ticker in index during node life
+14873_0,14873,0,True,,2004-01-02,2024-12-31,D R HORTON INC,D R HORTON INC,DHI,Consumer Discretionary,vendor,Homebuilding,,,DHI,member_direct,DHI,ticker in index during node life
+14884_0,14884,0,True,,2004-01-02,2018-12-20,EXPRESS SCRIPTS HOLDING CO,EXPRESS SCRIPTS HOLDING CO,ESRX,Health Care,vendor,Health Care Services,,,ESRX,member_direct,ESRX,ticker in index during node life
+14929_0,14929,0,True,,2004-01-02,2024-12-31,STARBUCKS CORP,STARBUCKS CORP,SBUX,Consumer Discretionary,vendor,Restaurants,,,SBUX,member_direct,SBUX,ticker in index during node life
+15124_0,15124,0,True,,2004-01-02,2008-07-30,UNITED BREWERIES CO INC,Clear Channel Communications (CCU) to 2008-07; later dates masked,CCU/CU,Consumer Discretionary,manual,,,1.0,CCU,member_direct,CCU,ticker in index during node life
+15148_0,15148,0,True,,2004-01-02,2011-02-28,MCAFEE INC,MCAFEE INC,NET/MFE,Information Technology,vendor,,,,MFE/NET,member_direct,MFE,ticker in index during node life
+15219_0,15219,0,True,,2004-01-02,2024-12-31,PATTERSON COMPANIES INC,PATTERSON COMPANIES INC,PDCO,Health Care,vendor,Health Care Distributors,,,PDCO,member_direct,PDCO,ticker in index during node life
+15328_0,15328,0,True,,2004-01-02,2012-05-24,EMPIRE PETROLEUM CORP,EMPIRE PETROLEUM CORP,EP,Energy,vendor_same_issuer,Oil & Gas Exploration & Production,,,EP,member_direct,EP,ticker in index during node life
+15328_1,15328,1,False,never S&P 500 member (membership history),2022-03-09,2024-12-31,EMPIRE PETROLEUM CORP,EMPIRE PETROLEUM CORP,EP,Energy,vendor,Oil & Gas Exploration & Production,,,EP,never_member,,no ticker of this node is in the index during its life
+15357_0,15357,0,True,,2004-01-02,2024-12-31,MATCH GROUP INC,MATCH GROUP INC,IACI/MTCH,Communication Services,vendor,Interactive Media & Services,Information Technology,,IACI/MTCH,member_direct,MTCH,ticker in index during node life
+15401_0,15401,0,True,,2015-11-03,2024-12-31,HEWLETT PACKARD ENTERPRISE CO,HEWLETT PACKARD ENTERPRISE CO,HPE,Information Technology,vendor,"Technology Hardware, Storage & Peripherals",,,HPE,member_direct,HPE,ticker in index during node life
+15451_0,15451,0,True,,2015-12-01,2018-04-03,C S R A INC,C S R A INC,CSRA,Information Technology,vendor,Application Software,,,CSRA,member_direct,CSRA,ticker in index during node life
+15551_0,15551,0,True,,2016-07-06,2024-12-31,FORTIVE CORP,FORTIVE CORP,FTV,Industrials,vendor,Industrial Machinery & Supplies & Components,,,FTV,member_direct,FTV,ticker in index during node life
+15865_0,15865,0,True,,2004-01-02,2024-12-31,SITE CENTERS CORP,SITE CENTERS CORP,DDR/SITC,Real Estate,vendor,,,,DDR/SITC,member_direct,DDR,ticker in index during node life
+15871_0,15871,0,False,non-S&P prior ticker holder: iMergent / Crexendo (IIG/EXE); earlier marked as Chesapeake in error,2004-01-02,2015-01-12,,,,,,,,,,,,
+15871_1,15871,1,True,,2021-02-11,2024-12-31,EXPAND ENERGY CORP,EXPAND ENERGY CORP,EXE/IIG/CHK,Energy,vendor,Oil & Gas Exploration & Production,,,CHK/EXE,same_issuer,CHK,Chesapeake / Expand Energy after bankruptcy
+15902_0,15902,0,True,,2004-01-02,2020-05-08,ALLERGAN PLC,ALLERGAN PLC,AGN/ACT,Health Care,vendor,Pharmaceuticals,,,ACT/AGN,member_direct,AGN,ticker in index during node life
+15967_0,15967,0,True,,2004-01-02,2024-12-31,INTUIT INC,INTUIT INC,INTU,Information Technology,vendor,Application Software,,,INTU,member_direct,INTU,ticker in index during node life
+15996_0,15996,0,True,,2004-01-02,2024-12-31,MICROCHIP TECHNOLOGY INC,MICROCHIP TECHNOLOGY INC,MCHP,Information Technology,vendor,Semiconductors,,,MCHP,member_direct,MCHP,ticker in index during node life
+16042_0,16042,0,True,,2004-01-02,2024-12-31,CHUBB LTD,CHUBB LTD,CB,Financials,vendor,Property & Casualty Insurance,,,CB,member_direct,CB,ticker in index during node life
+16079_0,16079,0,True,,2004-01-02,2024-12-31,FOSSIL GROUP INC,FOSSIL GROUP INC,FOSL,Consumer Discretionary,vendor,"Apparel, Accessories & Luxury Goods",,,FOSL,member_direct,FOSL,ticker in index during node life
+16080_0,16080,0,True,,2004-01-02,2009-04-15,BROOKFIELD PROPERTY REIT INC,BROOKFIELD PROPERTY REIT INC,GGP/BPR/BPYU,Real Estate,vendor_same_issuer,Retail REITs,,,GGP,member_direct,GGP,ticker in index during node life
+16080_1,16080,1,True,,2010-03-08,2021-07-26,BROOKFIELD PROPERTY REIT INC,BROOKFIELD PROPERTY REIT INC,GGP/BPR/BPYU,Real Estate,vendor,Retail REITs,,,BPR/BPYU/GGP,member_direct,GGP,ticker in index during node life
+16096_0,16096,0,True,,2004-01-02,2024-12-31,SANMINA CORP,SANMINA CORP,SANM,Information Technology,vendor,,,,SANM,member_direct,SANM,ticker in index during node life
+16126_0,16126,0,True,,2004-01-02,2024-12-31,O REILLY AUTOMOTIVE INC,O REILLY AUTOMOTIVE INC,ORLY,Consumer Discretionary,vendor,Automotive Retail,,,ORLY,member_direct,ORLY,ticker in index during node life
+16133_0,16133,0,True,,2004-01-02,2024-12-31,ROYAL CARIBBEAN CRUISES LTD,ROYAL CARIBBEAN CRUISES LTD,RCL,Consumer Discretionary,vendor,"Hotels, Resorts & Cruise Lines",,,RCL,member_direct,RCL,ticker in index during node life
+16136_0,16136,0,True,,2004-01-02,2024-12-31,JABIL INC,JABIL INC,JBL,Information Technology,vendor,Electronic Manufacturing Services,,,JBL,member_direct,JBL,ticker in index during node life
+16171_0,16171,0,True,,2004-01-02,2010-06-25,X T O ENERGY INC,X T O ENERGY INC,XTO,Energy,vendor,Oil & Gas Exploration & Production,,,XTO,member_direct,XTO,ticker in index during node life
+16216_0,16216,0,True,,2004-01-02,2007-10-12,C D W CORP,C D W CORP,CDWC/CDW,Information Technology,vendor_same_issuer,Technology Distributors,,,CDWC,same_issuer,CDW,CDW before its LBO
+16216_1,16216,1,True,,2013-06-28,2024-12-31,C D W CORP,C D W CORP,CDWC/CDW,Information Technology,vendor,Technology Distributors,,,CDW,member_direct,CDW,ticker in index during node life
+16233_0,16233,0,True,,2004-01-02,2024-12-31,TRANSOCEAN LTD,TRANSOCEAN LTD,RIG,Energy,vendor,Oil & Gas Drilling,,,RIG,member_direct,RIG,ticker in index during node life
+16237_0,16237,0,True,,2004-01-02,2024-12-31,ALLSTATE CORP,ALLSTATE CORP,ALL,Financials,vendor,Property & Casualty Insurance,,,ALL,member_direct,ALL,ticker in index during node life
+16324_0,16324,0,True,,2004-01-02,2021-05-13,FLIR SYSTEMS INC,FLIR SYSTEMS INC,FLIR,Information Technology,vendor,Electronic Components,,,FLIR,member_direct,FLIR,ticker in index during node life
+16412_0,16412,0,True,,2004-01-02,2024-12-31,CAMDEN PROPERTY TRUST,CAMDEN PROPERTY TRUST,CPT,Real Estate,vendor,Multi-Family Residential REITs,,,CPT,member_direct,CPT,ticker in index during node life
+16428_0,16428,0,True,,2004-01-02,2015-03-11,PETSMART INC,PETSMART INC,PETM,Consumer Discretionary,vendor,Homefurnishing Retail,,,PETM,member_direct,PETM,ticker in index during node life
+16481_0,16481,0,True,,2004-01-02,2024-12-31,EQUITY RESIDENTIAL,EQUITY RESIDENTIAL,EQR,Real Estate,vendor,Multi-Family Residential REITs,,,EQR,member_direct,EQR,ticker in index during node life
+16487_0,16487,0,True,,2004-01-02,2024-12-31,BORGWARNER INC,BORGWARNER INC,BWA,Consumer Discretionary,vendor,Automobile Components,,,BWA,member_direct,BWA,ticker in index during node life
+16521_0,16521,0,True,,2016-11-11,2024-12-31,LAMB WESTON HOLDINGS INC,LAMB WESTON HOLDINGS INC,LW,Consumer Staples,vendor,Packaged Foods & Meats,,,LW,member_direct,LW,ticker in index during node life
+16569_0,16569,0,True,,2018-07-11,2024-12-31,KEURIG DR PEPPER INC,KEURIG DR PEPPER INC,KDP,Consumer Staples,vendor,Soft Drinks & Non-alcoholic Beverages,,,KDP,member_direct,KDP,ticker in index during node life
+16608_0,16608,0,True,,2004-01-02,2024-12-31,MARRIOTT INTERNATIONAL INC,MARRIOTT INTERNATIONAL INC,MAR,Consumer Discretionary,vendor,"Hotels, Resorts & Cruise Lines",,,MAR,member_direct,MAR,ticker in index during node life
+16667_0,16667,0,True,,2004-01-02,2024-12-31,DECKERS OUTDOOR CORP,DECKERS OUTDOOR CORP,DECK,Consumer Discretionary,vendor,Footwear,,,DECK,member_direct,DECK,ticker in index during node life
+16722_0,16722,0,True,,2004-01-02,2006-01-03,MERCURY INTERACTIVE CORP,MERCURY INTERACTIVE CORP,MERQ,Information Technology,vendor,,,,MERQ,member_direct,MERQ,ticker in index during node life
+16725_0,16725,0,True,,2004-01-02,2024-12-31,REGENCY CENTERS CORP,REGENCY CENTERS CORP,REG,Real Estate,vendor,Retail REITs,,,REG,member_direct,REG,ticker in index during node life
+16744_0,16744,0,True,,2004-01-02,2024-12-31,INCYTE CORP,INCYTE CORP,INCY,Health Care,vendor,Biotechnology,,,INCY,member_direct,INCY,ticker in index during node life
+16760_0,16760,0,True,,2004-01-02,2024-12-31,URBAN OUTFITTERS INC,URBAN OUTFITTERS INC,URBN,Consumer Discretionary,vendor,Home Improvement Retail,,,URBN,member_direct,URBN,ticker in index during node life
+16777_0,16777,0,True,,2004-01-02,2019-02-13,NEWFIELD EXPLORATION CO,NEWFIELD EXPLORATION CO,NFX,Energy,vendor,Oil & Gas Exploration & Production,,,NFX,member_direct,NFX,ticker in index during node life
+16807_0,16807,0,True,,2004-01-02,2024-12-31,VIAVI SOLUTIONS INC,VIAVI SOLUTIONS INC,JDSU/VIAV,Information Technology,vendor,Communications Equipment,,,JDSU/VIAV,member_direct,VIAV,ticker in index during node life
+16873_0,16873,0,True,,2004-01-02,2007-10-16,GATEWAY INC,GATEWAY INC,GTW,Information Technology,vendor,,,,GTW,member_direct,GTW,ticker in index during node life
+16905_0,16905,0,True,,2004-01-02,2024-12-31,SIMON PROPERTY GROUP INC,SIMON PROPERTY GROUP INC,SPG,Real Estate,vendor,Retail REITs,,,SPG,member_direct,SPG,ticker in index during node life
+16907_0,16907,0,True,,2004-01-02,2024-12-31,EASTMAN CHEMICAL CO,EASTMAN CHEMICAL CO,EMN,Materials,vendor,Specialty Chemicals,,,EMN,member_direct,EMN,ticker in index during node life
+17072_0,17072,0,True,,2004-01-02,2024-12-31,MID AMERICA APT COMMUNITIES INC,MID AMERICA APT COMMUNITIES INC,MAA,Real Estate,vendor,Multi-Family Residential REITs,,,MAA,member_direct,MAA,ticker in index during node life
+17141_0,17141,0,True,,2004-01-02,2024-12-31,MARTIN MARIETTA MATERIALS INC,MARTIN MARIETTA MATERIALS INC,MLM,Materials,vendor,Construction Materials,,,MLM,member_direct,MLM,ticker in index during node life
+17143_0,17143,0,True,,2004-01-02,2024-12-31,TRACTOR SUPPLY CO,TRACTOR SUPPLY CO,TSCO,Consumer Discretionary,vendor,Other Specialty Retail,,,TSCO,member_direct,TSCO,ticker in index during node life
+17151_0,17151,0,True,,2004-01-02,2024-12-31,ALBEMARLE CORP,ALBEMARLE CORP,ALB,Materials,vendor,Specialty Chemicals,,,ALB,member_direct,ALB,ticker in index during node life
+17176_0,17176,0,True,,2004-01-02,2016-08-16,QLOGIC CORP,QLOGIC CORP,QLGC,Information Technology,vendor,,,,QLGC,member_direct,QLGC,ticker in index during node life
+17180_0,17180,0,True,,2004-01-02,2024-12-31,INVESCO LTD,INVESCO LTD,AVZ/IVZ,Financials,vendor,Asset Management & Custody Banks,,,AVZ/IVZ,member_direct,IVZ,ticker in index during node life
+17210_0,17210,0,True,,2004-01-02,2024-12-31,MACERICH CO,MACERICH CO,MAC,Real Estate,vendor,,,,MAC,member_direct,MAC,ticker in index during node life
+17214_0,17214,0,True,,2004-01-02,2024-12-31,AVALONBAY COMMUNITIES INC,AVALONBAY COMMUNITIES INC,AVB,Real Estate,vendor,Multi-Family Residential REITs,,,AVB,member_direct,AVB,ticker in index during node life
+17230_0,17230,0,True,,2004-01-02,2024-12-31,COPART INC,COPART INC,CPRT,Industrials,vendor,Diversified Support Services,,,CPRT,member_direct,CPRT,ticker in index during node life
+17269_0,17269,0,True,,2004-01-02,2020-03-12,A K STEEL HOLDING CORP,A K STEEL HOLDING CORP,AKS,Materials,vendor,Steel,,,AKS,member_direct,AKS,ticker in index during node life
+17282_0,17282,0,True,,2004-01-02,2024-12-31,PROLOGIS,PROLOGIS,PLD,Real Estate,vendor,Industrial REITs,,,PLD,member_direct,PLD,ticker in index during node life
+17296_0,17296,0,True,,2017-02-02,2024-12-31,INVITATION HOMES INC,INVITATION HOMES INC,INVH,Real Estate,vendor,Single-Family Residential REITs,,,INVH,member_direct,INVH,ticker in index during node life
+17348_0,17348,0,True,,2004-01-02,2024-12-31,INGERSOLL RAND INC,INGERSOLL RAND INC,IR,Industrials,vendor,Industrial Machinery & Supplies & Components,,,IR,member_direct,IR,ticker in index during node life
+17367_0,17367,0,True,,2004-01-02,2008-09-17,LEHMAN BROTHERS HOLDINGS INC,LEHMAN BROTHERS HOLDINGS INC,LEH,Financials,vendor,Investment Banking & Brokerage,,,LEH,member_alias,LEHMQ,Lehman Brothers
+17372_0,17372,0,True,,2004-01-02,2024-12-31,NEKTAR THERAPEUTICS,NEKTAR THERAPEUTICS,NKTR,Health Care,vendor,Pharmaceuticals,,,NKTR,member_direct,NKTR,ticker in index during node life
+17455_0,17455,0,True,,2004-01-02,2024-12-31,PENN ENTERTAINMENT INC,PENN ENTERTAINMENT INC,PENN,Consumer Discretionary,vendor,Casinos & Gaming,,,PENN,member_direct,PENN,ticker in index during node life
+17476_0,17476,0,True,,2004-01-02,2024-12-31,ESSEX PROPERTY TRUST INC,ESSEX PROPERTY TRUST INC,ESS,Real Estate,vendor,Multi-Family Residential REITs,,,ESS,member_direct,ESS,ticker in index during node life
+17589_0,17589,0,True,,2004-01-02,2024-12-31,APARTMENT INVESTMENT & MGMT CO,APARTMENT INVESTMENT & MGMT CO,AIV,Real Estate,vendor,,,,AIV,member_direct,AIV,ticker in index during node life
+17710_0,17710,0,True,,2004-01-02,2010-02-05,AFFILIATED COMPUTER SERVICES INC,AFFILIATED COMPUTER SERVICES INC,ACS,Information Technology,vendor,,,,ACS,member_direct,ACS,ticker in index during node life
+17778_0,17778,0,True,,2004-01-02,2024-12-31,REALTY INCOME CORP,REALTY INCOME CORP,O,Real Estate,vendor,Retail REITs,,,O,member_direct,O,ticker in index during node life
+17836_0,17836,0,True,,2004-01-02,2024-12-31,TECHNIPFMC PLC,TECHNIPFMC PLC,FTI,Energy,vendor,Oil & Gas Equipment & Services,,,FTI,member_direct,FTI,ticker in index during node life
+17861_0,17861,0,True,,2004-01-02,2024-12-31,CAPITAL ONE FINANCIAL CORP,CAPITAL ONE FINANCIAL CORP,COF,Financials,vendor,Consumer Finance,,,COF,member_direct,COF,ticker in index during node life
+17916_0,17916,0,True,,2004-01-02,2017-02-01,APOLLO EDUCATION GROUP INC,APOLLO EDUCATION GROUP INC,APOL,Consumer Discretionary,vendor,Education Services,,,APOL,member_direct,APOL,ticker in index during node life
+17939_0,17939,0,True,,2004-01-02,2006-04-21,GUIDANT CORP,GUIDANT CORP,GDT,Health Care,vendor,,,,GDT,member_direct,GDT,ticker in index during node life
+18110_0,18110,0,True,,2004-01-02,2007-03-21,CAREMARK RX INC,CAREMARK RX INC,CMX,Health Care,vendor,,,,CMX,member_direct,CMX,ticker in index during node life
+18129_0,18129,0,True,,2004-01-02,2024-12-31,DOLLAR TREE INC,DOLLAR TREE INC,DLTR,Consumer Staples,vendor,Consumer Staples Merchandise Retail,,,DLTR,member_direct,DLTR,ticker in index during node life
+18178_0,18178,0,True,,2009-12-14,2024-12-31,CENCORA INC,CENCORA INC,COR/ABC,Health Care,vendor,Health Care Distributors,,2.0,ABC/COR,member_direct,ABC,ticker in index during node life
+18246_0,18246,0,True,,2017-08-08,2024-12-31,BRIGHTHOUSE FINANCIAL INC,BRIGHTHOUSE FINANCIAL INC,BHF,Financials,vendor,Life & Health Insurance,,,BHF,member_direct,BHF,ticker in index during node life
+18281_0,18281,0,True,,2004-01-02,2024-12-31,DARDEN RESTAURANTS INC,DARDEN RESTAURANTS INC,DRI,Consumer Discretionary,vendor,Restaurants,,,DRI,member_direct,DRI,ticker in index during node life
+18298_0,18298,0,True,,2004-01-02,2024-12-31,RESMED INC,RESMED INC,RMD,Health Care,vendor,Health Care Equipment,,,RMD,member_direct,RMD,ticker in index during node life
+18324_0,18324,0,True,,2004-01-02,2016-09-16,SITIO ROYALTIES CORP,Questar (STR); S&P 500 until Jun 2010 then MidCap 400; acquired by Dominion Sep 2016,STR/OSPR/FLMN,Utilities,manual,,,,STR,member_direct,STR,ticker in index during node life
+18324_1,18324,1,False,never S&P 500 member (membership history),2017-08-29,2024-12-31,SITIO ROYALTIES CORP,SITIO ROYALTIES CORP,STR/OSPR/FLMN,Energy,vendor,Oil & Gas Exploration & Production,,,FLMN/OSPR/STR,never_member,,no ticker of this node is in the index during its life
+18449_0,18449,0,False,never S&P 500 member (membership history),2017-11-02,2024-12-31,ALTAIR ENGINEERING INC,ALTAIR ENGINEERING INC,ALTR,Information Technology,vendor,Semiconductors,,,ALTR,never_member,,no ticker of this node is in the index during its life
+18454_0,18454,0,False,non-S&P prior ticker holder: 7-Eleven Inc (SE); bought out Nov 2005,2004-01-02,2005-11-09,,,,,,,,,,,,
+18454_1,18454,1,True,,2007-01-04,2017-02-24,SEA LTD,Spectra Energy (SE),SE,Energy,manual,,,,SE,member_direct,SE,ticker in index during node life
+18454_2,18454,2,False,never S&P 500 member (membership history),2017-10-23,2024-12-31,SEA LTD,SEA LTD,SE,Consumer Discretionary,vendor,,,,SE,never_member,,no ticker of this node is in the index during its life
+18478_0,18478,0,True,,2018-02-02,2024-12-31,VICI PROPERTIES INC,VICI PROPERTIES INC,VICI,Real Estate,vendor,Hotel & Resort REITs,,,VICI,member_direct,VICI,ticker in index during node life
+18616_0,18616,0,True,,2012-10-02,2016-04-29,A D T INC,"ADT Corp 2012-2016 (security services, Industrials at the time)",ADT,Industrials,manual,,,,ADT,member_direct,ADT,ticker in index during node life
+18616_1,18616,1,True,,2018-01-22,2024-12-31,A D T INC,A D T INC,ADT,Consumer Discretionary,vendor,Specialized Consumer Services,,,ADT,same_issuer,ADT,ADT after LBO and re-IPO
+19017_0,19017,0,True,,2006-05-19,2009-06-30,EQUILLIUM INC,Embarq (EQ),EQ,Communication Services,manual,,Telecommunication Services,,EQ,member_direct,EQ,ticker in index during node life
+19017_1,19017,1,False,never S&P 500 member (membership history),2018-10-15,2024-12-31,EQUILLIUM INC,EQUILLIUM INC,EQ,Health Care,vendor,,,,EQ,never_member,,no ticker of this node is in the index during its life
+19101_0,19101,0,False,non-S&P prior ticker holder: Nastech / MDRNA / Marina Biotech (NSTK/MRNA),2004-01-02,2012-02-01,,,,,,,,,,,,
+19101_1,19101,1,True,,2018-12-10,2024-12-31,MODERNA INC,MODERNA INC,NSTK/MRNA,Health Care,vendor,Biotechnology,,,MRNA,member_direct,MRNA,ticker in index during node life
+19115_0,19115,0,True,,2004-01-02,2017-08-31,DOW INC,DOW INC,DOW,Materials,vendor_same_issuer,Commodity Chemicals,,,DOW,member_direct,DOW,ticker in index during node life
+19115_1,19115,1,True,,2019-04-03,2024-12-31,DOW INC,DOW INC,DOW,Materials,vendor,Commodity Chemicals,,,DOW,member_direct,DOW,ticker in index during node life
+19176_0,19176,0,False,never S&P 500 member (membership history),2019-04-02,2022-10-14,ROMEO POWER INC,ROMEO POWER INC,RMG/RMO,Industrials,vendor,,,,RMG/RMO,never_member,,no ticker of this node is in the index during its life
+19187_0,19187,0,True,,2004-01-02,2024-12-31,FOX CORP,FOX CORP,FOX/NWS/NWSA/FOXA,Communication Services,vendor,Broadcasting,Consumer Discretionary,,FOX/FOXA/NWS/NWSA,member_direct,FOX,ticker in index during node life
+19315_0,19315,0,True,,2019-05-13,2024-12-31,UBER TECHNOLOGIES INC,UBER TECHNOLOGIES INC,UBER,Industrials,vendor,Passenger Ground Transportation,,,UBER,member_direct,UBER,ticker in index during node life
+19359_0,19359,0,True,,2019-06-04,2024-12-31,CORTEVA INC,CORTEVA INC,CTVA,Materials,vendor,Fertilizers & Agricultural Chemicals,,,CTVA,member_direct,CTVA,ticker in index during node life
+19368_0,19368,0,True,,2019-06-13,2024-12-31,CROWDSTRIKE HOLDINGS INC,CROWDSTRIKE HOLDINGS INC,CRWD,Information Technology,vendor,Systems Software,,,CRWD,member_direct,CRWD,ticker in index during node life
+19373_0,19373,0,False,never S&P 500 member (membership history),2019-09-04,2024-12-31,SPRUCE POWER HOLDING CORP,SPRUCE POWER HOLDING CORP,PIC/XL/SPRU,Utilities,vendor,Property & Casualty Insurance,,,PIC/SPRU/XL,never_member,,no ticker of this node is in the index during its life
+19533_0,19533,0,True,,2004-01-02,2010-12-09,A D C THERAPEUTICS S A,ADC Telecommunications (ADCT),ADCT,Information Technology,manual,,,,ADCT,member_direct,ADCT,ticker in index during node life
+19533_1,19533,1,False,never S&P 500 member (membership history),2020-05-18,2024-12-31,A D C THERAPEUTICS S A,A D C THERAPEUTICS S A,ADCT,Health Care,vendor,Biotechnology,,,ADCT,never_member,,no ticker of this node is in the index during its life
+19758_0,19758,0,True,,2020-04-06,2024-12-31,OTIS WORLDWIDE CORP,OTIS WORLDWIDE CORP,OTIS,Industrials,vendor,Industrial Machinery & Supplies & Components,,,OTIS,member_direct,OTIS,ticker in index during node life
+19759_0,19759,0,True,,2020-04-06,2024-12-31,CARRIER GLOBAL CORP,CARRIER GLOBAL CORP,CARR,Industrials,vendor,Building Products,,,CARR,member_direct,CARR,ticker in index during node life
+19762_0,19762,0,False,non-S&P prior ticker holder: CANTV ADR (VNT); nationalised May 2007,2004-01-02,2007-05-08,,,,,,,,,,,,
+19762_1,19762,1,True,,2020-10-12,2024-12-31,VONTIER CORP,VONTIER CORP,VNT,Information Technology,vendor,Electronic Components,,,VNT,member_direct,VNT,ticker in index during node life
+20107_0,20107,0,True,,2020-10-01,2024-12-31,PALANTIR TECHNOLOGIES INC,PALANTIR TECHNOLOGIES INC,PLTR,Information Technology,vendor,Application Software,,,PLTR,member_direct,PLTR,ticker in index during node life
+20108_0,20108,0,True,,2004-01-02,2012-07-05,DYNE THERAPEUTICS INC,Dynegy (DYN),DYN,Utilities,manual,,,,DYN,member_direct,DYN,ticker in index during node life
+20108_1,20108,1,True,,2012-10-04,2018-04-06,DYNE THERAPEUTICS INC,Dynegy (DYN),DYN,Utilities,manual,,,,DYN,same_issuer,DYN,Dynegy after bankruptcy
+20108_2,20108,2,False,never S&P 500 member (membership history),2020-09-18,2024-12-31,DYNE THERAPEUTICS INC,DYNE THERAPEUTICS INC,DYN,Health Care,vendor,Biotechnology,,,DYN,never_member,,no ticker of this node is in the index during its life
+20192_0,20192,0,True,,2004-01-02,2006-11-03,ACADEMY SPORTS & OUTDOORS INC,AmSouth Bancorp (ASO),ASO,Financials,manual,,,,ASO,member_direct,ASO,ticker in index during node life
+20192_1,20192,1,False,non-S&P prior ticker holder: unidentified ASO Dec 2008 to Jul 2009 (AmSouth left in 2006),2008-12-16,2009-07-31,,,,,,,,,,,,
+20192_2,20192,2,False,never S&P 500 member (membership history),2020-10-05,2024-12-31,ACADEMY SPORTS & OUTDOORS INC,ACADEMY SPORTS & OUTDOORS INC,ASO,Consumer Discretionary,vendor,,,,ASO,never_member,,no ticker of this node is in the index during its life
+20298_0,20298,0,True,,2004-01-02,2006-11-30,LUFAX HOLDING LTD,Lucent (LU),LU,Information Technology,manual,,,,LU,member_direct,LU,ticker in index during node life
+20298_1,20298,1,False,never S&P 500 member (membership history),2020-11-02,2024-12-31,LUFAX HOLDING LTD,LUFAX HOLDING LTD,LU,Financials,vendor,,,,LU,never_member,,no ticker of this node is in the index during its life
+20413_0,20413,0,False,never S&P 500 member (membership history),2021-01-19,2024-12-31,BEACHBODY CO INC,BEACHBODY CO INC,FRX/BODY/BODI,Consumer Discretionary,vendor,Pharmaceuticals,,,BODI/BODY/FRX,never_member,,no ticker of this node is in the index during its life
+20422_0,20422,0,True,,2020-12-11,2024-12-31,AIRBNB INC,AIRBNB INC,ABNB,Consumer Discretionary,vendor,"Hotels, Resorts & Cruise Lines",,,ABNB,member_direct,ABNB,ticker in index during node life
+20506_0,20506,0,True,,2004-01-02,2020-03-31,SENTINELONE INC,Sprint (S/FON),S/FON,Communication Services,manual,,Telecommunication Services,,FON/S,member_direct,S,ticker in index during node life
+20506_1,20506,1,False,never S&P 500 member (membership history),2021-07-01,2024-12-31,SENTINELONE INC,SENTINELONE INC,S/FON,Information Technology,vendor,,,,S,never_member,,no ticker of this node is in the index during its life
+21023_0,21023,0,True,,2004-01-02,2021-04-20,DOUBLEVERIFY HOLDINGS INC,DeVry / Adtalem (DV/ATGE); later dates masked,DV/ATGE,Consumer Discretionary,manual,,,1.0,ATGE/DV,member_direct,ATGE,ticker in index during node life
+21239_0,21239,0,True,,2021-06-04,2024-12-31,ORGANON & CO,ORGANON & CO,OGN,Health Care,vendor,Pharmaceuticals,,,OGN,member_direct,OGN,ticker in index during node life
+21761_0,21761,0,False,non-S&P prior ticker holder: AMDL / Radient Pharmaceuticals (ADL/RPC),2004-01-02,2011-06-22,,,,,,,,,,,,
+21761_1,21761,1,False,never S&P 500 member (membership history),2021-10-22,2024-12-31,P10 INC,P10 INC,ADL/RPC/PX,Financials,vendor,,,,PX,never_member,,no ticker of this node is in the index during its life
+22004_0,22004,0,True,,2004-01-02,2019-12-06,SOLIDION TECHNOLOGY INC,SunTrust (STI),STI/NUBI,Financials,manual,,,,STI,member_direct,STI,ticker in index during node life
+22004_1,22004,1,False,never S&P 500 member (membership history),2022-05-03,2024-12-31,SOLIDION TECHNOLOGY INC,SOLIDION TECHNOLOGY INC,STI/NUBI,Industrials,vendor,Electrical Components & Equipment,,,NUBI/STI,never_member,,no ticker of this node is in the index during its life
+22184_0,22184,0,True,,2004-01-02,2012-03-12,CONSTELLATION ENERGY CORP,CONSTELLATION ENERGY CORP,CEG,Utilities,vendor_same_issuer,Electric Utilities,,,CEG,member_direct,CEG,ticker in index during node life
+22184_1,22184,1,True,,2022-02-03,2024-12-31,CONSTELLATION ENERGY CORP,CONSTELLATION ENERGY CORP,CEG,Utilities,vendor,Electric Utilities,,,CEG,member_direct,CEG,ticker in index during node life
+22699_0,22699,0,True,,2023-01-05,2024-12-31,G E HEALTHCARE TECHNOLOGIES INC,G E HEALTHCARE TECHNOLOGIES INC,GEHC,Health Care,vendor,Health Care Equipment,,,GEHC,member_direct,GEHC,ticker in index during node life
+22741_0,22741,0,True,,2023-05-05,2024-12-31,KENVUE INC,KENVUE INC,KVUE,Consumer Staples,vendor,Personal Care Products,,,KVUE,member_direct,KVUE,ticker in index during node life
+23077_0,23077,0,True,,2023-10-03,2024-12-31,VERALTO CORP,VERALTO CORP,VLTO,Industrials,vendor,Environmental & Facilities Services,,,VLTO,member_direct,VLTO,ticker in index during node life
+23642_0,23642,0,True,,2024-04-02,2024-12-31,SOLVENTUM CORP,SOLVENTUM CORP,SOLV,Health Care,vendor,Health Care Technology,,,SOLV,member_direct,SOLV,ticker in index during node life
+23644_0,23644,0,True,,2024-04-03,2024-12-31,G E VERNOVA INC,G E VERNOVA INC,GEV,Industrials,vendor,Heavy Electrical Equipment,,,GEV,member_direct,GEV,ticker in index during node life
+23795_0,23795,0,True,,2004-01-02,2021-08-02,LANDBRIDGE COMPANY LLC,Limited Brands / L Brands (LTD/LB),LB/LTD,Consumer Discretionary,manual,,,,LB/LTD,member_direct,LB,ticker in index during node life
+23795_1,23795,1,False,never S&P 500 member (membership history),2024-07-01,2024-12-31,LANDBRIDGE COMPANY LLC,LANDBRIDGE COMPANY LLC,LB/LTD,Real Estate,vendor,,,,LB,never_member,,no ticker of this node is in the index during its life
+24597_0,24597,0,True,,2004-01-02,2016-05-11,SANDISK CORP,SANDISK CORP,SNDK,Information Technology,vendor,"Technology Hardware, Storage & Peripherals",,,SNDK,member_direct,SNDK,ticker in index during node life
+24782_0,24782,0,True,,2004-01-02,2016-03-23,POMDOCTOR LTD -ADR,"Pepco Holdings (POM), acquired by Exelon Mar 2016; vendor name is a later holder of the ticker",POM,Utilities,manual,,,,POM,member_direct,POM,ticker in index during node life
+25227_0,25227,0,True,,2004-01-02,2023-12-29,DISH NETWORK CORP,DISH NETWORK CORP,DISH,Communication Services,vendor,Cable & Satellite,Consumer Discretionary,,DISH,member_direct,DISH,ticker in index during node life
+25238_0,25238,0,True,,2004-01-02,2014-05-06,LIFE STORAGE INC,LSI Corp to 2014-05; later dates masked,LSI/SSS,Information Technology,manual,,,1.0,LSI,member_direct,LSI,ticker in index during node life
+25290_0,25290,0,True,,2004-01-02,2024-12-31,WESTINGHOUSE AIR BRAKE TECHNOLOGIES CORP,WESTINGHOUSE AIR BRAKE TECHNOLOGIES CORP,WAB,Industrials,vendor,Construction Machinery & Heavy Transportation Equipment,,,WAB,member_direct,WAB,ticker in index during node life
+25486_0,25486,0,True,,2004-01-02,2024-12-31,ARCH CAPITAL GROUP LTD,ARCH CAPITAL GROUP LTD,ACGL,Financials,vendor,Property & Casualty Insurance,,,ACGL,member_direct,ACGL,ticker in index during node life
+25529_0,25529,0,True,,2004-01-02,2024-12-31,ERIE INDEMNITY CO,ERIE INDEMNITY CO,ERIE,Financials,vendor,Insurance Brokers,,,ERIE,member_direct,ERIE,ticker in index during node life
+25537_0,25537,0,True,,2004-01-02,2024-12-31,EVEREST GROUP LTD,EVEREST GROUP LTD,RE/EG,Financials,vendor,Reinsurance,,,EG/RE,member_direct,EG,ticker in index during node life
+25564_0,25564,0,True,,2004-01-02,2024-12-31,POOL CORP,POOL CORP,POOL,Consumer Discretionary,vendor,Department Stores,,,POOL,member_direct,POOL,ticker in index during node life
+25593_0,25593,0,True,,2004-01-02,2014-07-28,PARAMOUNT GLOBAL,Viacom / CBS Corp to 2014-07; later dates masked in v2_splice_drops.csv,VIA/CBS/SPKE/PARAA/PARA,Communication Services,manual,,Consumer Discretionary,1.0,CBS/VIA,member_direct,CBS,ticker in index during node life
+25613_0,25613,0,True,,2004-01-02,2024-12-31,DAVITA INC,DAVITA INC,DVA,Health Care,vendor,Health Care Services,,,DVA,member_direct,DVA,ticker in index during node life
+25622_0,25622,0,True,,2004-01-02,2024-12-31,SCHEIN HENRY INC,SCHEIN HENRY INC,HSIC,Health Care,vendor,Health Care Distributors,,,HSIC,member_direct,HSIC,ticker in index during node life
+25658_0,25658,0,True,,2004-01-02,2016-11-28,LEXMARK INTERNATIONAL INC,LEXMARK INTERNATIONAL INC,LXK,Information Technology,vendor,Electronic Equipment & Instruments,,,LXK,member_direct,LXK,ticker in index during node life
+25670_0,25670,0,True,,2004-01-02,2024-12-31,LAUDER ESTEE COS INC,LAUDER ESTEE COS INC,EL,Consumer Staples,vendor,Personal Care Products,,,EL,member_direct,EL,ticker in index during node life
+25677_0,25677,0,True,,2004-01-02,2024-12-31,WATERS CORP,WATERS CORP,WAT,Health Care,vendor,Life Sciences Tools & Services,,,WAT,member_direct,WAT,ticker in index during node life
+25690_0,25690,0,True,,2004-01-02,2024-12-31,NETAPP INC,NETAPP INC,NTAP,Information Technology,vendor,"Technology Hardware, Storage & Peripherals",,,NTAP,member_direct,NTAP,ticker in index during node life
+25736_0,25736,0,True,,2004-01-02,2022-09-29,CITRIX SYSTEMS INC,CITRIX SYSTEMS INC,CTXS,Information Technology,vendor,"Technology Hardware, Storage & Peripherals",,,CTXS,member_direct,CTXS,ticker in index during node life
+25783_0,25783,0,True,,2004-01-02,2024-12-31,"HARTFORD INSURANCE GROUP, INC.","HARTFORD INSURANCE GROUP, INC.",HIG,Financials,vendor,Property & Casualty Insurance,,,HIG,member_direct,HIG,ticker in index during node life
+25960_0,25960,0,True,,2004-01-02,2021-07-20,ALEXION PHARMACEUTICALS INC,ALEXION PHARMACEUTICALS INC,ALXN,Health Care,vendor,Biotechnology,,,ALXN,member_direct,ALXN,ticker in index during node life
+26005_0,26005,0,True,,2004-01-02,2024-12-31,IRON MOUNTAIN INC,IRON MOUNTAIN INC,IRM,Real Estate,vendor,Other Specialized REITs,,,IRM,member_direct,IRM,ticker in index during node life
+26138_0,26138,0,True,,2004-01-02,2019-11-12,DEAN FOODS CO,DEAN FOODS CO,DF,Consumer Staples,vendor,Packaged Foods & Meats,,,DF,member_direct,DF,ticker in index during node life
+26294_0,26294,0,True,,2004-01-02,2013-01-07,TITANIUM METALS CORP,TITANIUM METALS CORP,TIE,Materials,vendor,Diversified Metals & Mining,,,TIE,member_direct,TIE,ticker in index during node life
+26339_0,26339,0,True,,2004-01-02,2024-12-31,ANSYS INC,ANSYS INC,ANSS,Information Technology,vendor,"Technology Hardware, Storage & Peripherals",,,ANSS,member_direct,ANSS,ticker in index during node life
+26389_0,26389,0,True,,2004-01-02,2024-12-31,FACTSET RESEARCH SYSTEMS INC,FACTSET RESEARCH SYSTEMS INC,FDS,Financials,vendor,Financial Exchanges & Data,,,FDS,member_direct,FDS,ticker in index during node life
+26392_0,26392,0,True,,2004-01-02,2006-01-31,SIEBEL SYSTEMS INC,SIEBEL SYSTEMS INC,SEBL,Information Technology,vendor,,,,SEBL,member_direct,SEBL,ticker in index during node life
+26521_0,26521,0,True,,2004-01-02,2006-02-02,E TRADE FINANCIAL CORP,E TRADE FINANCIAL CORP,ET/ETFC,Financials,vendor_same_issuer,Investment Banking & Brokerage,,,ET,member_alias,ETFC,E*Trade (traded as ET until 2006)
+26521_1,26521,1,True,,2006-12-27,2020-10-01,E TRADE FINANCIAL CORP,E TRADE FINANCIAL CORP,ET/ETFC,Financials,vendor,Investment Banking & Brokerage,,,ETFC,member_direct,ETFC,ticker in index during node life
+26532_0,26532,0,True,,2004-01-02,2024-11-01,STERICYCLE INC,STERICYCLE INC,SRCL,Industrials,vendor,Security & Alarm Services,,,SRCL,member_direct,SRCL,ticker in index during node life
+26560_0,26560,0,True,,2004-01-02,2005-12-05,CALPINE CORP,CALPINE CORP,CPN,Utilities,vendor_same_issuer,,,,CPN,member_alias,CPNLQ,Calpine before bankruptcy
+26560_1,26560,1,True,,2008-02-08,2018-03-08,CALPINE CORP,CALPINE CORP,CPN,Utilities,vendor,,,,CPN,same_issuer,CPNLQ,Calpine after bankruptcy
+26580_0,26580,0,True,,2004-01-02,2024-12-31,ABERCROMBIE & FITCH CO,ABERCROMBIE & FITCH CO,ANF,Consumer Discretionary,vendor,Home Improvement Retail,,,ANF,member_direct,ANF,ticker in index during node life
+26582_0,26582,0,True,,2004-01-02,2022-08-25,ENDO INTERNATIONAL PLC,ENDO INTERNATIONAL PLC,ENDP,Health Care,vendor,Pharmaceuticals,,,ENDP,member_direct,ENDP,ticker in index during node life
+26721_0,26721,0,True,,2004-01-02,2024-12-31,N O V INC,N O V INC,NOI/NOV,Energy,vendor,Oil & Gas Equipment & Services,,,NOI/NOV,member_direct,NOV,ticker in index during node life
+26813_0,26813,0,True,,2004-01-02,2024-12-31,STEEL DYNAMICS INC,STEEL DYNAMICS INC,STLD,Materials,vendor,Steel,,,STLD,member_direct,STLD,ticker in index during node life
+26823_0,26823,0,False,never S&P 500 member (membership history),2004-01-02,2006-10-24,WEST CORP,WEST CORP,WSTC,Industrials,vendor_same_issuer,,,,WSTC,never_member,,no ticker of this node is in the index during its life
+26823_1,26823,1,False,never S&P 500 member (membership history),2013-03-25,2017-10-10,WEST CORP,WEST CORP,WSTC,Industrials,vendor,,,,WSTC,never_member,,no ticker of this node is in the index during its life
+26877_0,26877,0,True,,2004-01-02,2024-12-31,QUEST DIAGNOSTICS INC,QUEST DIAGNOSTICS INC,DGX,Health Care,vendor,Health Care Services,,,DGX,member_direct,DGX,ticker in index during node life
+26963_0,26963,0,True,,2004-01-02,2024-12-31,CIENA CORP,CIENA CORP,CIEN,Information Technology,vendor,Communications Equipment,,,CIEN,member_direct,CIEN,ticker in index during node life
+26989_0,26989,0,True,,2004-01-02,2024-12-31,CARMAX INC,CARMAX INC,KMX,Consumer Discretionary,vendor,Other Specialty Retail,,,KMX,member_direct,KMX,ticker in index during node life
+27070_0,27070,0,True,,2004-01-02,2024-12-31,TAKE TWO INTERACTIVE SOFTWR INC,TAKE TWO INTERACTIVE SOFTWR INC,TTWO,Communication Services,vendor,Interactive Home Entertainment,Information Technology,,TTWO,member_direct,TTWO,ticker in index during node life
+27132_0,27132,0,True,,2004-01-02,2024-12-31,AMAZON COM INC,AMAZON COM INC,AMZN,Consumer Discretionary,vendor,Broadline Retail,,,AMZN,member_direct,AMZN,ticker in index during node life
+27154_0,27154,0,True,,2004-01-02,2024-12-31,ALEXANDRIA REAL EST EQUITIES INC,ALEXANDRIA REAL EST EQUITIES INC,ARE,Real Estate,vendor,Office REITs,,,ARE,member_direct,ARE,ticker in index during node life
+27166_0,27166,0,True,,2004-01-02,2006-08-10,K M G CHEMICALS INC,Kerr-McGee (KMG),KMG,Energy,manual,,,,KMG,member_direct,KMG,ticker in index during node life
+27166_1,27166,1,False,never S&P 500 member (membership history),2012-06-20,2018-11-14,K M G CHEMICALS INC,K M G CHEMICALS INC,KMG,Materials,vendor,,,,KMG,never_member,,no ticker of this node is in the index during its life
+27169_0,27169,0,True,,2004-01-02,2024-12-31,QORVO INC,QORVO INC,RFMD/QRVO,Information Technology,vendor,Semiconductors,,,QRVO/RFMD,member_direct,QRVO,ticker in index during node life
+27185_0,27185,0,True,,2004-01-02,2024-12-31,RALPH LAUREN CORP,RALPH LAUREN CORP,RL,Consumer Discretionary,vendor,"Apparel, Accessories & Luxury Goods",,,RL,member_direct,RL,ticker in index during node life
+27201_0,27201,0,True,,2004-01-02,2024-12-31,BXP INC,BXP INC,BXP,Real Estate,vendor,Office REITs,,,BXP,member_direct,BXP,ticker in index during node life
+27259_0,27259,0,True,,2004-01-02,2007-02-09,EQUITY OFFICE PROPERTIES TRUST,EQUITY OFFICE PROPERTIES TRUST,EOP,Financials,vendor,,,,EOP,member_direct,EOP,ticker in index during node life
+27356_0,27356,0,True,,2004-01-02,2024-12-31,S L GREEN REALTY CORP,S L GREEN REALTY CORP,SLG,Real Estate,vendor,,,,SLG,member_direct,SLG,ticker in index during node life
+27376_0,27376,0,True,,2004-01-02,2017-01-03,AMERICAN CAPITAL LTD,AMERICAN CAPITAL LTD,ACAS,Financials,vendor,Asset Management & Custody Banks,,,ACAS,member_direct,ACAS,ticker in index during node life
+27396_0,27396,0,True,,2004-01-02,2024-12-31,YUM BRANDS INC,YUM BRANDS INC,YUM,Consumer Discretionary,vendor,Restaurants,,,YUM,member_direct,YUM,ticker in index during node life
+27488_0,27488,0,True,,2004-01-02,2024-12-31,CH ROBINSON WORLDWIDE INC,CH ROBINSON WORLDWIDE INC,CHRW,Industrials,vendor,Air Freight & Logistics,,,CHRW,member_direct,CHRW,ticker in index during node life
+27562_0,27562,0,True,,2004-01-02,2024-12-31,METTLER TOLEDO INTERNATIONAL INC,METTLER TOLEDO INTERNATIONAL INC,MTD,Health Care,vendor,Life Sciences Tools & Services,,,MTD,member_direct,MTD,ticker in index during node life
+27607_0,27607,0,True,,2004-01-02,2024-12-31,AFFILIATED MANAGERS GROUP INC,AFFILIATED MANAGERS GROUP INC,AMG,Financials,vendor,Asset Management & Custody Banks,,,AMG,member_direct,AMG,ticker in index during node life
+27616_0,27616,0,True,,2004-01-02,2017-01-26,APPLIED MICRO CIRCUITS CORP,APPLIED MICRO CIRCUITS CORP,AMCC,Information Technology,vendor,,,,AMCC,member_direct,AMCC,ticker in index during node life
+27644_0,27644,0,True,,2004-01-02,2018-10-10,ENVISION HEALTHCARE CORP,ENVISION HEALTHCARE CORP,AMSG/EVHC,Health Care,vendor,Health Care Services,,,AMSG/EVHC,member_direct,EVHC,ticker in index during node life
+27681_0,27681,0,True,,2004-01-02,2024-12-31,UNITED RENTALS INC,UNITED RENTALS INC,URI,Industrials,vendor,Trading Companies & Distributors,,,URI,member_direct,URI,ticker in index during node life
+27745_0,27745,0,True,,2004-01-02,2024-12-31,VERISIGN INC,VERISIGN INC,VRSN,Information Technology,vendor,Internet Services & Infrastructure,,,VRSN,member_direct,VRSN,ticker in index during node life
+27778_0,27778,0,True,,2004-01-02,2024-12-31,QUANTA SERVICES INC,QUANTA SERVICES INC,PWR,Industrials,vendor,Construction & Engineering,,,PWR,member_direct,PWR,ticker in index during node life
+27866_0,27866,0,True,,2004-01-02,2016-01-29,BROADCOM CORP,BROADCOM CORP,BRCM,Information Technology,vendor,Semiconductors,,,BRCM,member_direct,BRCM,ticker in index during node life
+27873_0,27873,0,True,,2004-01-02,2024-12-31,FEDERATED HERMES INC,FEDERATED HERMES INC,FII/FHI,Financials,vendor,Asset Management & Custody Banks,,,FHI/FII,member_direct,FII,ticker in index during node life
+28007_0,28007,0,True,,2004-01-02,2019-12-06,Beacon Financial Corp,Beacon Financial Corp,BBT/BHLB,Financials,vendor,,,1.0,BBT,member_direct,BBT,ticker in index during node life
+28146_0,28146,0,True,,2004-01-02,2011-03-31,QNITY ELECTRONICS INC,Qwest (Q),Q,Communication Services,manual,,Telecommunication Services,,Q,member_direct,Q,ticker in index during node life
+28146_1,28146,1,True,,2013-05-10,2017-11-14,QNITY ELECTRONICS INC,Quintiles (Q),Q,Health Care,manual,,,,Q,member_alias,IQV,Quintiles (joined Aug 2017 while trading as Q)
+28436_0,28436,0,True,,2004-01-02,2007-06-13,AMCOR PLC,AMCOR PLC,AMCR,Materials,vendor_same_issuer,Paper & Plastic Packaging Products & Materials,,,AMCR,same_issuer,AMCR,Amcor Ltd ADR before the 2019 listing
+28436_1,28436,1,True,,2019-06-12,2024-12-31,AMCOR PLC,AMCOR PLC,AMCR,Materials,vendor,Paper & Plastic Packaging Products & Materials,,,AMCR,member_direct,AMCR,ticker in index during node life
+28460_0,28460,0,True,,2011-01-27,2022-10-11,NIELSEN HOLDINGS PLC,NIELSEN HOLDINGS PLC,NLSN,Industrials,vendor,Human Resource & Employment Services,,,NLSN,member_direct,NLSN,ticker in index during node life
+28503_0,28503,0,True,,2013-01-22,2024-12-31,NORWEGIAN CRUISE LINE HLDGS LTD,NORWEGIAN CRUISE LINE HLDGS LTD,NCLH,Consumer Discretionary,vendor,"Hotels, Resorts & Cruise Lines",,,NCLH,member_direct,NCLH,ticker in index during node life
+28515_0,28515,0,True,,2004-01-02,2024-12-31,AMERICAN TOWER CORP,AMERICAN TOWER CORP,AMT,Real Estate,vendor,Telecom Tower REITs,,,AMT,member_direct,AMT,ticker in index during node life
+28819_0,28819,0,True,,2004-01-02,2024-12-31,COGNIZANT TECHNOLOGY SOLS CORP,COGNIZANT TECHNOLOGY SOLS CORP,CTSH,Information Technology,vendor,IT Consulting & Other Services,,,CTSH,member_direct,CTSH,ticker in index during node life
+28854_0,28854,0,True,,2004-01-02,2024-12-31,COSTAR GROUP INC,COSTAR GROUP INC,CSGP,Real Estate,vendor,Real Estate Services,,,CSGP,member_direct,CSGP,ticker in index during node life
+28858_0,28858,0,True,,2004-01-02,2024-12-31,REPUBLIC SERVICES INC,REPUBLIC SERVICES INC,RSG,Industrials,vendor,Environmental & Facilities Services,,,RSG,member_direct,RSG,ticker in index during node life
+28941_0,28941,0,True,,2004-01-02,2018-10-04,CONVERGYS CORP,CONVERGYS CORP,CVG,Information Technology,vendor,Systems Software,,,CVG,member_direct,CVG,ticker in index during node life
+28947_0,28947,0,True,,2004-01-02,2024-12-31,CROWN CASTLE INC,CROWN CASTLE INC,CCI,Real Estate,vendor,Telecom Tower REITs,,,CCI,member_direct,CCI,ticker in index during node life
+28975_0,28975,0,True,,2004-01-02,2024-12-31,EBAY INC,EBAY INC,EBAY,Consumer Discretionary,vendor,Broadline Retail,,,EBAY,member_direct,EBAY,ticker in index during node life
+28977_0,28977,0,True,,2004-01-02,2024-12-31,GOLDMAN SACHS GROUP INC,GOLDMAN SACHS GROUP INC,GS,Financials,vendor,Investment Banking & Brokerage,,,GS,member_direct,GS,ticker in index during node life
+29109_0,29109,0,True,,2004-01-02,2024-12-31,NVIDIA CORP,NVIDIA CORP,NVDA,Information Technology,vendor,Semiconductors,,,NVDA,member_direct,NVDA,ticker in index during node life
+29137_0,29137,0,True,,2011-11-18,2024-12-31,APTIV PLC,APTIV PLC,DLPH/APTV,Consumer Discretionary,vendor,Automotive Parts & Equipment,,,APTV/DLPH,member_direct,APTV,ticker in index during node life
+29211_0,29211,0,True,,2005-03-02,2024-12-31,BOOKING HOLDINGS INC,BOOKING HOLDINGS INC,BNK/PCLN/BKNG,Consumer Discretionary,vendor,"Hotels, Resorts & Cruise Lines",,1.0,BKNG/PCLN,member_direct,BKNG,ticker in index during node life
+29215_0,29215,0,True,,2004-01-02,2010-02-26,PEPSI BOTTLING GROUP INC,PEPSI BOTTLING GROUP INC,PBG,Consumer Staples,vendor,,,,PBG,member_direct,PBG,ticker in index during node life
+29252_0,29252,0,True,,2004-01-02,2024-12-31,C N X RESOURCES CORP,C N X RESOURCES CORP,CNX,Energy,vendor,Oil & Gas Exploration & Production,,,CNX,member_direct,CNX,ticker in index during node life
+29320_0,29320,0,True,,2004-01-02,2017-07-24,REYNOLDS AMERICAN INC,REYNOLDS AMERICAN INC,RJR/RAI,Consumer Staples,vendor,Tobacco,,,RAI/RJR,member_direct,RAI,ticker in index during node life
+29324_0,29324,0,True,,2004-01-02,2024-12-31,F 5 INC,F 5 INC,FFIV,Information Technology,vendor,Communications Equipment,,,FFIV,member_direct,FFIV,ticker in index during node life
+29347_0,29347,0,True,,2004-01-02,2024-12-31,S B A COMMUNICATIONS CORP,S B A COMMUNICATIONS CORP,SBAC,Real Estate,vendor,Telecom Tower REITs,,,SBAC,member_direct,SBAC,ticker in index during node life
+29374_0,29374,0,True,,2004-01-02,2024-12-31,JUNIPER NETWORKS INC,JUNIPER NETWORKS INC,JNPR,Information Technology,vendor,Communications Equipment,,,JNPR,member_direct,JNPR,ticker in index during node life
+29404_0,29404,0,True,,2004-01-02,2015-10-30,HUDSON CITY BANCORP INC,HUDSON CITY BANCORP INC,HCBK,Financials,vendor,Thrifts & Mortgage Finance,,,HCBK,member_direct,HCBK,ticker in index during node life
+29454_0,29454,0,True,,2004-01-02,2024-12-31,LENNOX INTERNATIONAL INC,LENNOX INTERNATIONAL INC,LII,Industrials,vendor,Building Products,,,LII,member_direct,LII,ticker in index during node life
+29495_0,29495,0,True,,2004-01-02,2019-07-08,RED HAT INC,RED HAT INC,RHT/RHAT,Information Technology,vendor,,,,RHAT/RHT,member_direct,RHT,ticker in index during node life
+29578_0,29578,0,True,,2009-12-23,2024-12-31,BLACKROCK INC,BLACKROCK INC,ESV/BLK,Financials,vendor,Asset Management & Custody Banks,,1.0,BLK,member_direct,BLK,ticker in index during node life
+29645_0,29645,0,True,,2004-01-02,2010-11-16,PACTIV CORP,PACTIV CORP,PTV,Materials,vendor,"Metal, Glass & Plastic Containers",,,PTV,member_direct,PTV,ticker in index during node life
+29650_0,29650,0,True,,2004-01-02,2024-12-31,AKAMAI TECHNOLOGIES INC,AKAMAI TECHNOLOGIES INC,AKAM,Information Technology,vendor,Internet Services & Infrastructure,,,AKAM,member_direct,AKAM,ticker in index during node life
+29683_0,29683,0,True,,2010-09-15,2024-12-31,CHARTER COMMUNICATIONS INC,CHARTER COMMUNICATIONS INC,CHP/CHTR,Communication Services,vendor,Cable & Satellite,Consumer Discretionary,1.0,CHTR,member_direct,CHTR,ticker in index during node life
+29696_0,29696,0,True,,2005-08-10,2024-12-31,EXPEDIA INC,EXPEDIA INC,EXPE,Consumer Discretionary,vendor,"Hotels, Resorts & Cruise Lines",,,EXPE,member_direct,EXPE,ticker in index during node life
+29727_0,29727,0,True,,2004-01-02,2024-12-31,AGILENT TECHNOLOGIES INC,AGILENT TECHNOLOGIES INC,A,Health Care,vendor,Life Sciences Tools & Services,,,A,member_direct,A,ticker in index during node life
+29748_0,29748,0,True,,2004-01-02,2024-12-31,TELEDYNE TECHNOLOGIES,TELEDYNE TECHNOLOGIES,TDY,Information Technology,vendor,Electronic Equipment & Instruments,,,TDY,member_direct,TDY,ticker in index during node life
+29825_0,29825,0,True,,2004-01-02,2024-12-31,PACKAGING CORP AMERICA,PACKAGING CORP AMERICA,PKG,Materials,vendor,Paper & Plastic Packaging Products & Materials,,,PKG,member_direct,PKG,ticker in index during node life
+29953_0,29953,0,True,,2004-01-02,2024-12-31,EDWARDS LIFESCIENCES CORP,EDWARDS LIFESCIENCES CORP,EW,Health Care,vendor,Health Care Equipment,,,EW,member_direct,EW,ticker in index during node life
+29980_0,29980,0,True,,2004-01-02,2024-12-31,METLIFE INC,METLIFE INC,MET,Financials,vendor,Life & Health Insurance,,,MET,member_direct,MET,ticker in index during node life
+30025_0,30025,0,True,,2004-01-02,2024-12-31,ON SEMICONDUCTOR CORP,ON SEMICONDUCTOR CORP,ONNN/ON,Information Technology,vendor,Semiconductors,,,ON/ONNN,member_direct,ON,ticker in index during node life
+30038_0,30038,0,True,,2004-01-02,2020-04-23,FRONTIER COMMUNICATIONS PRINT,FRONTIER COMMUNICATIONS PRINT,CZN/FTR/FYBR,Communication Services,vendor_same_issuer,Integrated Telecommunication Services,Telecommunication Services,,CZN/FTR,member_direct,FTR,ticker in index during node life
+30038_1,30038,1,True,,2021-05-05,2024-12-31,FRONTIER COMMUNICATIONS PRINT,FRONTIER COMMUNICATIONS PRINT,CZN/FTR/FYBR,Communication Services,vendor,Integrated Telecommunication Services,Telecommunication Services,,FYBR,same_issuer,FTR,Frontier after bankruptcy
+30057_0,30057,0,True,,2004-03-26,2024-12-31,N R G ENERGY INC,N R G ENERGY INC,NRG,Utilities,vendor,Independent Power Producers & Energy Traders,,,NRG,member_direct,NRG,ticker in index during node life
+30080_0,30080,0,True,,2004-01-02,2009-03-05,VISTEON CORP,VISTEON CORP,VC,Consumer Discretionary,vendor_same_issuer,,,,VC,member_alias,VSTNQ,Visteon before bankruptcy
+30080_1,30080,1,True,,2011-01-11,2024-12-31,VISTEON CORP,VISTEON CORP,VC,Consumer Discretionary,vendor,,,,VC,same_issuer,VSTNQ,Visteon after bankruptcy
+30082_0,30082,0,True,,2004-01-02,2024-12-31,INTUITIVE SURGICAL INC,INTUITIVE SURGICAL INC,ISRG,Health Care,vendor,Health Care Equipment,,,ISRG,member_direct,ISRG,ticker in index during node life
+30112_0,30112,0,True,,2004-01-02,2024-12-31,CHARLES RIVER LABS INTL INC,CHARLES RIVER LABS INTL INC,CRL,Health Care,vendor,Life Sciences Tools & Services,,,CRL,member_direct,CRL,ticker in index during node life
+30118_0,30118,0,True,,2004-01-02,2017-05-26,JANUS CAP GROUP INC,JANUS CAP GROUP INC,JNS,Financials,vendor,Asset Management & Custody Banks,,,JNS,member_direct,JNS,ticker in index during node life
+30182_0,30182,0,True,,2004-01-02,2024-12-31,ILLUMINA INC,ILLUMINA INC,ILMN,Health Care,vendor,Life Sciences Tools & Services,,,ILMN,member_direct,ILMN,ticker in index during node life
+30242_0,30242,0,True,,2004-01-02,2024-12-31,EQUINIX INC,EQUINIX INC,EQIX,Real Estate,vendor,Data Center REITs,,,EQIX,member_direct,EQIX,ticker in index during node life
+30314_0,30314,0,True,,2009-06-25,2024-12-31,TAPESTRY INC,TAPESTRY INC,TPR/PLI/COH,Consumer Discretionary,vendor,"Apparel, Accessories & Luxury Goods",,1.0,COH/TPR,member_direct,TPR,ticker in index during node life
+30381_0,30381,0,True,,2004-01-02,2024-12-31,ALIGN TECHNOLOGY INC,ALIGN TECHNOLOGY INC,ALGN,Health Care,vendor,Health Care Supplies,,,ALGN,member_direct,ALGN,ticker in index during node life
+30385_0,30385,0,True,,2004-01-02,2024-12-31,GARMIN LTD,GARMIN LTD,GRMN,Consumer Discretionary,vendor,Consumer Electronics,,,GRMN,member_direct,GRMN,ticker in index during node life
+30402_0,30402,0,True,,2004-01-02,2024-12-31,GLOBAL PAYMENTS INC,GLOBAL PAYMENTS INC,GPN,Financials,vendor,Transaction & Payment Processing Services,,,GPN,member_direct,GPN,ticker in index during node life
+30436_0,30436,0,True,,2004-01-02,2016-04-13,PEABODY ENERGY CORP,PEABODY ENERGY CORP,BTU,Energy,vendor_same_issuer,Coal & Consumable Fuels,,,BTU,member_alias,BTUUQ,Peabody before bankruptcy
+30436_1,30436,1,True,,2017-04-05,2024-12-31,PEABODY ENERGY CORP,PEABODY ENERGY CORP,BTU,Energy,vendor,Coal & Consumable Fuels,,,BTU,same_issuer,BTUUQ,Peabody after bankruptcy
+30470_0,30470,0,True,,2004-01-02,2024-12-31,PRUDENTIAL FINANCIAL INC,PRUDENTIAL FINANCIAL INC,PRU,Financials,vendor,Life & Health Insurance,,,PRU,member_direct,PRU,ticker in index during node life
+30471_0,30471,0,True,,2004-01-02,2024-12-31,ACCENTURE PLC IRELAND,ACCENTURE PLC IRELAND,ACN,Information Technology,vendor,IT Consulting & Other Services,,,ACN,member_direct,ACN,ticker in index during node life
+30499_0,30499,0,True,,2004-01-02,2024-12-31,AXON ENTERPRISE INC,AXON ENTERPRISE INC,TASR/AXON/AXGT/AAXN,Industrials,vendor,Aerospace & Defense,,1.0,AAXN/AXGT/AXON/TASR,member_direct,AXON,ticker in index during node life
+30501_0,30501,0,True,,2004-01-02,2024-12-31,BREAD FINANCIAL HOLDINGS INC,BREAD FINANCIAL HOLDINGS INC,ADS/BFH,Financials,vendor,Consumer Finance,,,ADS/BFH,member_direct,ADS,ticker in index during node life
+30504_0,30504,0,True,,2004-01-02,2024-12-31,WILLIS TOWERS WATSON PUB LTD CO,WILLIS TOWERS WATSON PUB LTD CO,WSH/WLTW/WTW,Financials,vendor,Insurance Brokers,,,WLTW/WSH/WTW,member_direct,WLTW,ticker in index during node life
+30507_0,30507,0,True,,2004-01-02,2018-11-26,ROCKWELL COLLINS INC,ROCKWELL COLLINS INC,COL,Industrials,vendor,Aerospace & Defense,,,COL,member_direct,COL,ticker in index during node life
+30510_0,30510,0,True,,2004-01-02,2024-12-31,"Fidelity National Information Services, Inc.","Fidelity National Information Services, Inc.",CEY/FIS,Financials,vendor,Transaction & Payment Processing Services,,,CEY/FIS,member_direct,FIS,ticker in index during node life
+30526_0,30526,0,True,,2004-01-02,2024-12-31,BUNGE GLOBAL S A,BUNGE GLOBAL S A,BG,Consumer Staples,vendor,Agricultural Products & Services,,,BG,member_direct,BG,ticker in index during node life
+30539_0,30539,0,True,,2004-01-02,2024-12-31,ZIMMER BIOMET HOLDINGS INC,ZIMMER BIOMET HOLDINGS INC,ZMH/ZBH,Health Care,vendor,Health Care Equipment,,,ZBH/ZMH,member_direct,ZBH,ticker in index during node life
+30563_0,30563,0,False,SPDR value ETF (ELV then SPYV) under the Elevance entity; a fund,2004-01-02,2024-12-31,,,,,,,,,,,,
+30564_0,30564,0,True,,2004-01-02,2024-12-31,GAMESTOP CORP,GAMESTOP CORP,GME,Consumer Discretionary,vendor,Specialty Stores,,,GME,member_direct,GME,ticker in index during node life
+30591_0,30591,0,True,,2004-01-02,2024-12-31,CENTENE CORP,CENTENE CORP,CNC,Health Care,vendor,Managed Health Care,,,CNC,member_direct,CNC,ticker in index during node life
+30595_0,30595,0,True,,2004-01-02,2024-12-31,PRINCIPAL FINANCIAL GROUP INC,PRINCIPAL FINANCIAL GROUP INC,PFG,Financials,vendor,Life & Health Insurance,,,PFG,member_direct,PFG,ticker in index during node life
+30613_0,30613,0,True,,2004-01-02,2024-12-31,ADVANCE AUTO PARTS INC,ADVANCE AUTO PARTS INC,AAP,Consumer Discretionary,vendor,Other Specialty Retail,,,AAP,member_direct,AAP,ticker in index during node life
+30615_0,30615,0,True,,2004-01-02,2024-12-31,ACUITY INC. (DE),ACUITY INC. (DE),AYI,Industrials,vendor,Electrical Components & Equipment,,,AYI,member_direct,AYI,ticker in index during node life
+30658_0,30658,0,False,non-S&P prior ticker holder: Local Financial Corp (LFIN); acquired Jun 2004,2004-01-02,2004-06-18,,,,,,,,,,,,
+30658_1,30658,1,True,,2008-06-11,2015-06-11,LORILLARD INC,LORILLARD INC,LFIN/LO,Consumer Staples,vendor,Tobacco,,,LO,member_direct,LO,ticker in index during node life
+30684_0,30684,0,True,,2004-01-02,2024-12-31,NETFLIX INC,NETFLIX INC,NFLX,Communication Services,vendor,Movies & Entertainment,Consumer Discretionary,,NFLX,member_direct,NFLX,ticker in index during node life
+30709_0,30709,0,True,,2004-01-02,2023-05-02,"BED BATH & BEYOND, INC.","BED BATH & BEYOND, INC.",BBBY/OSTK/BYON,Consumer Discretionary,vendor,,,1.0,BBBY,member_direct,BBBY,ticker in index during node life
+30734_0,30734,0,True,,2006-03-16,2024-12-31,TRANSDIGM GROUP INC,TRANSDIGM GROUP INC,TDG,Industrials,vendor,Aerospace & Defense,,,TDG,member_direct,TDG,ticker in index during node life
+30772_0,30772,0,True,,2004-01-02,2024-12-31,C M E GROUP INC,C M E GROUP INC,CME,Financials,vendor,Financial Exchanges & Data,,,CME,member_direct,CME,ticker in index during node life
+30785_0,30785,0,True,,2004-01-02,2024-12-31,WYNN RESORTS LTD,WYNN RESORTS LTD,WYNN,Consumer Discretionary,vendor,Casinos & Gaming,,,WYNN,member_direct,WYNN,ticker in index during node life
+30786_0,30786,0,True,,2005-02-11,2024-12-31,NASDAQ INC,NASDAQ INC,NDAQ,Financials,vendor,Financial Exchanges & Data,,,NDAQ,member_direct,NDAQ,ticker in index during node life
+30805_0,30805,0,True,,2004-01-02,2009-11-02,C I T GROUP INC,C I T GROUP INC,CIT,Financials,vendor_same_issuer,,,,CIT,member_alias,CITGQ,CIT Group before bankruptcy
+30805_1,30805,1,True,,2009-12-11,2022-01-03,C I T GROUP INC,C I T GROUP INC,CIT,Financials,vendor,,,,CIT,same_issuer,CITGQ,CIT after bankruptcy
+30842_0,30842,0,True,,2004-01-02,2021-09-30,CIMAREX ENERGY CO,CIMAREX ENERGY CO,XEC,Energy,vendor,Oil & Gas Exploration & Production,,,XEC,member_direct,XEC,ticker in index during node life
+30857_0,30857,0,True,,2004-01-02,2024-12-31,SEAGATE TECHNOLOGY HOLDINGS PLC,SEAGATE TECHNOLOGY HOLDINGS PLC,STX,Information Technology,vendor,"Technology Hardware, Storage & Peripherals",,,STX,member_direct,STX,ticker in index during node life
+30918_0,30918,0,True,,2004-01-02,2024-12-31,MOLINA HEALTHCARE INC,MOLINA HEALTHCARE INC,MOH,Health Care,vendor,Managed Health Care,,,MOH,member_direct,MOH,ticker in index during node life
+30963_0,30963,0,True,,2010-07-02,2021-03-16,Q E P RESOURCES INC,Q E P RESOURCES INC,QEP,Energy,vendor,Oil & Gas Exploration & Production,,,QEP,member_direct,QEP,ticker in index during node life
+31008_0,31008,0,True,,2004-01-02,2024-12-31,L K Q CORP,L K Q CORP,LKQX/LKQ,Consumer Discretionary,vendor,Department Stores,,,LKQ/LKQX,member_direct,LKQ,ticker in index during node life
+31089_0,31089,0,True,,2004-02-06,2024-12-31,ASSURANT INC,ASSURANT INC,AIZ,Financials,vendor,Multi-line Insurance,,,AIZ,member_direct,AIZ,ticker in index during node life
+31105_0,31105,0,True,,2017-05-11,2024-12-31,VISTRA CORP,VISTRA CORP,VST,Utilities,vendor,Electric Utilities,,,VST,member_direct,VST,ticker in index during node life
+31131_0,31131,0,True,,2004-06-24,2024-12-31,SALESFORCE INC,SALESFORCE INC,CRM,Information Technology,vendor,Application Software,,,CRM,member_direct,CRM,ticker in index during node life
+31133_0,31133,0,True,,2004-07-19,2006-12-01,FREESCALE SEMICONDUCTOR INC,FREESCALE SEMICONDUCTOR INC,FSL,Information Technology,vendor,,,,FSL,member_direct,FSL,ticker in index during node life
+31153_0,31153,0,True,,2004-05-26,2024-12-31,GENWORTH FINANCIAL INC,GENWORTH FINANCIAL INC,GNW,Financials,vendor,Life & Health Insurance,,,GNW,member_direct,GNW,ticker in index during node life
+31177_0,31177,0,True,,2004-11-08,2024-12-31,MARKETAXESS HLDGS INC,MARKETAXESS HLDGS INC,MKTX,Financials,vendor,Financial Exchanges & Data,,,MKTX,member_direct,MKTX,ticker in index during node life
+31196_0,31196,0,True,,2004-07-14,2024-12-31,DOMINOS PIZZA INC,DOMINOS PIZZA INC,DPZ,Consumer Discretionary,vendor,Restaurants,,,DPZ,member_direct,DPZ,ticker in index during node life
+31200_0,31200,0,True,,2006-05-26,2024-12-31,MASTERCARD INC,MASTERCARD INC,MA,Financials,vendor,Transaction & Payment Processing Services,,,MA,member_direct,MA,ticker in index during node life
+31209_0,31209,0,True,,2004-05-04,2015-09-02,HOSPIRA INC,HOSPIRA INC,HSP,Health Care,vendor,Pharmaceuticals,,,HSP,member_direct,HSP,ticker in index during node life
+31223_0,31223,0,True,,2004-08-20,2024-12-31,ALPHABET INC,ALPHABET INC,GOOG,Communication Services,vendor,Interactive Media & Services,Information Technology,,GOOG,member_direct,GOOG,ticker in index during node life
+31247_0,31247,0,True,,2004-08-13,2024-12-31,EXTRA SPACE STORAGE INC,EXTRA SPACE STORAGE INC,EXR,Real Estate,vendor,Self-Storage REITs,,,EXR,member_direct,EXR,ticker in index during node life
+31297_0,31297,0,True,,2004-03-24,2023-03-10,SIGNATURE BANK NEW YORK N Y,SIGNATURE BANK NEW YORK N Y,SBNY,Financials,vendor,Regional Banks,,,SBNY,member_direct,SBNY,ticker in index during node life
+31318_0,31318,0,True,,2004-11-22,2024-12-31,MONOLITHIC POWER SYSTEMS INC,MONOLITHIC POWER SYSTEMS INC,MPWR,Information Technology,vendor,Semiconductors,,,MPWR,member_direct,MPWR,ticker in index during node life
+31341_0,31341,0,True,,2004-11-01,2024-12-31,DIGITAL REALTY TRUST INC,DIGITAL REALTY TRUST INC,DLR,Real Estate,vendor,Data Center REITs,,,DLR,member_direct,DLR,ticker in index during node life
+31372_0,31372,0,True,,2004-12-16,2024-12-31,LAS VEGAS SANDS CORP,LAS VEGAS SANDS CORP,LVS,Consumer Discretionary,vendor,Casinos & Gaming,,,LVS,member_direct,LVS,ticker in index during node life
+31418_0,31418,0,True,,2004-10-26,2024-12-31,MOSAIC CO,MOSAIC CO,MOS,Materials,vendor,Fertilizers & Agricultural Chemicals,,,MOS,member_direct,MOS,ticker in index during node life
+31430_0,31430,0,True,,2004-01-02,2004-02-26,CELANESE CORP,CELANESE CORP,CE,Materials,vendor_same_issuer,Specialty Chemicals,,,CE,member_direct,CE,ticker in index during node life
+31430_1,31430,1,True,,2005-01-24,2024-12-31,CELANESE CORP,CELANESE CORP,CE,Materials,vendor,Specialty Chemicals,,,CE,member_direct,CE,ticker in index during node life
+31440_0,31440,0,False,never S&P 500 member (membership history),2010-07-26,2021-05-14,ATLANTIC POWER CORP,ATLANTIC POWER CORP,AT,Utilities,vendor,,,,AT,never_member,,no ticker of this node is in the index during its life
+31456_0,31456,0,True,,2005-02-16,2015-07-15,ALPHA NATURAL RESOURCES INC,ALPHA NATURAL RESOURCES INC,ANR,Energy,vendor,Coal & Consumable Fuels,,,ANR,member_alias,ANRZQ,Alpha Natural Resources
+31502_0,31502,0,True,,2005-04-15,2024-12-31,DEXCOM INC,DEXCOM INC,DXCM,Health Care,vendor,Health Care Equipment,,,DXCM,member_direct,DXCM,ticker in index during node life
+31520_0,31520,0,True,,2005-06-23,2024-12-31,BUILDERS FIRSTSOURCE INC,BUILDERS FIRSTSOURCE INC,BLDR,Industrials,vendor,Building Products,,,BLDR,member_direct,BLDR,ticker in index during node life
+31535_0,31535,0,True,,2005-11-17,2024-12-31,"Intercontinental Exchange, Inc.","Intercontinental Exchange, Inc.",ICE,Financials,vendor,Financial Exchanges & Data,,,ICE,member_direct,ICE,ticker in index during node life
+31613_0,31613,0,True,,2004-01-02,2004-08-31,C F INDUSTRIES HOLDINGS INC,Charter One Financial (CF),CF,Financials,manual,,,,CF,member_direct,CF,ticker in index during node life
+31613_1,31613,1,True,,2005-08-12,2024-12-31,C F INDUSTRIES HOLDINGS INC,C F INDUSTRIES HOLDINGS INC,CF,Materials,vendor,Fertilizers & Agricultural Chemicals,,,CF,member_direct,CF,ticker in index during node life
+31671_0,31671,0,False,non-S&P prior ticker holder: Wimm-Bill-Dann Foods ADR (WBD); acquired by PepsiCo 2011,2004-01-02,2011-05-27,,,,,,,,,,,,
+31671_1,31671,1,True,,2022-04-12,2024-12-31,WARNER BROS DISCOVERY INC,WARNER BROS DISCOVERY INC,WBD,Communication Services,vendor,Broadcasting,Consumer Discretionary,,WBD,member_direct,WBD,ticker in index during node life
+31738_0,31738,0,True,,2005-10-04,2024-12-31,AMERIPRISE FINANCIAL INC,AMERIPRISE FINANCIAL INC,AMP,Financials,vendor,Asset Management & Custody Banks,,,AMP,member_direct,AMP,ticker in index during node life
+31745_0,31745,0,True,,2006-12-18,2024-12-31,UNDER ARMOUR INC,UNDER ARMOUR INC,UA,Consumer Discretionary,vendor,"Apparel, Accessories & Luxury Goods",,,UA,member_direct,UA,ticker in index during node life
+31750_0,31750,0,True,,2006-10-16,2024-12-31,LEIDOS HOLDINGS INC,LEIDOS HOLDINGS INC,SAI/LDOS,Industrials,vendor,Human Resource & Employment Services,,,LDOS/SAI,member_direct,LDOS,ticker in index during node life
+31859_0,31859,0,True,,2005-12-23,2024-12-31,LIVE NATION ENTERTAINMENT INC,LIVE NATION ENTERTAINMENT INC,LYV,Communication Services,vendor,Movies & Entertainment,Consumer Discretionary,,LYV,member_direct,LYV,ticker in index during node life
+31881_0,31881,0,True,,2006-01-27,2024-12-31,CHIPOTLE MEXICAN GRILL INC,CHIPOTLE MEXICAN GRILL INC,CMG,Consumer Discretionary,vendor,Restaurants,,,CMG,member_direct,CMG,ticker in index during node life
+31932_0,31932,0,True,,2006-03-09,2013-11-12,N Y S E EURONEXT,N Y S E EURONEXT,NYX,Financials,vendor,Transaction & Payment Processing Services,,,NYX,member_direct,NYX,ticker in index during node life
+32072_0,32072,0,True,,2012-10-15,2024-12-31,DIAMONDBACK ENERGY INC,DIAMONDBACK ENERGY INC,FANG,Energy,vendor,Oil & Gas Exploration & Production,,,FANG,member_direct,FANG,ticker in index during node life
+32091_0,32091,0,True,,2012-05-02,2024-12-31,PHILLIPS 66,PHILLIPS 66,PSX,Energy,vendor,Oil & Gas Refining & Marketing,,,PSX,member_direct,PSX,ticker in index during node life
+32117_0,32117,0,True,,2012-07-02,2024-12-31,SERVICENOW INC,SERVICENOW INC,NOW,Information Technology,vendor,Systems Software,,,NOW,member_direct,NOW,ticker in index during node life
+32125_0,32125,0,False,JX Luxventure / KBS Fashion; matched only through reused ticker LLL; never a member,2013-01-24,2024-12-31,,,,,,,,,,,,
+32129_0,32129,0,True,,2012-07-23,2024-12-31,PALO ALTO NETWORKS INC,PALO ALTO NETWORKS INC,PANW,Information Technology,vendor,Systems Software,,,PANW,member_direct,PANW,ticker in index during node life
+32214_0,32214,0,True,,2006-07-19,2019-03-05,WINDSTREAM HOLDINGS INC,WINDSTREAM HOLDINGS INC,WIN,Communication Services,vendor,Integrated Telecommunication Services,Telecommunication Services,,WIN,member_direct,WIN,ticker in index during node life
+32228_0,32228,0,True,,2014-10-17,2024-12-31,TRAVEL & LEISURE CO,TRAVEL & LEISURE CO,TNL/PULS/WYN/WYND,Consumer Discretionary,vendor,"Hotels, Resorts & Cruise Lines",,1.0,TNL/WYN/WYND,member_direct,WYND,ticker in index during node life
+32344_0,32344,0,True,,2006-10-03,2024-12-31,WESTERN UNION CO,WESTERN UNION CO,WU,Financials,vendor,,,,WU,member_direct,WU,ticker in index during node life
+32354_0,32354,0,True,,2006-09-07,2024-12-31,HANESBRANDS INC,HANESBRANDS INC,HBI,Consumer Discretionary,vendor,"Apparel, Accessories & Luxury Goods",,,HBI,member_direct,HBI,ticker in index during node life
+32364_0,32364,0,True,,2006-11-20,2024-12-31,FIRST SOLAR INC,FIRST SOLAR INC,FSLR,Information Technology,vendor,Semiconductors,,,FSLR,member_direct,FSLR,ticker in index during node life
+32460_0,32460,0,True,,2006-12-14,2024-12-31,I P G PHOTONICS CORP,I P G PHOTONICS CORP,IPGP,Information Technology,vendor,Technology Distributors,,,IPGP,member_direct,IPGP,ticker in index during node life
+32565_0,32565,0,True,,2007-03-02,2016-05-17,TIME WARNER CABLE INC,TIME WARNER CABLE INC,TWC,Consumer Discretionary,vendor,Internet & Direct Marketing Retail,,,TWC,member_direct,TWC,ticker in index during node life
+32621_0,32621,0,True,,2007-03-30,2018-08-22,SUPER MICRO COMPUTER INC,SUPER MICRO COMPUTER INC,SMCI,Information Technology,vendor_same_issuer,"Technology Hardware, Storage & Peripherals",,,SMCI,same_issuer,SMCI,Super Micro before joining in 2024
+32621_1,32621,1,True,,2020-01-15,2024-12-31,SUPER MICRO COMPUTER INC,SUPER MICRO COMPUTER INC,SMCI,Information Technology,vendor,"Technology Hardware, Storage & Peripherals",,,SMCI,member_direct,SMCI,ticker in index during node life
+32728_0,32728,0,True,,2004-01-02,2006-03-31,BROADRIDGE FINANCIAL SOLUTNS INC,Burlington Resources (BR),BR,Energy,manual,,,,BR,member_direct,BR,ticker in index during node life
+32728_1,32728,1,True,,2007-04-03,2024-12-31,BROADRIDGE FINANCIAL SOLUTNS INC,BROADRIDGE FINANCIAL SOLUTNS INC,BR,Industrials,vendor,Data Processing & Outsourced Services,,,BR,member_direct,BR,ticker in index during node life
+32763_0,32763,0,True,,2007-06-25,2024-12-31,BLACKSTONE INC,BLACKSTONE INC,BX,Financials,vendor,Asset Management & Custody Banks,,,BX,member_direct,BX,ticker in index during node life
+32790_0,32790,0,True,,2007-05-16,2024-12-31,INSULET CORP,INSULET CORP,PODD,Health Care,vendor,Health Care Equipment,,,PODD,member_direct,PODD,ticker in index during node life
+32798_0,32798,0,True,,2007-07-03,2015-01-26,COVIDIEN PLC,COVIDIEN PLC,COV,Health Care,vendor,Health Care Equipment,,,COV,member_direct,COV,ticker in index during node life
+32799_0,32799,0,True,,2007-07-03,2024-12-31,T E CONNECTIVITY PLC,T E CONNECTIVITY PLC,TEL,Information Technology,vendor,Electronic Manufacturing Services,,,TEL,member_direct,TEL,ticker in index during node life
+32825_0,32825,0,True,,2007-07-03,2024-12-31,DISCOVER FINANCIAL SERVICES,DISCOVER FINANCIAL SERVICES,DFS,Financials,vendor,Consumer Finance,,,DFS,member_direct,DFS,ticker in index during node life
+32936_0,32936,0,True,,2007-08-06,2021-01-15,CONCHO RESOURCES INC,CONCHO RESOURCES INC,CXO,Energy,vendor,Oil & Gas Exploration & Production,,,CXO,member_direct,CXO,ticker in index during node life
+32963_0,32963,0,True,,2007-07-31,2024-12-31,LULULEMON ATHLETICA INC,LULULEMON ATHLETICA INC,LULU,Consumer Discretionary,vendor,"Apparel, Accessories & Luxury Goods",,,LULU,member_direct,LULU,ticker in index during node life
+32999_0,32999,0,True,,2007-10-02,2024-12-31,TERADATA CORP DE,TERADATA CORP DE,TDC,Information Technology,vendor,,,,TDC,member_direct,TDC,ticker in index during node life
+33003_0,33003,0,True,,2004-01-02,2011-02-28,Kestrel Group Ltd,King Pharmaceuticals (KG) to 2011-02; later dates masked,KG/MHLD,Health Care,manual,,,1.0,KG,member_direct,KG,ticker in index during node life
+33038_0,33038,0,False,non-S&P prior ticker holder: MSC.Software (MNS),2004-01-02,2005-03-10,,,,,,,,,,,,
+33038_1,33038,1,True,,2007-11-16,2024-12-31,M S C I INC,M S C I INC,MNS/MXB/MSCI,Financials,vendor,Financial Exchanges & Data,,,MSCI/MXB,member_direct,MSCI,ticker in index during node life
+33088_0,33088,0,True,,2007-10-26,2024-12-31,ULTA BEAUTY INC,ULTA BEAUTY INC,ULTA,Consumer Discretionary,vendor,Other Specialty Retail,,,ULTA,member_direct,ULTA,ticker in index during node life
+33130_0,33130,0,False,Exceed Company (SPAC then Chinese sportswear); matched only through reused ticker EDS; never a member,2007-12-04,2015-04-29,,,,,,,,,,,,
+33261_0,33261,0,True,,2008-04-24,2024-12-31,AMERICAN WATER WORKS CO INC,AMERICAN WATER WORKS CO INC,AWK,Utilities,vendor,Water Utilities,,,AWK,member_direct,AWK,ticker in index during node life
+33276_0,33276,0,False,non-S&P prior ticker holder: Vivendi Universal ADR (V); left NYSE Aug 2006,2004-01-02,2006-08-03,,,,,,,,,,,,
+33276_1,33276,1,True,,2008-03-20,2024-12-31,VISA INC,VISA INC,V,Financials,vendor,Transaction & Payment Processing Services,,,V,member_direct,V,ticker in index during node life
+33282_0,33282,0,True,,2008-04-01,2024-12-31,PHILIP MORRIS INTERNATIONAL INC,PHILIP MORRIS INTERNATIONAL INC,PM,Consumer Staples,vendor,Tobacco,,,PM,member_direct,PM,ticker in index during node life
+33305_0,33305,0,True,,2010-07-16,2024-12-31,K K R & CO INC,K K R & CO INC,KKR,Financials,vendor,Asset Management & Custody Banks,,,KKR,member_direct,KKR,ticker in index during node life
+33357_0,33357,0,True,,2004-01-02,2010-08-27,SPROTT INC,Smith International (SII),SII,Energy,manual,,,,SII,member_direct,SII,ticker in index during node life
+33357_1,33357,1,False,never S&P 500 member (membership history),2020-06-30,2024-12-31,SPROTT INC,SPROTT INC,SII,Financials,vendor,Asset Management & Custody Banks,,,SII,never_member,,no ticker of this node is in the index during its life
+33373_0,33373,0,True,,2008-07-02,2018-03-06,SCRIPPS NETWORKS INTERACTIVE INC,SCRIPPS NETWORKS INTERACTIVE INC,SNI,Consumer Discretionary,vendor,Catalog Retail,,,SNI,member_direct,SNI,ticker in index during node life
+33447_0,33447,0,True,,2009-10-08,2024-12-31,VERISK ANALYTICS INC,VERISK ANALYTICS INC,VRSK,Industrials,vendor,Research & Consulting Services,,,VRSK,member_direct,VRSK,ticker in index during node life
+33454_0,33454,0,True,,2009-08-07,2024-12-31,BROADCOM INC,BROADCOM INC,AVGO,Information Technology,vendor,Semiconductors,,,AVGO,member_direct,AVGO,ticker in index during node life
+33463_0,33463,0,True,,2009-02-12,2017-06-14,MEAD JOHNSON NUTRITION CO,MEAD JOHNSON NUTRITION CO,MJN,Consumer Staples,vendor,Packaged Foods & Meats,,,MJN,member_direct,MJN,ticker in index during node life
+33613_0,33613,0,False,never S&P 500 member (membership history),2023-03-16,2024-12-31,OPTEX SYSTEMS HOLDINGS INC,OPTEX SYSTEMS HOLDINGS INC,OPXS,Industrials,vendor,,,,OPXS,never_member,,no ticker of this node is in the index during its life
+33647_0,33647,0,True,,2009-09-02,2015-03-16,CAREFUSION CORP,CAREFUSION CORP,CFN,Health Care,vendor,Health Care Equipment,,,CFN,member_direct,CFN,ticker in index during node life
+33659_0,33659,0,True,,2006-08-02,2007-04-09,HYATT HOTELS CORP,Realogy (H); S&P 500 Aug 2006 to Apr 2007; acquired by Apollo,H,Real Estate,manual,,,,H,member_direct,H,ticker in index during node life
+33659_1,33659,1,False,never S&P 500 member (membership history),2009-11-06,2024-12-31,HYATT HOTELS CORP,HYATT HOTELS CORP,H,Consumer Discretionary,vendor,,,,H,never_member,,no ticker of this node is in the index during its life
+33661_0,33661,0,True,,2009-11-19,2024-12-31,FORTINET INC,FORTINET INC,FTNT,Information Technology,vendor,Systems Software,,,FTNT,member_direct,FTNT,ticker in index during node life
+33718_0,33718,0,True,,2010-02-12,2024-12-31,GENERAC HOLDINGS INC,GENERAC HOLDINGS INC,GNRC,Industrials,vendor,Electrical Components & Equipment,,,GNRC,member_direct,GNRC,ticker in index during node life
+33737_0,33737,0,True,,2004-01-02,2008-11-21,PEBBLEBROOK HOTEL TRUST,Applied Biosystems (ABI),ABI/PEB,Health Care,manual,,,,ABI,member_direct,ABI,ticker in index during node life
+33737_1,33737,1,False,never S&P 500 member (membership history),2009-12-10,2024-12-31,PEBBLEBROOK HOTEL TRUST,PEBBLEBROOK HOTEL TRUST,ABI/PEB,Real Estate,vendor,,,,PEB,never_member,,no ticker of this node is in the index during its life
+33763_0,33763,0,False,never S&P 500 member (membership history),2009-12-11,2015-06-22,A O L INC,A O L INC,AOL,Information Technology,vendor,,,,AOL,never_member,,no ticker of this node is in the index during its life
+33847_0,33847,0,False,non-S&P prior ticker holder: unidentified APO 2004 to 2009 (max correlation with any stock 0.15),2004-01-02,2009-12-30,,,,,,,,,,,,
+33847_1,33847,1,True,,2011-03-31,2024-12-31,APOLLO GLOBAL MANAGEMENT INC,APOLLO GLOBAL MANAGEMENT INC,APO,Financials,vendor,Asset Management & Custody Banks,,,APO,member_direct,APO,ticker in index during node life
+33895_0,33895,0,False,never S&P 500 member (membership history),2012-03-09,2018-07-30,NATIONSTAR MORTGAGE HOLDINGS INC,NATIONSTAR MORTGAGE HOLDINGS INC,NSM,Financials,vendor,Semiconductors,,,NSM,never_member,,no ticker of this node is in the index during its life
+33897_0,33897,0,True,,2010-06-16,2024-12-31,C B O E GLOBAL MARKETS INC,C B O E GLOBAL MARKETS INC,CBOE,Financials,vendor,Financial Exchanges & Data,,,CBOE,member_direct,CBOE,ticker in index during node life
+33945_0,33945,0,True,,2010-12-16,2024-12-31,CORPAY INC,CORPAY INC,FLT/CPAY,Financials,vendor,Transaction & Payment Processing Services,,,CPAY/FLT,member_direct,CPAY,ticker in index during node life
+33951_0,33951,0,True,,2010-08-09,2024-12-31,N X P SEMICONDUCTORS N V,N X P SEMICONDUCTORS N V,NXPI,Information Technology,vendor,Semiconductors,,,NXPI,member_direct,NXPI,ticker in index during node life
+33998_0,33998,0,True,,2010-06-30,2024-12-31,TESLA INC,TESLA INC,TSLA,Consumer Discretionary,vendor,Automobile Manufacturers,,,TSLA,member_direct,TSLA,ticker in index during node life
+34101_0,34101,0,True,,2010-12-08,2024-12-31,TARGA RESOURCES CORP,TARGA RESOURCES CORP,TRGP,Energy,vendor,Oil & Gas Storage & Transportation,,,TRGP,member_direct,TRGP,ticker in index during node life
+34254_0,34254,0,True,,2011-04-01,2024-12-31,HUNTINGTON INGALLS INDS INC,HUNTINGTON INGALLS INDS INC,HII,Industrials,vendor,Aerospace & Defense,,,HII,member_direct,HII,ticker in index during node life
+34392_0,34392,0,True,,2011-07-05,2024-12-31,MARATHON PETROLEUM CORP,MARATHON PETROLEUM CORP,MPC,Energy,vendor,Oil & Gas Refining & Marketing,,,MPC,member_direct,MPC,ticker in index during node life
+34430_0,34430,0,True,,2012-01-04,2021-01-06,W P X ENERGY INC,W P X ENERGY INC,WPX,Energy,vendor,Oil & Gas Exploration & Production,,,WPX,member_direct,WPX,ticker in index during node life
+34511_0,34511,0,True,,2012-04-02,2024-12-31,ENPHASE ENERGY INC,ENPHASE ENERGY INC,ENPH,Information Technology,vendor,Semiconductor Materials & Equipment,,,ENPH,member_direct,ENPH,ticker in index during node life
+34555_0,34555,0,True,,2012-02-09,2024-12-31,EPAM SYSTEMS INC,EPAM SYSTEMS INC,EPAM,Information Technology,vendor,Application Software,,,EPAM,member_direct,EPAM,ticker in index during node life
+34588_0,34588,0,True,,2011-10-05,2024-12-31,FORTUNE BRANDS INNOVATIONS INC,FORTUNE BRANDS INNOVATIONS INC,FBHS/FBIN,Industrials,vendor,Building Products,,,FBHS/FBIN,member_direct,FBHS,ticker in index during node life
+34604_0,34604,0,True,,2011-11-02,2024-12-31,XYLEM INC,XYLEM INC,XYL,Industrials,vendor,Industrial Machinery & Supplies & Components,,,XYL,member_direct,XYL,ticker in index during node life
+34689_0,34689,0,True,,2011-12-16,2024-12-31,CAPRI HOLDINGS LTD,CAPRI HOLDINGS LTD,KORS/CPRI,Consumer Discretionary,vendor,"Apparel, Accessories & Luxury Goods",,,CPRI/KORS,member_direct,CPRI,ticker in index during node life
+34692_0,34692,0,True,,2011-12-22,2024-12-31,TRIPADVISOR INC,TRIPADVISOR INC,TRIP,Communication Services,vendor,Interactive Media & Services,Consumer Discretionary,,TRIP,member_direct,TRIP,ticker in index during node life
+34852_0,34852,0,True,,2004-01-02,2008-11-17,ANHEUSER BUSCH INBEV SA NV,ANHEUSER BUSCH INBEV SA NV,BUD,Consumer Staples,vendor_same_issuer,,,,BUD,member_direct,BUD,ticker in index during node life
+34852_1,34852,1,False,never S&P 500 member (membership history),2009-09-17,2024-12-31,ANHEUSER BUSCH INBEV SA NV,ANHEUSER BUSCH INBEV SA NV,BUD,Consumer Staples,vendor,,,,BUD,never_member,,no ticker of this node is in the index during its life
+34863_0,34863,0,False,never S&P 500 member (membership history),2015-04-08,2024-12-31,Brightstar Lottery PLC,Brightstar Lottery PLC,IGT,Consumer Discretionary,vendor,Casinos & Gaming,,,IGT,never_member,,no ticker of this node is in the index during its life
+34878_0,34878,0,True,,2004-01-02,2015-08-28,PIEDMONT LITHIUM LTD,Pall Corp (PLL),PLL,Industrials,manual,,,,PLL,member_direct,PLL,ticker in index during node life
+34878_1,34878,1,False,never S&P 500 member (membership history),2018-12-13,2024-12-31,PIEDMONT LITHIUM LTD,PIEDMONT LITHIUM LTD,PLL,Materials,vendor,Diversified Metals & Mining,,,PLL,never_member,,no ticker of this node is in the index during its life
+34895_0,34895,0,True,,2004-06-14,2024-12-31,C B R E GROUP INC,C B R E GROUP INC,CBG/CBRE,Real Estate,vendor,Real Estate Services,,,CBG/CBRE,member_direct,CBRE,ticker in index during node life
+34897_0,34897,0,True,,2004-07-02,2020-01-23,WELLCARE HEALTH PLANS INC,WELLCARE HEALTH PLANS INC,WCG,Health Care,vendor,Managed Health Care,,,WCG,member_direct,WCG,ticker in index during node life
+34948_0,34948,0,True,,2004-01-02,2024-09-06,COHEN & STEERS INC,Big Lots (BLI/BIG); later dates masked,BLI/BIG/CNS,Consumer Discretionary,manual,,,1.0,BIG/BLI,member_direct,BIG,ticker in index during node life
+35007_0,35007,0,True,,2024-07-09,2024-12-31,SMURFIT WESTROCK PLC,SMURFIT WESTROCK PLC,SW,Materials,vendor,Paper & Plastic Packaging Products & Materials,,,SW,member_direct,SW,ticker in index during node life
+35031_0,35031,0,True,,2004-01-02,2006-06-09,ECOPETROL S A,Engelhard (EC),EC,Materials,manual,,,,EC,member_direct,EC,ticker in index during node life
+35031_1,35031,1,False,never S&P 500 member (membership history),2008-09-19,2024-12-31,ECOPETROL S A,ECOPETROL S A,EC,Energy,vendor,,,,EC,never_member,,no ticker of this node is in the index during its life
+35046_0,35046,0,True,,2010-10-15,2024-12-31,LYONDELLBASELL INDUSTRIES N V,LYONDELLBASELL INDUSTRIES N V,LYB,Materials,vendor,Specialty Chemicals,,,LYB,member_direct,LYB,ticker in index during node life
+35080_0,35080,0,False,non-S&P prior ticker holder: Allegiant Bancorp (ALLE); acquired Apr 2004,2004-01-02,2004-04-08,,,,,,,,,,,,
+35080_1,35080,1,True,,2013-12-03,2024-12-31,ALLEGION PLC,ALLEGION PLC,ALLE,Industrials,vendor,Building Products,,,ALLE,member_direct,ALLE,ticker in index during node life
+35150_0,35150,0,True,,2004-01-02,2016-06-30,T1 Energy Inc.,TECO Energy (TE),TE/FREY,Utilities,manual,,,,TE,member_direct,TE,ticker in index during node life
+35150_1,35150,1,False,never S&P 500 member (membership history),2021-07-09,2024-12-31,T1 Energy Inc.,T1 Energy Inc.,TE/FREY,Industrials,vendor,Electrical Components & Equipment,,,FREY,never_member,,no ticker of this node is in the index during its life
+39097_0,39097,0,True,,2008-09-19,2022-04-08,DISCOVERY INC,DISCOVERY INC,DISCK,Communication Services,vendor,Integrated Telecommunication Services,Consumer Discretionary,,DISCK,member_direct,DISCK,ticker in index during node life
+41361_0,41361,0,True,,2004-01-02,2011-12-15,AUTOTRADER GROUP INC-REDH,AGL Resources (ATG/AGL); vendor name and sector are wrong for this entity,ATG/AGL,Utilities,manual,,,,AGL/ATG,same_issuer,GAS,AGL Resources before taking Nicor's ticker GAS in Dec 2011
+43886_0,43886,0,True,,2004-01-02,2007-03-28,UNIVISION HOLDINGS INC -REDH,UNIVISION HOLDINGS INC -REDH,UVN,Consumer Discretionary,vendor,,,,UVN,member_direct,UVN,ticker in index during node life
+44978_0,44978,0,True,,2004-01-02,2007-02-14,SEQUESTER HOLDINGS INC,"American Power Conversion (APCC), acquired by Schneider Feb 2007; sector from memory",APCC,Industrials,manual,,,,APCC,member_direct,APCC,ticker in index during node life
+45007_0,45007,0,True,,2004-01-02,2019-08-08,ARKO PETROLEUM CORP,"Anadarko Petroleum (APC), acquired by Occidental Aug 2019; vendor name is a later holder of the ticker",APC,Energy,manual,,,,APC,member_direct,APC,ticker in index during node life
+45134_0,45134,0,True,,2004-01-02,2010-04-28,BJ SERVICES INC- REDH,BJ SERVICES INC- REDH,BJS,Energy,vendor,Oil & Gas Equipment & Services,,,BJS,member_direct,BJS,ticker in index during node life
+48764_0,48764,0,True,,2004-01-02,2009-11-03,SPYGLASS PHARMA INC,SPYGLASS PHARMA INC,SGP,Health Care,vendor,Pharmaceuticals,,,SGP,member_direct,SGP,ticker in index during node life
+53728_0,53728,0,True,,2004-01-02,2007-06-29,MOUNTAIN NATL BANCSHARES INC,MOUNTAIN NATL BANCSHARES INC,MEL,Financials,vendor,,,,MEL,member_direct,MEL,ticker in index during node life
+61131_0,61131,0,True,,2004-01-02,2009-08-18,Cyber Hornet S&P Crypto 10 ETF,Cyber Hornet S&P Crypto 10 ETF,CTX,Consumer Discretionary,vendor,Homebuilding,,,CTX,member_direct,CTX,ticker in index during node life
+61193_0,61193,0,True,,2004-01-02,2014-12-15,Ocean Thermal Energy Corp,Ocean Thermal Energy Corp,CPWR,Information Technology,vendor,"Technology Hardware, Storage & Peripherals",,,CPWR,member_direct,CPWR,ticker in index during node life
+64601_0,64601,0,True,,2015-07-02,2016-06-02,BAXALTA INC,BAXALTA INC,BXLT,Health Care,vendor,Biotechnology,,,BXLT,member_direct,BXLT,ticker in index during node life
+64605_0,64605,0,False,never S&P 500 member (membership history),2015-06-09,2020-05-04,STARS GROUP INC,STARS GROUP INC,AYA/TSG,Consumer Discretionary,vendor,Systems Software,,,AYA/TSG,never_member,,no ticker of this node is in the index during its life
+65047_0,65047,0,True,,2016-09-08,2024-12-31,DELL TECHNOLOGIES INC,DELL TECHNOLOGIES INC,DVMT/DELL,Information Technology,vendor,"Technology Hardware, Storage & Peripherals",,,DELL/DVMT,member_direct,DELL,ticker in index during node life
+65264_0,65264,0,False,closed-end fund,2017-06-29,2024-08-26,,,,,,,,,,,,
+66199_0,66199,0,False,ETF,2018-12-12,2024-02-16,,,,,,,,,,,,
+66845_0,66845,0,True,,2020-07-02,2024-12-31,DUN & BRADSTREET HOLDINGS INC,DUN & BRADSTREET HOLDINGS INC,DNB,Industrials,vendor,Financial Exchanges & Data,,,DNB,same_issuer,DNB,Dun & Bradstreet after LBO and re-IPO
+67567_0,67567,0,False,SPAC,2021-03-15,2022-12-23,,,,,,,,,,,,
+68235_0,68235,0,False,ETF,2021-10-06,2024-12-31,,,,,,,,,,,,
+68745_0,68745,0,True,,2022-03-31,2024-09-03,DIAMOND OFFSHORE DRILLING INC,DIAMOND OFFSHORE DRILLING INC,DO,Energy,vendor,Oil & Gas Drilling,,,DO,same_issuer,DO,Diamond Offshore after bankruptcy
+68753_0,68753,0,False,never S&P 500 member (membership history),2022-03-15,2023-07-25,HEARTLAND MEDIA ACQ CORP,HEARTLAND MEDIA ACQ CORP,HMA,Health Care,vendor,,,,HMA,never_member,,no ticker of this node is in the index during its life
+68769_0,68769,0,False,ETF,2022-03-09,2024-12-31,,,,,,,,,,,,
+68847_0,68847,0,True,,2004-01-02,2013-06-07,HEINZ H J CO,HEINZ H J CO,HNZ,Consumer Staples,vendor,Packaged Foods & Meats,,,HNZ,member_direct,HNZ,ticker in index during node life
+69136_0,69136,0,True,,2022-10-28,2023-08-25,MALLINCKRODT PLC,MALLINCKRODT PLC,MNK,Health Care,vendor,Pharmaceuticals,,,MNK,same_issuer,MNK,Mallinckrodt after bankruptcy
+69172_0,69172,0,False,ETF,2022-11-18,2024-12-31,,,,,,,,,,,,
+69408_0,69408,0,False,ETF,2023-05-16,2024-12-31,,,,,,,,,,,,
+69627_0,69627,0,False,ETF,2023-09-14,2024-12-31,,,,,,,,,,,,
+69847_0,69847,0,False,ETF,2023-11-30,2024-12-31,,,,,,,,,,,,
+69893_0,69893,0,False,ETF,2023-12-15,2024-12-31,,,,,,,,,,,,
+70575_0,70575,0,False,ETF,2024-10-23,2024-12-31,,,,,,,,,,,,
+70586_0,70586,0,False,ETF,2024-10-11,2024-12-31,,,,,,,,,,,,
+74603_0,74603,0,True,,2004-01-02,2007-10-05,ARCHSTONE SMITH TRUST,Archstone-Smith Trust,ASN,Real Estate,manual,,,,ASN,member_direct,ASN,ticker in index during node life
+74716_0,74716,0,True,,2004-01-02,2007-12-20,TRIBUNE COMPANY,Tribune,TRB,Communication Services,manual,,Consumer Discretionary,,TRB,member_direct,TRB,ticker in index during node life
+75086_0,75086,0,True,,2004-01-02,2020-11-16,MYLAN N V,Mylan,MYL,Health Care,manual,,,,MYL,member_direct,MYL,ticker in index during node life
+76480_0,76480,0,True,,2004-01-02,2010-11-08,AMBAC FINANCIAL GROUP INC,Ambac,ABK,Financials,manual,,,,ABK,member_alias,ABKFQ,Ambac
+78179_0,78179,0,True,,2004-01-02,2016-03-02,KEURIG GREEN MOUNTAIN INC,Keurig Green Mountain,GMCR,Consumer Staples,manual,,,,GMCR,member_direct,GMCR,ticker in index during node life
+78237_0,78237,0,True,,2004-01-02,2023-10-12,ACTIVISION BLIZZARD INC,ACTIVISION BLIZZARD INC,ATVI,Communication Services,vendor,Interactive Home Entertainment,Information Technology,,ATVI,member_direct,ATVI,ticker in index during node life
+79553_0,79553,0,True,,2004-01-02,2020-07-29,DENBURY RESOURCES INC,Denbury,DNR,Energy,manual,,,,DNR,member_direct,DNR,ticker in index during node life
+80098_0,80098,0,True,,2004-01-02,2017-06-16,YAHOO INC,Yahoo,YHOO,Communication Services,manual,,Information Technology,,YHOO,member_alias,AABA,Yahoo (later Altaba)
+80478_0,80478,0,True,,2004-01-02,2010-02-25,I M S HEALTH INC,IMS Health,RX,Health Care,manual,,,,RX,member_direct,RX,ticker in index during node life
+81839_0,81839,0,True,,2004-01-02,2005-10-10,DELPHI CORP,Delphi,DPH,Consumer Discretionary,manual,,,,DPH,member_alias,DPHIQ,Delphi Corp
+83602_0,83602,0,True,,2004-01-02,2015-07-24,DIRECTV,DIRECTV,HS/DTV,Consumer Discretionary,vendor,Internet & Direct Marketing Retail,,,DTV/HS,member_direct,DTV,ticker in index during node life
+84081_0,84081,0,True,,2005-07-22,2022-04-08,DISCOVERY INC,Discovery (DISCA),DISCA,Communication Services,manual,,Consumer Discretionary,,DISCA,member_direct,DISCA,ticker in index during node life
+84461_0,84461,0,False,inverse leveraged ETF (SDS),2006-07-14,2024-12-31,,,,,,,,,,,,
+85331_0,85331,0,True,,2008-05-08,2018-07-09,DR PEPPER SNAPPLE GROUP INC,Dr Pepper Snapple,DPS,Consumer Staples,manual,,,,DPS,member_alias,KDP,Dr Pepper Snapple (later Keurig Dr Pepper)
+85498_0,85498,0,False,ETF,2008-11-19,2009-02-09,,,,,,,,,,,,
+85781_0,85781,0,False,leveraged Treasury ETF (UST),2010-01-22,2024-12-31,,,,,,,,,,,,

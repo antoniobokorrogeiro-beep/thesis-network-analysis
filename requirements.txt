@@ -1,0 +1,10 @@
+# versions used for the networks and the review analyses (Python 3.10)
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+python-igraph==1.0.0
+leidenalg==0.12.0
+networkx==3.4.2
+matplotlib==3.10.9
+# xfinlink==1.0.0 # only to download the price panel; needs a vendor account

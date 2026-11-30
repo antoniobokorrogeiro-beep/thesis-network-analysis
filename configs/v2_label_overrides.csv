@@ -1,0 +1,129 @@
+entity_id,segment,action,sector,legacy_sector,note
+1019,0,same_issuer,,,Ensco -> Valaris
+2119,0,same_issuer,,,Dana (pre-bankruptcy)
+2213,0,same_issuer,,,Delta (pre-bankruptcy)
+2351,0,same_issuer,,,Dollar General (pre-LBO)
+2623,0,same_issuer,,,Weatherford
+3588,0,same_issuer,,,Hilton (pre-LBO)
+3817,0,same_issuer,,,American Standard / Trane (Industrials)
+4108,0,same_issuer,,,Kinder Morgan (pre-LBO)
+5757,0,same_issuer,,,PPL (vendor gap)
+8458,0,same_issuer,,,Noble
+9244,0,same_issuer,,,Comverse
+10254,0,same_issuer,,,Maxim
+10270,0,same_issuer,,,First Republic
+11976,0,same_issuer,,,News Corp
+13251,0,same_issuer,,,Park Place / Caesars
+13414,0,same_issuer,,,HCA (pre-LBO)
+14757,0,same_issuer,,,First Data (pre-LBO)
+15871,0,drop,,,non-S&P prior ticker holder: iMergent / Crexendo (IIG/EXE); earlier marked as Chesapeake in error
+16080,0,same_issuer,,,General Growth Properties
+16216,0,same_issuer,,,CDW (pre-LBO)
+19115,0,same_issuer,,,Dow Chemical
+22184,0,same_issuer,,,Constellation Energy
+26521,0,same_issuer,,,E*Trade (ticker ET)
+26560,0,same_issuer,,,Calpine
+26823,0,same_issuer,,,West Corp
+30038,0,same_issuer,,,Citizens / Frontier
+30080,0,same_issuer,,,Visteon
+30436,0,same_issuer,,,Peabody
+30805,0,same_issuer,,,CIT
+31430,0,same_issuer,,,Celanese
+32621,0,same_issuer,,,Super Micro
+34852,0,same_issuer,,,Anheuser-Busch (Consumer Staples)
+15328,0,same_issuer,,,El Paso Corp traded as EP (Energy)
+20506,0,relabel,Communication Services,Telecommunication Services,Sprint (S/FON)
+22004,0,relabel,Financials,,SunTrust (STI)
+13815,0,relabel,Financials,,Countrywide Financial (CFC)
+20298,0,relabel,Information Technology,,Lucent (LU)
+13466,0,relabel,Energy,,Cameron International (CAM)
+28146,0,relabel,Communication Services,Telecommunication Services,Qwest (Q)
+28146,1,relabel,Health Care,,Quintiles (Q)
+19017,0,relabel,Communication Services,Telecommunication Services,Embarq (EQ)
+20108,0,relabel,Utilities,,Dynegy (DYN)
+20108,1,relabel,Utilities,,Dynegy (DYN)
+20192,0,relabel,Financials,,AmSouth Bancorp (ASO)
+13545,0,relabel,Consumer Discretionary,,Circuit City (CC)
+18454,1,relabel,Energy,,Spectra Energy (SE)
+13533,0,relabel,Materials,,Georgia-Pacific (GP)
+19533,0,relabel,Information Technology,,ADC Telecommunications (ADCT)
+23795,0,relabel,Consumer Discretionary,,Limited Brands / L Brands (LTD/LB)
+27166,0,relabel,Energy,,Kerr-McGee (KMG)
+14669,0,relabel,Information Technology,,Veritas Software (VRTS)
+12316,0,relabel,Information Technology,,Motorola Mobility (MMI)
+31613,0,relabel,Financials,,Charter One Financial (CF)
+14043,0,relabel,Consumer Staples,,Alberto-Culver (ACV)
+35150,0,relabel,Utilities,,TECO Energy (TE)
+33737,0,relabel,Health Care,,Applied Biosystems (ABI)
+33357,0,relabel,Energy,,Smith International (SII)
+34878,0,relabel,Industrials,,Pall Corp (PLL)
+35031,0,relabel,Materials,,Engelhard (EC)
+32728,0,relabel,Energy,,Burlington Resources (BR)
+12281,0,relabel,Financials,,Marshall & Ilsley (MI)
+14043,1,drop,,,closed-end fund
+65264,0,drop,,,closed-end fund
+66199,0,drop,,,ETF
+67567,0,drop,,,SPAC
+68235,0,drop,,,ETF
+68769,0,drop,,,ETF
+69172,0,drop,,,ETF
+69408,0,drop,,,ETF
+69627,0,drop,,,ETF
+69847,0,drop,,,ETF
+69893,0,drop,,,ETF
+70575,0,drop,,,ETF
+70586,0,drop,,,ETF
+84461,0,drop,,,inverse leveraged ETF (SDS)
+85498,0,drop,,,ETF
+85781,0,drop,,,leveraged Treasury ETF (UST)
+74603,0,relabel,Real Estate,,Archstone-Smith Trust
+74716,0,relabel,Communication Services,Consumer Discretionary,Tribune
+75086,0,relabel,Health Care,,Mylan
+76480,0,relabel,Financials,,Ambac
+78179,0,relabel,Consumer Staples,,Keurig Green Mountain
+79553,0,relabel,Energy,,Denbury
+80098,0,relabel,Communication Services,Information Technology,Yahoo
+80478,0,relabel,Health Care,,IMS Health
+81839,0,relabel,Consumer Discretionary,,Delphi
+84081,0,relabel,Communication Services,Consumer Discretionary,Discovery (DISCA)
+85331,0,relabel,Consumer Staples,,Dr Pepper Snapple
+39097,0,legacy,,Consumer Discretionary,Discovery (DISCK); master-list sub-industry wrong
+34692,0,legacy,,Consumer Discretionary,TripAdvisor was Internet retail pre-2018
+919,0,legacy,,Telecommunication Services,BellSouth
+10437,0,legacy,,Consumer Discretionary,E W Scripps
+12375,0,legacy,,Telecommunication Services,Telecom Italia
+14540,0,legacy,,Telecommunication Services,Nextel
+12281,1,legacy,,Information Technology,NFT Ltd
+18324,0,relabel,Utilities,,Questar (STR); S&P 500 until Jun 2010 then MidCap 400; acquired by Dominion Sep 2016
+33659,0,relabel,Real Estate,,Realogy (H); S&P 500 Aug 2006 to Apr 2007; acquired by Apollo
+28436,0,same_issuer,,,Amcor Ltd ADR on Nasdaq (AMCR); delisted Jun 2007
+12780,0,drop,,,non-S&P prior ticker holder: Keystone Automotive Industries (KEYS); acquired by LKQ Oct 2007
+12901,0,drop,,,non-S&P prior ticker holder: Lightbridge / Authorize.Net Holdings (LTBG/ANET); acquired by CyberSource Nov 2007
+14733,0,drop,,,non-S&P prior ticker holder: Linens n Things (LIN); taken private Feb 2006
+14733,1,drop,,,non-S&P prior ticker holder: LIN Media (LIN); merged into Media General Dec 2014
+18454,0,drop,,,non-S&P prior ticker holder: 7-Eleven Inc (SE); bought out Nov 2005
+19101,0,drop,,,non-S&P prior ticker holder: Nastech / MDRNA / Marina Biotech (NSTK/MRNA)
+19762,0,drop,,,non-S&P prior ticker holder: CANTV ADR (VNT); nationalised May 2007
+20192,1,drop,,,non-S&P prior ticker holder: unidentified ASO Dec 2008 to Jul 2009 (AmSouth left in 2006)
+21761,0,drop,,,non-S&P prior ticker holder: AMDL / Radient Pharmaceuticals (ADL/RPC)
+30658,0,drop,,,non-S&P prior ticker holder: Local Financial Corp (LFIN); acquired Jun 2004
+31671,0,drop,,,non-S&P prior ticker holder: Wimm-Bill-Dann Foods ADR (WBD); acquired by PepsiCo 2011
+33038,0,drop,,,non-S&P prior ticker holder: MSC.Software (MNS)
+33276,0,drop,,,non-S&P prior ticker holder: Vivendi Universal ADR (V); left NYSE Aug 2006
+33847,0,drop,,,non-S&P prior ticker holder: unidentified APO 2004 to 2009 (max correlation with any stock 0.15)
+35080,0,drop,,,non-S&P prior ticker holder: Allegiant Bancorp (ALLE); acquired Apr 2004
+41361,0,relabel,Utilities,,AGL Resources (ATG/AGL); vendor name and sector are wrong for this entity
+4046,0,drop,,,Scully Royalty (KHD/MFC chain); matched only because it later carried ticker MIL; never an S&P 500 member
+32125,0,drop,,,JX Luxventure / KBS Fashion; matched only through reused ticker LLL; never a member
+33130,0,drop,,,Exceed Company (SPAC then Chinese sportswear); matched only through reused ticker EDS; never a member
+30563,0,drop,,,SPDR value ETF (ELV then SPYV) under the Elevance entity; a fund
+45007,0,relabel,Energy,,"Anadarko Petroleum (APC), acquired by Occidental Aug 2019; vendor name is a later holder of the ticker"
+24782,0,relabel,Utilities,,"Pepco Holdings (POM), acquired by Exelon Mar 2016; vendor name is a later holder of the ticker"
+44978,0,relabel,Industrials,,"American Power Conversion (APCC), acquired by Schneider Feb 2007; sector from memory"
+18616,0,relabel,Industrials,,"ADT Corp 2012-2016 (security services, Industrials at the time)"
+25593,0,relabel,Communication Services,Consumer Discretionary,Viacom / CBS Corp to 2014-07; later dates masked in v2_splice_drops.csv
+34948,0,relabel,Consumer Discretionary,,Big Lots (BLI/BIG); later dates masked
+21023,0,relabel,Consumer Discretionary,,DeVry / Adtalem (DV/ATGE); later dates masked
+25238,0,relabel,Information Technology,,LSI Corp to 2014-05; later dates masked
+33003,0,relabel,Health Care,,King Pharmaceuticals (KG) to 2011-02; later dates masked
+15124,0,relabel,Consumer Discretionary,,Clear Channel Communications (CCU) to 2008-07; later dates masked

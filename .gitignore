@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.pkl
+data/processed/
+data/raw/all_price_chunks_and_rescue.csv
+data/raw/quarterly_*
+outputs/
+analysis/**/out*/
+analysis/**/networks/
+analysis/**/*.log
+tables/*.tex
